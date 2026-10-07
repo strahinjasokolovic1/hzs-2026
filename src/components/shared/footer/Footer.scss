@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--footer-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--footer-mobile-design-width) * PX / 390)
+.footer {
+  --footer-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .footer {
+    --footer-mobile-design-width: 100vw;
+  }
+}

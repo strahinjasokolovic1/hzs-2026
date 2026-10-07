@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--prijava-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--prijava-mobile-design-width) * PX / 390)
+.prijava {
+  --prijava-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .prijava {
+    --prijava-mobile-design-width: 100vw;
+  }
+}

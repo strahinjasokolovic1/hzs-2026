@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--pitanja-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--pitanja-mobile-design-width) * PX / 390)
+.pitanja {
+  --pitanja-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .pitanja {
+    --pitanja-mobile-design-width: 100vw;
+  }
+}

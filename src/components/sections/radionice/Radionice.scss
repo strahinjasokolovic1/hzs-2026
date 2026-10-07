@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--radionice-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--radionice-mobile-design-width) * PX / 390)
+.radionice {
+  --radionice-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .radionice {
+    --radionice-mobile-design-width: 100vw;
+  }
+}

@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--partneri-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--partneri-mobile-design-width) * PX / 390)
+.partneri {
+  --partneri-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .partneri {
+    --partneri-mobile-design-width: 100vw;
+  }
+}

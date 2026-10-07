@@ -1,0 +1,40 @@
+/* Visina ekrana za sve sekcije; vidi src/utils/fixViewportHeight.ts i README
+   ("Skaliranje sekcija"). Bez podrške za svh/dvh ostaje vh. */
+:root {
+  --app-vh: 1vh;
+  --app-svh: 1vh;
+  --app-dvh: 1vh;
+}
+
+@supports (height: 1svh) {
+  :root {
+    --app-svh: 1svh;
+    --app-dvh: 1dvh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Android WebView (Instagram, Facebook) uvećava tekst po sistemskoj
+     veličini fonta, a layout ostaje isti, pa tekst izlazi iz oblika. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  font-family: $font-body;
+}

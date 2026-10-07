@@ -1,0 +1,12 @@
+// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Desktop vrednost iz Figme (frame 1440): calc(var(--naslovna-design-width) * PX / 1440)
+// Mobile vrednost iz Figme (frame 390): calc(var(--naslovna-mobile-design-width) * PX / 390)
+.naslovna {
+  --naslovna-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+}
+
+@media #{$mobile} {
+  .naslovna {
+    --naslovna-mobile-design-width: 100vw;
+  }
+}
