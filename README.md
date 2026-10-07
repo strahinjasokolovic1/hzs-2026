@@ -380,20 +380,20 @@ git restore --staged --worktree src/pages/test/Test.tsx
 
 ## Sekcije i zaduženja
 
-| # | Sekcija | Folder | Grana | Zadužen/a |
-| --- | --- | --- | --- | --- |
-| 1 | Naslovna (hero) | `sections/naslovna` | `naslovna` | _TBD_ |
-| 2 | Navbar (header) | `shared/navbar` | `navbar` | _TBD_ |
-| 3 | O takmičenju | `sections/o-takmicenju` | `o-takmicenju` | _TBD_ |
-| 4 | Nagrade | `sections/nagrade` | `nagrade` | _TBD_ |
-| 5 | Agenda | `sections/agenda` | `agenda` | _TBD_ |
-| 6 | Radionice | `sections/radionice` | `radionice` | _TBD_ |
-| 7 | Pitanja | `sections/pitanja` | `pitanja` | _TBD_ |
-| 8 | Tim (org tim) | `sections/tim` | `tim` | _TBD_ |
-| 9 | Partneri | `sections/partneri` | `partneri` | _TBD_ |
-| 10 | Pravilnik | `sections/pravilnik` | `pravilnik` | _TBD_ |
-| 11 | Prijava | `sections/prijava` | `prijava` | Strahinja |
-| 12 | Footer | `shared/footer` | `footer` | _TBD_ |
+| # | Sekcija | Folder | Grana |
+| --- | --- | --- | --- |
+| 1 | Naslovna (hero) | `sections/naslovna` | `naslovna` |
+| 2 | Navbar (header) | `shared/navbar` | `navbar` |
+| 3 | O takmičenju | `sections/o-takmicenju` | `o-takmicenju` |
+| 4 | Nagrade | `sections/nagrade` | `nagrade` |
+| 5 | Agenda | `sections/agenda` | `agenda` |
+| 6 | Radionice | `sections/radionice` | `radionice` |
+| 7 | Pitanja | `sections/pitanja` | `pitanja` |
+| 8 | Tim (org tim) | `sections/tim` | `tim` |
+| 9 | Partneri | `sections/partneri` | `partneri` |
+| 10 | Pravilnik | `sections/pravilnik` | `pravilnik` |
+| 11 | Prijava | `sections/prijava` | `prijava` |
+| 12 | Footer | `shared/footer` | `footer` |
 
 ### Ponašanje i animacije po sekcijama
 
