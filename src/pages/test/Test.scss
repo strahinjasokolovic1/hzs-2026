@@ -1,0 +1,27 @@
+// Prugasti prazan prostor iznad i ispod sekcije koja se testira.
+// Ako nešto iz sekcije "curi" van nje, videće se preko ovih pruga.
+.test-page {
+  // Pruge su u najnižem sloju (z-index: -1 unutar ovog konteksta), pa sve
+  // što izlazi iz sekcije uvek se crta preko njih i ne može da se sakrije.
+  isolation: isolate;
+  min-height: calc(100 * var(--app-dvh));
+  background: $color-white;
+}
+
+.test-spacer {
+  position: relative;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(50 * var(--app-dvh));
+  color: rgba($color-black, 0.5);
+  font-family: monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba($color-black, 0.06) 0 12px,
+    rgba($color-black, 0.12) 12px 24px
+  );
+}

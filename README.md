@@ -122,8 +122,11 @@ hzs-2026/
     ├── pages/
     │   ├── home/
     │   │   └── Home.tsx
-    │   └── main/
-    │       └── Main.tsx
+    │   ├── main/
+    │   │   └── Main.tsx
+    │   └── test/
+    │       ├── Test.scss
+    │       └── Test.tsx
     ├── routes/
     │   └── sectionRoutes.ts
     ├── styles/
@@ -135,7 +138,7 @@ hzs-2026/
 
 Napomene:
 
-- `src/pages/` sadrži page komponente (`Home.tsx`, `Main.tsx`).
+- `src/pages/` sadrži page komponente (`Home.tsx`, `Main.tsx`) i test stranicu `Test.tsx` (vidi [Testiranje sekcije](#testiranje-sekcije-testtsx)).
 - `src/components/sections/` sadrži glavne sekcije sajta.
 - `src/components/shared/` sadrži komponente koje se pojavljuju na više mesta: `Navbar` (header) i `Footer`.
 - `src/components/-layout/Layout.tsx` renderuje `Navbar` iznad svake stranice.
@@ -328,6 +331,49 @@ Rute su definisane u `src/routes/sectionRoutes.ts`:
 
 `Navbar` za linkove u meniju treba da koristi `SECTION_ROUTES` iz tog fajla, a ne da ih hardkoduje.
 
+### Testiranje sekcije (`Test.tsx`)
+
+Dok radiš na svojoj sekciji, možeš da je proveriš samu, bez ostalih sekcija, na stranici:
+
+```text
+http://localhost:5173/#/test
+```
+
+Ta stranica renderuje `src/pages/test/Test.tsx`. U njemu zameniš `Example` svojom sekcijom:
+
+```tsx
+import Agenda from '@/components/sections/agenda/Agenda';
+import './Test.scss';
+
+const Test = () => {
+  return (
+    <div className="test-page">
+      <div className="test-spacer">prostor iznad sekcije</div>
+
+      <Agenda />
+
+      <div className="test-spacer">prostor ispod sekcije</div>
+    </div>
+  );
+};
+```
+
+Iznad i ispod sekcije stoji prazan prugasti prostor (pola visine ekrana). Ako nešto iz tvoje sekcije izlazi van nje (dekoracija, negativan margin, `position: absolute`, animacija), videće se preko pruga, a ne preko tuđe sekcije. Tako odmah vidiš da li će tvoja sekcija "ulaziti" u sekciju iznad ili ispod nje.
+
+`/test` se renderuje bez navbara, da ništa ne prekriva sekciju. Ako testiraš navbar, importuj `Navbar` u `Test.tsx` kao bilo koju sekciju.
+
+**Izmene u `Test.tsx` se ne commituju.** Svi koriste isti fajl, pa bi svaki commit tog fajla napravio merge konflikt. Pre commita ga vrati na original:
+
+```bash
+git restore src/pages/test/Test.tsx
+```
+
+Ili, ako koristiš `git add .`, posle toga:
+
+```bash
+git restore --staged --worktree src/pages/test/Test.tsx
+```
+
 ### Example komponenta
 
 [`src/components/Example/`](src/components/Example/) služi samo kao mala referenca za strukturu React komponente i SCSS konvencije u ovom projektu. Ne renderuje se u finalnoj aplikaciji.
@@ -412,6 +458,8 @@ src/index.scss
 src/App.scss
 src/pages/home/Home.tsx
 src/pages/main/Main.tsx
+src/pages/test/Test.tsx      (lokalno menjaš za testiranje, ali ne commituješ)
+src/pages/test/Test.scss
 src/components/-layout/Layout.tsx
 src/routes/sectionRoutes.ts
 src/styles/_variables.scss
@@ -816,6 +864,7 @@ Primer dekorativne slike:
 - Ne merge-ovati direktno u `main`.
 - Menjati samo fajlove svoje sekcije i `src/assets/<sekcija>/` (vidi [Kako izbeći merge konflikte](#kako-izbeći-merge-konflikte)).
 - Ne menjati `id` root elementa sekcije.
+- Ne commitovati izmene u `src/pages/test/Test.tsx`.
 - Sve CSS klase i `@keyframes` imaju prefiks sekcije.
 - Dimenzije iz Figme pisati preko formule za skaliranje, ne u fiksnim `px`.
 - Ne hardkodovati globalne boje i breakpointove ako postoje SCSS tokeni.
