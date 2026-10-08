@@ -745,44 +745,55 @@ Vite konfiguracija u `vite.config.ts` ih automatski dodaje svakom SCSS fajlu:
 
 Zbog toga ih u komponentnim SCSS fajlovima nije potrebno ručno importovati.
 
-Trenutni color tokeni (preuzeti iz S2S 2026, treba ih uskladiti sa HZS Figmom):
+Trenutni color tokeni:
 
 ```scss
-$color-yellow: #FFD720;
-$color-blue: #2062D4;
-$color-blue-dark: #134595;
-$color-white: #FFFFFF;
-$color-black: #000000;
+$color-light-green: #C4F2B5;
+$color-green: #76E671;
+$color-dark-green: #1DBB61;
+
+$color-light-purple: #89198E;
+$color-purple: #633174;
+$color-dark-purple: #3B0D4A;
+
+$color-gray: #6A717C;
+$color-dark-gray: #4B4E53;
+
+$color-white: #E3E9F2;
+$color-black: #1C160D;
 ```
+
+> **Čista bela `#FFFFFF` i čista crna `#000000` se ne koriste.** Gde u dizajnu piše "bela" ili "crna", koristi `$color-white` (`#E3E9F2`) i `$color-black` (`#1C160D`). Isto važi i za `white`, `black`, `#fff`, `#000`, `rgb(255, 255, 255)` i `rgb(0, 0, 0)`.
 
 Nemoj hardkodovati brand boje po komponentama ako već postoji odgovarajući token.
 
 Koristi:
 
 ```scss
-color: $color-blue;
-background: $color-yellow;
+color: $color-dark-purple;
+background: $color-light-green;
 ```
 
 umesto:
 
 ```scss
-color: #2062d4;
+color: #3b0d4a;
 ```
 
 Trenutni font tokeni:
 
 ```scss
-$font-display: 'Jost', sans-serif;
-$font-body: 'Figtree', sans-serif;
-$font-accent: 'Mansalva', cursive;
+$font-display: 'Edit Undo BRK', monospace;
+$font-accent: 'VT323', monospace;
+$font-body: 'Roboto', sans-serif;
 ```
+
+Fontovi `VT323` i `Roboto` se učitavaju sa Google Fonts u `index.html`. Font `Edit Undo BRK` nije na Google Fonts. Njegov fajl (`.woff2`/`.ttf`) treba dodati u `src/assets/fonts/` i registrovati ga sa `@font-face` u `src/index.scss`. Dok se to ne uradi, naslovi sa `$font-display` se prikazuju u rezervnom `monospace` fontu.
 
 Trenutni font weight tokeni:
 
 ```scss
 $font-regular: 400;
-$font-black: 900;
 ```
 
 ### Media queries
@@ -868,6 +879,7 @@ Primer dekorativne slike:
 - Sve CSS klase i `@keyframes` imaju prefiks sekcije.
 - Dimenzije iz Figme pisati preko formule za skaliranje, ne u fiksnim `px`.
 - Ne hardkodovati globalne boje i breakpointove ako postoje SCSS tokeni.
+- Ne koristiti čistu belu `#FFFFFF` i čistu crnu `#000000`, nego `$color-white` i `$color-black`.
 - Koristi SCSS tokene iz `src/styles/`.
 - Pisati TypeScript (`.tsx` za React komponente, `.ts` za ostalu TS logiku).
 - Pre Pull Request-a proveriti:

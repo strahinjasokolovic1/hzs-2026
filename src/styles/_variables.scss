@@ -1,21 +1,27 @@
-// TODO: vrednosti su preuzete iz S2S 2026 - uskladiti sa HZS 2026 Figmom.
-// Nazive tokena ne menjati bez dogovora (koriste ih sve sekcije).
-
 // Brand colors
-$color-yellow: #FFD720;
-$color-blue: #2062D4;
-$color-blue-dark: #134595;
-$color-white: #FFFFFF;
-$color-black: #000000;
+// Čista bela (#FFFFFF) i čista crna (#000000) se NE koriste.
+// Umesto njih uvek $color-white i $color-black.
+$color-light-green: #C4F2B5;
+$color-green: #76E671;
+$color-dark-green: #1DBB61;
+
+$color-light-purple: #89198E;
+$color-purple: #633174;
+$color-dark-purple: #3B0D4A;
+
+$color-gray: #6A717C;
+$color-dark-gray: #4B4E53;
+
+$color-white: #E3E9F2;
+$color-black: #1C160D;
 
 // Typography
-$font-display: 'Jost', sans-serif;
-$font-body: 'Figtree', sans-serif;
-$font-accent: 'Mansalva', cursive;
+$font-display: 'Edit Undo BRK', monospace;
+$font-accent: 'VT323', monospace;
+$font-body: 'Roboto', sans-serif;
 
 // Font weights
 $font-regular: 400;
-$font-black: 900;
 
 // Shared page/section heading scale
 // Sekcija koja ga koristi mora da definiše --section-design-width (vidi README).
