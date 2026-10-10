@@ -1,12 +1,114 @@
-// Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--o-takmicenju-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--o-takmicenju-mobile-design-width) * PX / 390)
 .o-takmicenju {
-  --o-takmicenju-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --o-takmicenju-design-width: 100vw;
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--o-takmicenju-design-width) * 20 / 1440) 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__title-img {
+    width: calc(var(--o-takmicenju-design-width) * 480 / 1440);
+    height: auto;
+    margin-bottom: calc(var(--o-takmicenju-design-width) * 10 / 1440);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  &__frame-container {
+    position: relative;
+    width: calc(var(--o-takmicenju-design-width) * 1100 / 1440);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__frame {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    &--desktop {
+      display: block;
+    }
+
+    &--mobile {
+      display: none;
+    }
+  }
+
+  &__text-box {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; // Nema skrola ni na desktopu
+
+    p {
+      color: #ffffff;
+      /* Povećan font na desktopu sa 18 na 22 (po dizajn formuli) */
+      font-size: calc(var(--o-takmicenju-design-width) * 22 / 1440);
+      line-height: 1.6;
+      text-align: center;
+      margin: 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  }
 }
 
-@media #{$mobile} {
+// Mobile prilagođavanje
+@media (max-width: 768px) {
   .o-takmicenju {
-    --o-takmicenju-mobile-design-width: 100vw;
+    &__title-img {
+      width: 75%;
+      margin-bottom: 8px;
+    }
+
+    &__frame-container {
+      width: 90vw;
+    }
+
+    &__frame {
+      &--desktop {
+        display: none;
+      }
+
+      &--mobile {
+        display: block;
+      }
+    }
+
+    &__text-box {
+      width: 58%;
+      height: auto;
+      overflow: hidden;
+
+      position: absolute;
+      left: 50%;
+      top: 55%; 
+      transform: translate(-50%, -50%);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        font-size: 13px;
+        line-height: 1.45;
+        margin: 0;
+      }
+    }
   }
 }
