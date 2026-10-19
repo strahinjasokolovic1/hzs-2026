@@ -11,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--pitanja-design-width) * 48 / 1440);
+  gap: calc(var(--pitanja-design-width) * 24 / 1440);
   overflow: hidden;
 
   background-color: purple;
@@ -45,7 +45,7 @@
 
 .pitanja-marquee-container {
   width: 100%;
-  padding-block: calc(var(--pitanja-design-width) * 44 / 1440);
+  padding-block: calc(var(--pitanja-design-width) * 45 / 1440);
   overflow: hidden;
   display: flex;
 }
@@ -54,7 +54,7 @@
   display: flex;
   align-items: center;
   width: max-content;
-  animation: pitanja-scroll-track 15s linear infinite;
+  animation: pitanja-scroll-track 28s linear infinite;
 }
 
 .pitanja-marquee-track:has(.pitanje-boca-hitbox:hover),
@@ -66,8 +66,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--pitanja-design-width) * 600 / 1440);
-  height: calc(var(--pitanja-design-width) * 560 / 1440);
+  width: calc(var(--pitanja-design-width) * 570 / 1440);
+  height: calc(var(--pitanja-design-width) * 640 / 1440);
   flex-shrink: 0;
 }
 

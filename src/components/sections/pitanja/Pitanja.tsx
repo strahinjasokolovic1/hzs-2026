@@ -1,24 +1,36 @@
-import { useState } from 'react';
-import desnaStrelicaImg from '@/assets/pitanja/desna_strelica.png';
-import levaStrelicaImg from '@/assets/pitanja/leva_strelica.png';
-import naslovMaliImg from '@/assets/pitanja/naslov_mali.png';
-import naslovVelikiImg from '@/assets/pitanja/naslov_veliki.png';
-import './Pitanja.scss';
-import PitanjeBoca from './PitanjeBoca';
+import { useState } from "react";
+import desnaStrelicaImg from "@/assets/pitanja/desna_strelica.png";
+import levaStrelicaImg from "@/assets/pitanja/leva_strelica.png";
+import naslovMaliImg from "@/assets/pitanja/naslov_mali.png";
+import naslovVelikiImg from "@/assets/pitanja/naslov_veliki.png";
+import "./Pitanja.scss";
+import PitanjeBoca from "./PitanjeBoca";
 
-const QUESTIONS: string[] = ['1', '2', '3', '4', '5', '6', '7'];
-const ANSWERS: string[] = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const QUESTIONS: string[] = [
+  "Koje TEHNOLOGIJE su dozvoljene za KORIŠĆENJE tokom hakatona?",
+  "Da li postoje neka PRAVILA ILI OGRANIČENJA prilikom formiranja timova?",
+  "Da li će takmičarima biti dodeljeni MENTORI tokom takmičenja?",
+  "Kako se PRIJAVITI za učešće na HAKATONU?",
+  "Da li je potrebno prethodno znanje iz ODREĐENE TEHNOLOGIJE?",
+  "Kako se donosi odluka o POBEDNIKU takmičenja?",
+];
+const ANSWERS: string[] = [
+  "Takmicari mogu koristiti tehnologije po izboru, internet i bilo koju dodatnu literaturu, koja im moze pomoci tokom takmicenja.",
+  "Tim treba da ima tri ili četiri člana i svi učesnici moraju biti srednjoškolci iz Republike Srbije. Mogu biti različitih godišta i iz različitih škola.",
+  "Svakom timu biće dodeljen stručni mentor koji će im pružati savete i sugestije, kako bi maksimalno iskoristili potencijal svojih ideja.",
+  "Prijava se vrši putem sajta individualno ili timski gde će se od individualnih prijava naknadno formirati timovi. Nakon toga sledi onlajn IT test. Najbolje timove očekuju radionice, a domaći zadatak odlučuje o ulasku u finale.",
+  "Za učešće je potrebno predznanje iz oblasti informacionih tehnologija, jer se u procesu selekcije testira znanje svakog člana tima pojedinačno.",
+  "Svaki tim ima 10 minuta za prezentaciju svoje ideje i rešenja stručnom žiriju, nakon čega žiri postavlja dodatna pitanja u trajanju od 5 minuta. Nakon svih prezentacija, žiri proglašava pobednike takmičenja.",
+];
 
 const Pitanja = () => {
-  const [hoveredBottleKey, setHoveredBottleKey] = useState<string | null>(null);
+  const [activeBottleKey, setActiveBottleKey] = useState<string | null>(null);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isMobileBroken, setIsMobileBroken] = useState<boolean>(false);
 
   const handlePrev = () => {
     setIsMobileBroken(false);
-    setCurrentIndex(
-      (prev) => (prev - 1 + QUESTIONS.length) % QUESTIONS.length,
-    );
+    setCurrentIndex((prev) => (prev - 1 + QUESTIONS.length) % QUESTIONS.length);
   };
 
   const handleNext = () => {
@@ -52,9 +64,9 @@ const Pitanja = () => {
                 <PitanjeBoca
                   pitanje={item}
                   odgovor={ANSWERS[index]}
-                  isBroken={hoveredBottleKey === key}
-                  onMouseEnter={() => setHoveredBottleKey(key)}
-                  onMouseLeave={() => setHoveredBottleKey(null)}
+                  isBroken={activeBottleKey === key}
+                  onClick={() => setActiveBottleKey(key)}
+                  onMouseLeave={() => setActiveBottleKey(null)}
                 />
               </div>
             );
@@ -67,9 +79,9 @@ const Pitanja = () => {
                 <PitanjeBoca
                   pitanje={item}
                   odgovor={ANSWERS[index]}
-                  isBroken={hoveredBottleKey === key}
-                  onMouseEnter={() => setHoveredBottleKey(key)}
-                  onMouseLeave={() => setHoveredBottleKey(null)}
+                  isBroken={activeBottleKey === key}
+                  onClick={() => setActiveBottleKey(key)}
+                  onMouseLeave={() => setActiveBottleKey(null)}
                 />
               </div>
             );
@@ -120,7 +132,3 @@ const Pitanja = () => {
 };
 
 export default Pitanja;
-
-
-
-

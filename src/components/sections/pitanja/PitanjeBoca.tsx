@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import "./PitanjeBoca.scss";
 import bocaImg from "@/assets/pitanja/boca.png";
 import razbijenaBocaImg from "@/assets/pitanja/razbijena_boca.png";
@@ -10,6 +11,33 @@ interface PitanjeBocaProps {
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
+
+const TypewriterAnswer = ({ text }: { text: string }) => {
+  const [visibleCount, setVisibleCount] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setVisibleCount((prev) => {
+        if (prev >= text.length) {
+          window.clearInterval(intervalId);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 22);
+
+    return () => window.clearInterval(intervalId);
+  }, [text]);
+
+  return (
+    <>
+      <span>{text.slice(0, visibleCount)}</span>
+      <span className="pitanje-boca-text-ghost">
+        {text.slice(visibleCount)}
+      </span>
+    </>
+  );
+};
 
 const PitanjeBoca = ({
   pitanje,
@@ -43,9 +71,12 @@ const PitanjeBoca = ({
           draggable={false}
         />
       )}
-      <p className="pitanje-boca-text">{isBroken ? odgovor : pitanje}</p>
+      <p className="pitanje-boca-text">
+        {isBroken ? <TypewriterAnswer key={odgovor} text={odgovor} /> : pitanje}
+      </p>
     </div>
   );
 };
 
 export default PitanjeBoca;
+

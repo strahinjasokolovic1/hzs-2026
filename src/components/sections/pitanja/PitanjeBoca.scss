@@ -3,8 +3,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--pitanja-design-width) * 560 / 1440);
-  height: calc(var(--pitanja-design-width) * 560 / 1440);
+  width: calc(var(--pitanja-design-width) * 640 / 1440);
+  height: calc(var(--pitanja-design-width) * 640 / 1440);
   padding: 0;
   box-sizing: border-box;
   pointer-events: none;
@@ -12,14 +12,15 @@
   transition: transform 0.3s ease;
 }
 
+.pitanje-boca:has(.pitanje-boca-hitbox:hover),
 .pitanje-boca--broken {
   transform: scale(1.12);
 }
 
 .pitanje-boca-hitbox {
   position: absolute;
-  width: calc(var(--pitanja-design-width) * 470 / 1440);
-  height: calc(var(--pitanja-design-width) * 470 / 1440);
+  width: calc(var(--pitanja-design-width) * 545 / 1440);
+  height: calc(var(--pitanja-design-width) * 545 / 1440);
   padding: 0;
   border: none;
   background: transparent;
@@ -48,8 +49,8 @@
 
 .pitanje-boca-image {
   position: absolute;
-  width: calc(var(--pitanja-design-width) * 470 / 1440);
-  height: calc(var(--pitanja-design-width) * 470 / 1440);
+  width: calc(var(--pitanja-design-width) * 545 / 1440);
+  height: calc(var(--pitanja-design-width) * 545 / 1440);
   object-fit: contain;
   image-rendering: pixelated;
   pointer-events: none;
@@ -60,8 +61,8 @@
 .pitanje-boca-splash {
   position: absolute;
   inset: 0;
-  width: calc(var(--pitanja-design-width) * 560 / 1440);
-  height: calc(var(--pitanja-design-width) * 560 / 1440);
+  width: calc(var(--pitanja-design-width) * 640 / 1440);
+  height: calc(var(--pitanja-design-width) * 640 / 1440);
   object-fit: contain;
   image-rendering: pixelated;
   pointer-events: none;
@@ -73,56 +74,65 @@
   position: relative;
   z-index: 3;
   margin: 0;
-  padding-top: calc(var(--pitanja-design-width) * 75 / 1440);
-  max-width: calc(var(--pitanja-design-width) * 320 / 1440);
+  padding-top: calc(var(--pitanja-design-width) * 215 / 1440);
+  max-width: calc(var(--pitanja-design-width) * 395 / 1440);
   color: $color-black;
   font-family: $font-accent;
-  font-size: calc(var(--pitanja-design-width) * 60 / 1440);
+  font-size: calc(var(--pitanja-design-width) * 44 / 1440);
   font-weight: $font-regular;
-  line-height: 1.1;
+  line-height: 1.05;
   text-align: center;
   white-space: normal;
-  word-break: break-word;
+  overflow-wrap: break-word;
   pointer-events: none;
 }
 
 .pitanje-boca--broken .pitanje-boca-text {
-  padding-top: 0;
-  max-width: calc(var(--pitanja-design-width) * 350 / 1440);
+  padding-top: calc(var(--pitanja-design-width) * 215 / 1440);
+  max-width: calc(var(--pitanja-design-width) * 385 / 1440);
+  font-size: calc(var(--pitanja-design-width) * 29 / 1440);
+}
+
+.pitanje-boca-text-ghost {
+  visibility: hidden;
 }
 
 @media #{$mobile} {
   .pitanje-boca {
-    width: calc(var(--pitanja-mobile-design-width) * 330 / 390);
-    height: calc(var(--pitanja-mobile-design-width) * 330 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 370 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 370 / 390);
   }
 
   .pitanje-boca-hitbox {
-    width: calc(var(--pitanja-mobile-design-width) * 277 / 390);
-    height: calc(var(--pitanja-mobile-design-width) * 277 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 315 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 315 / 390);
   }
 
   .pitanje-boca-image {
-    width: calc(var(--pitanja-mobile-design-width) * 277 / 390);
-    height: calc(var(--pitanja-mobile-design-width) * 277 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 315 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 315 / 390);
   }
 
   .pitanje-boca-splash {
-    width: calc(var(--pitanja-mobile-design-width) * 330 / 390);
-    height: calc(var(--pitanja-mobile-design-width) * 330 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 370 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 370 / 390);
   }
 
   .pitanje-boca-text {
-    padding-top: calc(var(--pitanja-mobile-design-width) * 44 / 390);
-    max-width: calc(var(--pitanja-mobile-design-width) * 190 / 390);
-    font-size: calc(var(--pitanja-mobile-design-width) * 36 / 390);
+    padding-top: calc(var(--pitanja-mobile-design-width) * 124 / 390);
+    max-width: calc(var(--pitanja-mobile-design-width) * 228 / 390);
+    font-size: calc(var(--pitanja-mobile-design-width) * 26 / 390);
   }
 
   .pitanje-boca--broken .pitanje-boca-text {
-    padding-top: 0;
-    max-width: calc(var(--pitanja-mobile-design-width) * 210 / 390);
+    padding-top: calc(var(--pitanja-mobile-design-width) * 124 / 390);
+    max-width: calc(var(--pitanja-mobile-design-width) * 222 / 390);
+    font-size: calc(var(--pitanja-mobile-design-width) * 17.5 / 390);
   }
 }
+
+
+
 
 
 
