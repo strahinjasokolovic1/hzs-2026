@@ -3,10 +3,158 @@
 // Mobile vrednost iz Figme (frame 390): calc(var(--pitanja-mobile-design-width) * PX / 390)
 .pitanja {
   --pitanja-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --section-design-width: var(--pitanja-design-width);
+
+  width: 100%;
+  height: calc(100 * var(--app-dvh));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pitanja-design-width) * 48 / 1440);
+  overflow: hidden;
+
+  background-color: purple;
+}
+
+.pitanja-title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pitanja-design-width) * 920 / 1440);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pitanja-title-img {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pitanja-title-img--desktop {
+  width: calc(var(--pitanja-design-width) * 2280 / 1440);
+  max-width: none;
+  height: auto;
+}
+
+.pitanja-title-img--mobile {
+  display: none;
+}
+
+.pitanja-marquee-container {
+  width: 100%;
+  padding-block: calc(var(--pitanja-design-width) * 44 / 1440);
+  overflow: hidden;
+  display: flex;
+}
+
+.pitanja-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: pitanja-scroll-track 15s linear infinite;
+}
+
+.pitanja-marquee-track:has(.pitanje-boca-hitbox:hover),
+.pitanja-marquee-track:has(.pitanje-boca--broken) {
+  animation-play-state: paused;
+}
+
+.pitanja-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pitanja-design-width) * 600 / 1440);
+  height: calc(var(--pitanja-design-width) * 560 / 1440);
+  flex-shrink: 0;
+}
+
+.pitanja-mobile-slider {
+  display: none;
+}
+
+@keyframes pitanja-scroll-track {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @media #{$mobile} {
   .pitanja {
     --pitanja-mobile-design-width: 100vw;
+    gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
+  }
+
+  .pitanja-title-container {
+    width: calc(var(--pitanja-mobile-design-width) * 342 / 390);
+  }
+
+  .pitanja-title-img--desktop {
+    display: none;
+  }
+
+  .pitanja-title-img--mobile {
+    display: block;
+    width: calc(var(--pitanja-mobile-design-width) * 874 / 390);
+    max-width: none;
+    height: auto;
+  }
+
+  .pitanja-marquee-container {
+    display: none;
+  }
+
+  .pitanja-mobile-slider {
+    width: var(--pitanja-mobile-design-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pitanja-mobile-design-width) * 24 / 390);
+  }
+
+  .pitanja-mobile-bottle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-mobile-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pitanja-mobile-design-width) * 48 / 390);
+  }
+
+  .pitanja-arrow-btn {
+    width: calc(var(--pitanja-mobile-design-width) * 71 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 71 / 390);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-arrow-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pitanja-arrow-img--right {
+    transform: translateY(calc(var(--pitanja-mobile-design-width) * 5 / 390));
   }
 }
+
