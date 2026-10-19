@@ -1,4 +1,4 @@
-import './Tim.scss';
+import "./Tim.scss";
 
 const Tim = () => {
   return <section id="tim" className="tim"></section>;
