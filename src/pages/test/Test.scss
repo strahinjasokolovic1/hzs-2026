@@ -5,7 +5,6 @@
   // što izlazi iz sekcije uvek se crta preko njih i ne može da se sakrije.
   isolation: isolate;
   min-height: calc(100 * var(--app-dvh));
-  background: $color-white;
 }
 
 .test-spacer {
@@ -19,9 +18,12 @@
   font-family: monospace;
   font-size: 14px;
   text-transform: uppercase;
-  background: repeating-linear-gradient(
-    45deg,
-    rgba($color-black, 0.06) 0 12px,
-    rgba($color-black, 0.12) 12px 24px
-  );
+  // Bela podloga je samo ispod pruga; sekcija se vidi preko globalne pozadine sajta.
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba($color-black, 0.06) 0 12px,
+      rgba($color-black, 0.12) 12px 24px
+    ),
+    $color-white;
 }

@@ -1,12 +1,533 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--radionice-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--radionice-mobile-design-width) * PX / 390)
+// Sekcija je "platno" dizajna (desktop 1440 x 1024, mobile 390 x 844) i elementi su na pozicijama iz Figme.
+// --radionice-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
 .radionice {
-  --radionice-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --radionice-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --radionice-px: calc(var(--radionice-design-width) / 1440);
+
+  width: 100%;
+  // Visina sekcije je visina platna (ne ceo ekran), da ne ostaje prazan prostor.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
+  image-rendering: pixelated;
 }
 
-@media #{$mobile} {
+.radionice-canvas {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--radionice-px) * 1440);
+  // Zatvoreno: platno se zavrsava ispod plocica (dno 654). Prozor (top 240, visina 781) treba
+  // celu visinu frame-a, pa se platno produzi tek kad se radionica otvori.
+  height: calc(var(--radionice-px) * 720);
+
+  img {
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+.radionice--open .radionice-canvas {
+  height: calc(var(--radionice-px) * 1024);
+}
+
+.radionice-title {
+  position: absolute;
+  left: calc(var(--radionice-px) * 335);
+  top: calc(var(--radionice-px) * 55);
+  width: calc(var(--radionice-px) * 770);
+}
+
+// ---------- Mreza radionica ----------
+.radionice-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radionice-grid--hidden {
+  visibility: hidden;
+}
+
+// Cela radionica (kapsula + plocica) je jedno dugme; kapsula je gore, plocica ispod.
+.radionice-item {
+  position: absolute;
+  width: calc(var(--radionice-px) * 232);
+  height: calc(var(--radionice-px) * 250);
+}
+
+.radionice-item--1 {
+  left: calc(var(--radionice-px) * 153);
+  top: calc(var(--radionice-px) * 404);
+}
+
+.radionice-item--2 {
+  left: calc(var(--radionice-px) * 453);
+  top: calc(var(--radionice-px) * 404);
+}
+
+.radionice-item--3 {
+  left: calc(var(--radionice-px) * 753);
+  top: calc(var(--radionice-px) * 404);
+}
+
+.radionice-item--4 {
+  left: calc(var(--radionice-px) * 1054);
+  top: calc(var(--radionice-px) * 404);
+}
+
+.radionice-item-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+// Kapsula je nacrtana u mrezi 36 x 18 piksela; jedan njen piksel je --radionice-capsule-art-px.
+.radionice-capsule {
+  --radionice-capsule-art-px: calc(var(--radionice-px) * 232 / 36);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--radionice-capsule-art-px) * 36);
+  height: calc(var(--radionice-capsule-art-px) * 18);
+}
+
+.radionice-capsule-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Napukla kapsula je preko cele; pri pucanju se pojavi tek posle tresenja.
+.radionice-capsule-cracked {
+  z-index: 2;
+}
+
+.radionice-capsule-cracked--breaking {
+  animation: radionice-cracked-wait 0.15s steps(1, end);
+}
+
+@keyframes radionice-cracked-wait {
+  0%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.radionice-capsule--shake {
+  animation: radionice-capsule-shake 0.15s steps(1, end);
+}
+
+@keyframes radionice-capsule-shake {
+  0% {
+    transform: translateX(calc(var(--radionice-capsule-art-px) * -1));
+  }
+  25% {
+    transform: translateX(var(--radionice-capsule-art-px)) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(calc(var(--radionice-capsule-art-px) * -1)) rotate(2deg);
+  }
+  75% {
+    transform: translateX(var(--radionice-capsule-art-px));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// Boja mehurica i kapljica prati tecnost kapsule.
+.radionice-item--1 {
+  --radionice-liquid-light: #{$color-light-green};
+  --radionice-liquid: #{$color-green};
+}
+
+.radionice-item--2 {
+  --radionice-liquid-light: #{rgba($color-white, 0.55)};
+  --radionice-liquid: #{$color-light-purple};
+}
+
+.radionice-item--3 {
+  --radionice-liquid-light: #{$color-light-purple};
+  --radionice-liquid: #{$color-purple};
+}
+
+.radionice-item--4 {
+  --radionice-liquid-light: #{$color-green};
+  --radionice-liquid: #{$color-dark-green};
+}
+
+// Tecnost "kljuca": pikseli se penju kroz tecnost (kolone 9-29, redovi 3-15 mreze kapsule).
+.radionice-bubbles {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--radionice-capsule-art-px) * 9);
+  top: calc(var(--radionice-capsule-art-px) * 3);
+  width: calc(var(--radionice-capsule-art-px) * 21);
+  height: calc(var(--radionice-capsule-art-px) * 13);
+  overflow: hidden;
+}
+
+.radionice-bubble {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--radionice-capsule-art-px) * var(--radionice-bubble-column));
+  width: var(--radionice-capsule-art-px);
+  height: var(--radionice-capsule-art-px);
+  background-color: var(--radionice-liquid-light);
+  animation: radionice-bubble-rise var(--radionice-bubble-duration) steps(14, end)
+    var(--radionice-bubble-delay) infinite;
+}
+
+@keyframes radionice-bubble-rise {
+  from {
+    transform: translateY(var(--radionice-capsule-art-px));
+  }
+  to {
+    transform: translateY(calc(var(--radionice-capsule-art-px) * -13));
+  }
+}
+
+// Kapljice: prsnu iz sredine kapsule na sve strane i padnu.
+.radionice-drops {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+}
+
+.radionice-drop {
+  position: absolute;
+  width: calc(var(--radionice-capsule-art-px) * 2);
+  height: calc(var(--radionice-capsule-art-px) * 2);
+  background-color: var(--radionice-liquid);
+  box-shadow: inset calc(var(--radionice-capsule-art-px) * -1) calc(var(--radionice-capsule-art-px) * -1) 0
+    var(--radionice-liquid-light);
+  opacity: 0;
+  animation: radionice-drop-burst 0.25s steps(5, end) 0.15s forwards;
+}
+
+@keyframes radionice-drop-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(
+      calc(var(--radionice-capsule-art-px) * var(--radionice-drop-x)),
+      calc(var(--radionice-capsule-art-px) * var(--radionice-drop-y))
+    );
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(var(--radionice-capsule-art-px) * var(--radionice-drop-x) * 1.2),
+      calc(var(--radionice-capsule-art-px) * (var(--radionice-drop-y) + 4))
+    );
+  }
+}
+
+.radionice-plaque {
+  position: absolute;
+  left: 0;
+  top: calc(var(--radionice-px) * 165);
+  width: calc(var(--radionice-px) * 232);
+  height: calc(var(--radionice-px) * 85);
+}
+
+.radionice-plaque-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.radionice-plaque-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-white;
+  font-family: $font-accent;
+  font-size: calc(var(--radionice-px) * 24);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// ---------- Prozor sa detaljima radionice (na mestu mreze, naslov sekcije ostaje) ----------
+.radionice-backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+// Prozor je spusten 28 px u odnosu na Figmu, da ima razmaka od naslova sekcije (dno je i dalje u platnu).
+.radionice-modal {
+  position: absolute;
+  left: calc(var(--radionice-px) * 120);
+  top: calc(var(--radionice-px) * 240);
+  width: calc(var(--radionice-px) * 1174);
+  height: calc(var(--radionice-px) * 781);
+  // Jedinica za sadrzaj prozora: na desktopu 1px dizajna, na telefonu uvecan prozor (vidi dole).
+  --radionice-modal-px: var(--radionice-px);
+
+  color: $color-white;
+  animation: radionice-modal-open 0.2s steps(4, end);
+}
+
+// Prozor se "rasklopi" u pixel koracima.
+@keyframes radionice-modal-open {
+  from {
+    opacity: 0;
+    transform: scale(0.85, 0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Pozicije unutar prozora su u px dizajna, merene od gornjeg levog ugla prozora.
+.radionice-modal-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.radionice-modal-frame--mobile {
+  display: none !important;
+}
+
+.radionice-modal-title {
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 546);
+  top: calc(var(--radionice-modal-px) * 69);
+  margin: 0;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--radionice-modal-px) * 47.7);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Slot za sliku je nacrtan u okviru; slika se seče na njegov unutrasnji deo.
+.radionice-modal-photo {
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 172);
+  top: calc(var(--radionice-modal-px) * 65);
+  width: calc(var(--radionice-modal-px) * 192);
+  height: calc(var(--radionice-modal-px) * 172);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    image-rendering: auto;
+  }
+}
+
+// Ime i tema: VT323 kao ostali tekst na sajtu; blok je levo od dugmeta X (ne ide ispod njega).
+.radionice-modal-lecturer {
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 840);
+  top: calc(var(--radionice-modal-px) * 70);
+  width: calc(var(--radionice-modal-px) * 210);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--radionice-modal-px) * 6);
+  font-family: $font-accent;
+  font-size: calc(var(--radionice-modal-px) * 30);
+  line-height: 1;
+  text-align: center;
+
+  span:last-child {
+    color: $color-light-green;
+  }
+}
+
+.radionice-modal-description {
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 168);
+  top: calc(var(--radionice-modal-px) * 283);
+  width: calc(var(--radionice-modal-px) * 945);
+  height: calc(var(--radionice-modal-px) * 400);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-accent;
+  font-size: calc(var(--radionice-modal-px) * 40);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.radionice-modal-close {
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 1061);
+  top: calc(var(--radionice-modal-px) * 52);
+  width: calc(var(--radionice-modal-px) * 54);
+  height: calc(var(--radionice-modal-px) * 54);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:active img {
+    transform: translateY(calc(var(--radionice-modal-px) * 2));
+  }
+}
+
+// ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844), ogranicen visinom ----------
+@media #{$mobile}, #{$tablet} and (orientation: portrait) {
   .radionice {
-    --radionice-mobile-design-width: 100vw;
+    --radionice-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --radionice-px: calc(var(--radionice-mobile-design-width) / 390);
+  }
+
+  // Plocice se zavrsavaju na 645, a prozor na ~684, pa platno ne mora da bude 844 i ne menja se pri otvaranju.
+  .radionice-canvas,
+  .radionice--open .radionice-canvas {
+    width: calc(var(--radionice-px) * 390);
+    height: calc(var(--radionice-px) * 720);
+  }
+
+  .radionice-title {
+    left: calc(var(--radionice-px) * 42);
+    top: calc(var(--radionice-px) * 38);
+    width: calc(var(--radionice-px) * 305);
+  }
+
+  // Na telefonu je kapsula levo, plocica desno, 5 redova.
+  .radionice-item {
+    left: calc(var(--radionice-px) * 27);
+    width: calc(var(--radionice-px) * 334);
+    height: calc(var(--radionice-px) * 74);
+  }
+
+  .radionice-item--1 {
+    top: calc(var(--radionice-px) * 160);
+  }
+
+  .radionice-item--2 {
+    top: calc(var(--radionice-px) * 297);
+  }
+
+  .radionice-item--3 {
+    top: calc(var(--radionice-px) * 434);
+  }
+
+  .radionice-item--4 {
+    top: calc(var(--radionice-px) * 571);
+  }
+
+  .radionice-capsule {
+    --radionice-capsule-art-px: calc(var(--radionice-px) * 148 / 36);
+  }
+
+  .radionice-plaque {
+    left: calc(var(--radionice-px) * 184);
+    top: calc(var(--radionice-px) * 10);
+    width: calc(var(--radionice-px) * 150);
+    height: calc(var(--radionice-px) * 55);
+  }
+
+  .radionice-plaque-label {
+    font-size: calc(var(--radionice-px) * 19.5);
+  }
+
+  // Na telefonu je prozor uvecan (370 umesto 311 px iz dizajna), zajedno sa celim sadrzajem.
+  .radionice-modal {
+    --radionice-modal-px: calc(var(--radionice-px) * 370 / 311);
+
+    left: calc(var(--radionice-px) * 10);
+    top: calc(var(--radionice-px) * 128);
+    width: calc(var(--radionice-modal-px) * 311);
+    height: calc(var(--radionice-modal-px) * 467);
+  }
+
+  .radionice-modal-frame--desktop {
+    display: none !important;
+  }
+
+  .radionice-modal-frame--mobile {
+    display: block !important;
+  }
+
+  .radionice-modal-title {
+    left: 0;
+    top: calc(var(--radionice-modal-px) * 31);
+    width: 100%;
+    font-size: calc(var(--radionice-modal-px) * 19.5);
+    text-align: center;
+  }
+
+  .radionice-modal-photo {
+    left: calc(var(--radionice-modal-px) * 26);
+    top: calc(var(--radionice-modal-px) * 69);
+    width: calc(var(--radionice-modal-px) * 70);
+    height: calc(var(--radionice-modal-px) * 76);
+  }
+
+  .radionice-modal-lecturer {
+    left: calc(var(--radionice-modal-px) * 108);
+    top: calc(var(--radionice-modal-px) * 90);
+    width: calc(var(--radionice-modal-px) * 144);
+    gap: calc(var(--radionice-modal-px) * 3);
+    font-size: calc(var(--radionice-modal-px) * 19.5);
+  }
+
+  .radionice-modal-description {
+    left: calc(var(--radionice-modal-px) * 18);
+    top: calc(var(--radionice-modal-px) * 178);
+    width: calc(var(--radionice-modal-px) * 266);
+    height: calc(var(--radionice-modal-px) * 240);
+    font-size: calc(var(--radionice-modal-px) * 19.5);
+    line-height: 1.15;
+  }
+
+  .radionice-modal-close {
+    left: calc(var(--radionice-modal-px) * 256);
+    top: calc(var(--radionice-modal-px) * 23);
+    width: calc(var(--radionice-modal-px) * 31);
+    height: calc(var(--radionice-modal-px) * 31);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radionice-capsule--shake,
+  .radionice-capsule-cracked--breaking,
+  .radionice-bubble,
+  .radionice-modal {
+    animation: none;
+  }
+
+  .radionice-drops {
+    display: none;
   }
 }

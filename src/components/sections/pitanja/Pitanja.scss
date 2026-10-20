@@ -1,12 +1,173 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
 // Desktop vrednost iz Figme (frame 1440): calc(var(--pitanja-design-width) * PX / 1440)
 // Mobile vrednost iz Figme (frame 390): calc(var(--pitanja-mobile-design-width) * PX / 390)
 .pitanja {
-  --pitanja-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --pitanja-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --section-design-width: var(--pitanja-design-width);
+
+  width: 100%;
+  // Visina po sadrzaju (ne ceo ekran), da ne ostaje prazan prostor iznad i ispod.
+  // Dole nema razmaka: traka vec ima prostor ispod boce za razbijenu bocu (scale 1.12 + prskanje).
+  padding-top: calc(var(--pitanja-design-width) * 40 / 1440);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pitanja-design-width) * 24 / 1440);
+  overflow: hidden;
+
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
+  image-rendering: pixelated;
+}
+
+.pitanja-title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pitanja-design-width) * 920 / 1440);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pitanja-title-img {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Figma: "pit naslov 1" je 1479 x 185. flex-shrink: 0 da ga flex ne sabije na prirodnu velicinu.
+.pitanja-title-img--desktop {
+  width: calc(var(--pitanja-design-width) * 1479 / 1440);
+  max-width: none;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.pitanja-title-img--mobile {
+  display: none;
+}
+
+.pitanja-marquee-container {
+  width: 100%;
+  padding-block: calc(var(--pitanja-design-width) * 45 / 1440);
+  overflow: hidden;
+  display: flex;
+  // Traka se prevlaci misem/prstom; vertikalni skrol stranice i dalje radi.
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pitanja-marquee-container--dragging,
+.pitanja-marquee-container--dragging .pitanje-boca-hitbox {
+  cursor: grabbing;
+}
+
+// Pomeranje trake (automatsko i prevlacenje) radi Pitanja.tsx preko transform-a.
+.pitanja-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.pitanja-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pitanja-design-width) * 570 / 1440);
+  height: calc(var(--pitanja-design-width) * 640 / 1440);
+  flex-shrink: 0;
+}
+
+.pitanja-mobile-slider {
+  display: none;
+}
+
+// Uspravan tablet: platno ograniceno sirinom ostavlja pola ekrana prazno,
+// pa se desktop raspored uvecava (boce i naslov i dalje staju u sirinu).
+@media #{$tablet} and (orientation: portrait) {
+  .pitanja {
+    --pitanja-design-width: min(calc(100vw * 1.4), calc(140.625 * var(--app-svh)));
+  }
 }
 
 @media #{$mobile} {
   .pitanja {
-    --pitanja-mobile-design-width: 100vw;
+    // Ograniceno visinom (mobile frame 390 x 844), da boca i strelice uvek stanu u ekran.
+    --pitanja-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    padding-block: calc(var(--pitanja-mobile-design-width) * 40 / 390);
+    gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
+  }
+
+  .pitanja-title-container {
+    width: calc(var(--pitanja-mobile-design-width) * 342 / 390);
+  }
+
+  .pitanja-title-img--desktop {
+    display: none;
+  }
+
+  .pitanja-title-img--mobile {
+    display: block;
+    width: calc(var(--pitanja-mobile-design-width) * 874 / 390);
+    max-width: none;
+    height: auto;
+  }
+
+  .pitanja-marquee-container {
+    display: none;
+  }
+
+  .pitanja-mobile-slider {
+    width: var(--pitanja-mobile-design-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pitanja-mobile-design-width) * 24 / 390);
+  }
+
+  .pitanja-mobile-bottle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-mobile-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pitanja-mobile-design-width) * 64 / 390);
+  }
+
+  .pitanja-arrow-btn {
+    width: calc(var(--pitanja-mobile-design-width) * 96 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 96 / 390);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-arrow-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pitanja-arrow-img--right {
+    transform: translateY(calc(var(--pitanja-mobile-design-width) * 5 / 390));
   }
 }
+

@@ -1,12 +1,334 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--partneri-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--partneri-mobile-design-width) * PX / 390)
+// --partneri-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
+// Vrednosti ispod su px iz Figme pomnozeni sa --partneri-px.
+// Traka (sprat) na telefonu je ista kao na desktopu, samo umanjena, pa ima svoju jedinicu --partneri-row-px.
 .partneri {
-  --partneri-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --partneri-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --partneri-px: calc(var(--partneri-design-width) / 1440);
+  --partneri-row-px: var(--partneri-px);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--partneri-px) * 23);
+  padding-bottom: calc(var(--partneri-px) * 29);
+  overflow: hidden;
+}
+
+.partneri-title,
+.partneri-pokrovitelj-label,
+.partneri-pokrovitelj-tank-img,
+.partneri-category-label,
+.partneri-tank-img,
+.partneri-screw-img,
+.partneri-conveyor-belt {
+  image-rendering: pixelated;
+  user-select: none;
+  pointer-events: none;
+}
+
+.partneri-title {
+  display: block;
+  width: calc(var(--partneri-px) * 585);
+  height: auto;
+}
+
+// Pokrovitelj: natpis levo, veliki tank desno (pozicije iz Figme).
+.partneri-pokrovitelj {
+  position: relative;
+  width: var(--partneri-design-width);
+  height: calc(var(--partneri-px) * 441);
+  margin-top: calc(var(--partneri-px) * -4);
+}
+
+.partneri-pokrovitelj-label {
+  position: absolute;
+  top: calc(var(--partneri-px) * 193);
+  left: calc(var(--partneri-px) * 91);
+  width: calc(var(--partneri-px) * 721);
+  height: auto;
+}
+
+.partneri-pokrovitelj-tank {
+  // Tank je nacrtan u mrezi 80 x 70 piksela; jedan njegov piksel:
+  --partneri-tank-art-px: calc(var(--partneri-px) * 503 / 80);
+
+  position: absolute;
+  top: 0;
+  left: calc(var(--partneri-px) * 900);
+  width: calc(var(--partneri-tank-art-px) * 80);
+}
+
+.partneri-pokrovitelj-tank-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// Tecnost u tanku (kolone 33-51, redovi 10-46 mreze tanka), mehurici izlaze na vrhu.
+.partneri-bubbles {
+  position: absolute;
+  left: calc(var(--partneri-tank-art-px) * 33);
+  top: calc(var(--partneri-tank-art-px) * 10);
+  width: calc(var(--partneri-tank-art-px) * 19);
+  height: calc(var(--partneri-tank-art-px) * 37);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// Mehuric je 1 piksel tanka (ili 1 x 2) i penje se piksel po piksel.
+.partneri-bubble {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-column));
+  width: var(--partneri-tank-art-px);
+  height: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-height));
+  background-color: $color-light-green;
+  animation: partneri-bubble-rise var(--partneri-bubble-duration) steps(39, end)
+    var(--partneri-bubble-delay) infinite;
+}
+
+@keyframes partneri-bubble-rise {
+  from {
+    transform: translateY(calc(var(--partneri-tank-art-px) * 2));
+  }
+  to {
+    transform: translateY(calc(var(--partneri-tank-art-px) * -37));
+  }
+}
+
+.partneri-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.partneri-category-label {
+  display: block;
+  height: auto;
+}
+
+// Razmaci natpisa i trake razlikuju se po kategoriji (izmereno iz Figme).
+.partneri-category--robni {
+  .partneri-category-label {
+    width: calc(var(--partneri-px) * 234);
+    margin-top: calc(var(--partneri-px) * 24);
+  }
+
+  .partneri-conveyor {
+    margin-top: calc(var(--partneri-px) * 70);
+  }
+}
+
+.partneri-category--godisnji {
+  .partneri-category-label {
+    width: calc(var(--partneri-px) * 384);
+    margin-top: calc(var(--partneri-px) * -4);
+  }
+
+  .partneri-conveyor {
+    margin-top: calc(var(--partneri-px) * 54);
+  }
+}
+
+.partneri-category--medijski {
+  .partneri-category-label {
+    width: calc(var(--partneri-px) * 384);
+    margin-top: calc(var(--partneri-px) * 52);
+  }
+
+  .partneri-conveyor {
+    margin-top: calc(var(--partneri-px) * 54);
+  }
+}
+
+// Traka ide preko cele sirine ekrana; tankovi se pomeraju po njoj, a srafovi se vrte u mestu.
+.partneri-conveyor {
+  position: relative;
+  width: 100%;
+  height: calc(var(--partneri-row-px) * 319);
+  overflow: hidden;
+  // Traka se prevlaci misem/prstom; vertikalni skrol stranice i dalje radi.
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.partneri-conveyor--dragging {
+  cursor: grabbing;
+}
+
+.partneri-conveyor-belt {
+  position: absolute;
+  top: calc(var(--partneri-row-px) * 223);
+  left: 0;
+  width: 100%;
+  height: calc(var(--partneri-row-px) * 64);
+  background-image: url("@/assets/partneri/traka.png");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+}
+
+.partneri-conveyor-screws {
+  position: absolute;
+  inset: 0;
+}
+
+.partneri-screw {
+  position: absolute;
+  top: calc(var(--partneri-row-px) * 258);
+  left: calc(var(--partneri-row-px) * (13 + 110 * var(--partneri-screw-index) - 13.5));
+  width: calc(var(--partneri-row-px) * 27);
+  height: calc(var(--partneri-row-px) * 27);
+}
+
+.partneri-screw--tilted {
+  transform: rotate(45deg);
+}
+
+.partneri-screw-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  // Vrti se u koracima od 45°, da pikseli ostanu ostri (naizmenicno "+" i "x").
+  animation: partneri-screw-spin 1.6s steps(8, end) infinite;
+}
+
+@keyframes partneri-screw-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+// Pomeranje (automatsko i prevlacenje) radi useConveyorDrag.ts preko transform-a.
+.partneri-conveyor-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.partneri-tank {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--partneri-row-px) * 375);
+  height: calc(var(--partneri-row-px) * 257);
+}
+
+.partneri-tank-img {
+  position: absolute;
+  top: 0;
+  left: calc(var(--partneri-row-px) * 23);
+  width: calc(var(--partneri-row-px) * 257);
+  height: calc(var(--partneri-row-px) * 257);
+}
+
+// Zeleni deo tanka (iz slike tanka), logo je centriran u njemu.
+.partneri-tank-logo {
+  position: absolute;
+  top: calc(var(--partneri-row-px) * 72);
+  left: calc(var(--partneri-row-px) * (23 + 12));
+  width: calc(var(--partneri-row-px) * 229);
+  height: calc(var(--partneri-row-px) * 144);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partneri-logo {
+  display: block;
+  max-width: 90%;
+  max-height: 85%;
+  object-fit: contain;
+  user-select: none;
 }
 
 @media #{$mobile} {
   .partneri {
     --partneri-mobile-design-width: 100vw;
+    --partneri-px: calc(var(--partneri-mobile-design-width) / 390);
+    // Traka na telefonu je desktop traka umanjena na 39%.
+    --partneri-row-px: calc(var(--partneri-px) * 0.39);
+
+    padding-top: calc(var(--partneri-px) * 46);
+    padding-bottom: calc(var(--partneri-px) * 11);
+  }
+
+  .partneri-title {
+    width: calc(var(--partneri-px) * 324);
+  }
+
+  // Na telefonu su natpis i tank jedan ispod drugog.
+  .partneri-pokrovitelj {
+    width: var(--partneri-mobile-design-width);
+    height: auto;
+    margin-top: 0;
+  }
+
+  .partneri-pokrovitelj-label {
+    position: static;
+    display: block;
+    width: calc(var(--partneri-px) * 216);
+    margin: calc(var(--partneri-px) * 16) auto 0;
+  }
+
+  .partneri-pokrovitelj-tank {
+    --partneri-tank-art-px: calc(var(--partneri-px) * 321 / 80);
+
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: calc(var(--partneri-px) * 30) auto 0;
+  }
+
+  .partneri-category--robni {
+    .partneri-category-label {
+      width: calc(var(--partneri-px) * 75);
+      margin-top: calc(var(--partneri-px) * 14);
+    }
+
+    .partneri-conveyor {
+      margin-top: calc(var(--partneri-px) * 30);
+    }
+  }
+
+  .partneri-category--godisnji {
+    .partneri-category-label {
+      width: calc(var(--partneri-px) * 123);
+      margin-top: 0;
+    }
+
+    .partneri-conveyor {
+      margin-top: calc(var(--partneri-px) * 41);
+    }
+  }
+
+  .partneri-category--medijski {
+    .partneri-category-label {
+      width: calc(var(--partneri-px) * 123);
+      margin-top: calc(var(--partneri-px) * 20);
+    }
+
+    .partneri-conveyor {
+      margin-top: calc(var(--partneri-px) * 30);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partneri-bubble,
+  .partneri-screw-img {
+    animation: none;
   }
 }
