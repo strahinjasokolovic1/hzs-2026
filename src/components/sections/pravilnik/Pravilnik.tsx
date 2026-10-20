@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import dusa1Img from '@/assets/pravilnik/dusa-1.png';
 import dusa2Img from '@/assets/pravilnik/dusa-2.png';
 import dusa3Img from '@/assets/pravilnik/dusa-3.png';
@@ -9,6 +9,19 @@ import strelicaDesnaImg from '@/assets/pravilnik/strelica-desna.png';
 import strelicaLevaImg from '@/assets/pravilnik/strelica-leva.png';
 import './Pravilnik.scss';
 import { RULE_PAGES } from './pravilnikData';
+import { useSoulDrag } from './useSoulDrag';
+
+// Kapljice ispod slova naslova (u % slike naslova 651 x 152), svaka svojim ritmom.
+const TITLE_DROPS = [
+  { left: 0.77, top: 92.76, duration: 5.2, delay: 0.4 },
+  { left: 13.06, top: 79.61, duration: 6.4, delay: 4.1 },
+  { left: 29.95, top: 79.61, duration: 4.6, delay: 1.2 },
+  { left: 43.78, top: 73.03, duration: 7, delay: 3.8 },
+  { left: 57.6, top: 73.03, duration: 5.8, delay: 2.9 },
+  { left: 65.28, top: 79.61, duration: 4.9, delay: 0.9 },
+  { left: 83.72, top: 73.03, duration: 6.7, delay: 5 },
+  { left: 96.01, top: 92.76, duration: 5.5, delay: 0.1 },
+];
 
 // Duse (zelene mrlje) iz Figme; pozicija i velicina su u Pravilnik.scss (.pravilnik-dusa--<n>).
 // Na telefonu se vide samo duse 4 i 5.
@@ -36,6 +49,9 @@ const DUST_CELLS = Array.from({ length: DUST_COLUMNS * DUST_ROWS }, () => ({
 }));
 
 const Pravilnik = () => {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  // Duse mogu da se prevuku bilo gde unutar platna (i dalje lebde).
+  const souls = useSoulDrag(SOULS.length, canvasRef);
   const [pageIndex, setPageIndex] = useState<number>(0);
   const [shownPageIndex, setShownPageIndex] = useState<number>(0);
   // Broj promena strane: menja key, pa se tresenje i raspadanje pokrenu iznova.
@@ -65,12 +81,34 @@ const Pravilnik = () => {
     <section id="pravilnik" className="pravilnik">
       <span className="pravilnik-fog pravilnik-fog--back" aria-hidden="true" />
 
-      <div className="pravilnik-canvas">
+      <div className="pravilnik-canvas" ref={canvasRef}>
         <img className="pravilnik-title" src={naslovImg} alt="Pravilnik" draggable={false} />
+        <span className="pravilnik-title pravilnik-title-drops" aria-hidden="true">
+          {TITLE_DROPS.map((drop, index) => (
+            <span
+              className="pravilnik-title-drop"
+              key={index}
+              style={{ left: `${drop.left}%`, top: `${drop.top}%`, '--pravilnik-drop-duration': `${drop.duration}s`, '--pravilnik-drop-delay': `${drop.delay}s` } as CSSProperties}
+            />
+          ))}
+        </span>
 
         {SOULS.map((soul, index) => (
-          <span className={`pravilnik-dusa pravilnik-dusa--${index + 1}`} key={index} aria-hidden="true">
-            <img className="pravilnik-dusa-img" src={soul} alt="" draggable={false} />
+          <span
+            className={`pravilnik-dusa pravilnik-dusa--${index + 1} ${souls.draggingIndex === index ? 'pravilnik-dusa--dragging' : ''}`}
+            style={
+              {
+                '--pravilnik-drag-x': souls.offsets[index].x,
+                '--pravilnik-drag-y': souls.offsets[index].y,
+              } as CSSProperties
+            }
+            key={index}
+            aria-hidden="true"
+            {...souls.handlers(index)}
+          >
+            <span className="pravilnik-dusa-float">
+              <img className="pravilnik-dusa-img" src={soul} alt="" draggable={false} />
+            </span>
           </span>
         ))}
 

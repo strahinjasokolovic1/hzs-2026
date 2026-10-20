@@ -41,8 +41,28 @@
 }
 
 // ---------- Duse (zelene mrlje): lebde svaka svojim ritmom i pulsiraju sjajem ----------
+// Dusa se prevlaci misem/prstom (pomeraj iz useSoulDrag.ts), a unutrasnji sloj i dalje lebdi.
+// Pomeraj je deo sirine platna (1440 na desktopu, 390 na telefonu).
 .pravilnik-dusa {
+  --pravilnik-canvas-units: 1440;
+
   position: absolute;
+  z-index: 3;
+  transform: translate(
+    calc(var(--pravilnik-px) * var(--pravilnik-canvas-units) * var(--pravilnik-drag-x, 0)),
+    calc(var(--pravilnik-px) * var(--pravilnik-canvas-units) * var(--pravilnik-drag-y, 0))
+  );
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.pravilnik-dusa--dragging {
+  cursor: grabbing;
+}
+
+.pravilnik-dusa-float {
+  display: block;
   animation: pravilnik-dusa-float var(--pravilnik-dusa-duration, 4s) linear infinite;
   animation-delay: var(--pravilnik-dusa-delay, 0s);
 }
@@ -405,6 +425,10 @@
     height: calc(var(--pravilnik-px) * 844);
   }
 
+  .pravilnik-dusa {
+    --pravilnik-canvas-units: 390;
+  }
+
   .pravilnik-title {
     left: calc(var(--pravilnik-px) * 40);
     top: calc(var(--pravilnik-px) * 63);
@@ -459,7 +483,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pravilnik-dusa,
+  .pravilnik-dusa-float,
   .pravilnik-dusa-img,
   .pravilnik-stone--shake,
   .pravilnik-hand-img,
@@ -470,5 +494,65 @@
 
   .pravilnik-dust {
     display: none;
+  }
+}
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.pravilnik-title-drops {
+  aspect-ratio: 651 / 152;
+  pointer-events: none;
+}
+
+.pravilnik-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: pravilnik-title-drop var(--pravilnik-drop-duration) step-end var(--pravilnik-drop-delay) infinite;
+}
+
+.pravilnik-title-drop {
+  width: 1.536%;
+  height: 6.579%;
+}
+
+@keyframes pravilnik-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pravilnik-title-drop {
+    animation: none;
   }
 }

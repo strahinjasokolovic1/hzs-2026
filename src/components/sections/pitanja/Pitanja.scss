@@ -26,8 +26,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   width: calc(var(--pitanja-design-width) * 920 / 1440);
-  overflow: hidden;
+  // Sece sliku naslova levo i desno, ali ne i kapljice koje padaju ispod nje.
+  overflow-x: clip;
+  overflow-y: visible;
   flex-shrink: 0;
 }
 
@@ -171,3 +174,93 @@
   }
 }
 
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.pitanja-title-drops {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pitanja-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: pitanja-title-drop var(--pitanja-drop-duration) step-end var(--pitanja-drop-delay) infinite;
+}
+
+.pitanja-title-drops--desktop {
+  width: calc(var(--pitanja-design-width) * 1479 / 1440);
+  aspect-ratio: 1440 / 185;
+}
+
+.pitanja-title-drops--mobile {
+  display: none;
+  // Slika naslova se u flex kontejneru skupi do prirodne sirine (779 px), pa i sloj prati to.
+  width: min(calc(var(--pitanja-mobile-design-width) * 874 / 390), 779px);
+  aspect-ratio: 779 / 97;
+}
+
+@media #{$mobile} {
+  .pitanja-title-drops--desktop {
+    display: none;
+  }
+
+  .pitanja-title-drops--mobile {
+    display: block;
+  }
+}
+
+.pitanja-title-drops--desktop .pitanja-title-drop {
+  width: 0.799%;
+  height: 6.216%;
+}
+
+.pitanja-title-drops--mobile .pitanja-title-drop {
+  width: 0.783%;
+  height: 6.289%;
+}
+
+@keyframes pitanja-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pitanja-title-drop {
+    animation: none;
+  }
+}

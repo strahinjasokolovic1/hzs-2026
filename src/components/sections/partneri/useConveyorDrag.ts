@@ -12,9 +12,14 @@ interface ConveyorDrag {
 
 // Traka se sama pomera ulevo (pola trake za loopSeconds sekundi), a moze i da se prevlaci.
 // Track sadrzi tankove dva puta, pa je pola njegove sirine jedan pun krug.
+// Srafovi se okrecu kao tockovi pod trakom: obod ide istom brzinom kao traka (i pri prevlacenju),
+// u koracima od 45°, da pikseli ostanu ostri.
 export const useConveyorDrag = (loopSeconds: number) => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const screwsRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef<number>(0);
+  // Ukupan put trake (bez vracanja na pocetak kruga), za ugao srafova.
+  const travelRef = useRef<number>(0);
   const dragRef = useRef<ConveyorDrag | null>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
@@ -22,6 +27,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frameId = 0;
     let lastTime = performance.now();
+    let previousOffset = offsetRef.current;
 
     const tick = (now: number) => {
       const track = trackRef.current;
@@ -30,10 +36,19 @@ export const useConveyorDrag = (loopSeconds: number) => {
         if (!reduceMotion && !dragRef.current && loopWidth > 0) {
           offsetRef.current -= (loopWidth / loopSeconds) * ((now - lastTime) / 1000);
         }
+        travelRef.current += offsetRef.current - previousOffset;
         if (loopWidth > 0) {
           offsetRef.current = (((offsetRef.current % loopWidth) + loopWidth) % loopWidth) - loopWidth;
         }
+        previousOffset = offsetRef.current;
         track.style.transform = `translateX(${offsetRef.current}px)`;
+
+        const screws = screwsRef.current;
+        const radius = ((screws?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) / 2;
+        if (screws && radius > 0) {
+          const angle = ((travelRef.current / radius) * 180) / Math.PI;
+          screws.style.setProperty('--partneri-screw-angle', `${Math.round(angle / 45) * 45}deg`);
+        }
       }
       lastTime = now;
       frameId = window.requestAnimationFrame(tick);
@@ -76,6 +91,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
 
   return {
     trackRef,
+    screwsRef,
     isDragging,
     handlers: {
       onPointerDown,

@@ -8,6 +8,17 @@ import './Partneri.scss';
 import { PARTNER_CATEGORIES, type Partner } from './partneriData';
 import { useConveyorDrag } from './useConveyorDrag';
 
+// Kapljice ispod slova naslova (u % slike naslova), svaka svojim ritmom.
+const TITLE_DROPS = [
+  { left: 0.0, top: 83.33, duration: 5.2, delay: 0.4 },
+  { left: 15.38, top: 91.67, duration: 6.4, delay: 4.1 },
+  { left: 36.54, top: 91.67, duration: 4.6, delay: 1.2 },
+  { left: 46.15, top: 83.33, duration: 7, delay: 3.8 },
+  { left: 61.54, top: 91.67, duration: 5.8, delay: 2.9 },
+  { left: 80.77, top: 83.33, duration: 4.9, delay: 0.9 },
+  { left: 96.15, top: 100.0, duration: 6.7, delay: 5 },
+];
+
 // Jedan krug trake mora da bude bar ovoliko tankova (8 x 375 = 3000 px dizajna),
 // da traka ne ostane prazna ni na sirokim ekranima.
 const MIN_TANKS_PER_LOOP = 8;
@@ -51,7 +62,7 @@ const fillLoop = (partners: Partner[]): TankSlot[] => {
 
 const Conveyor = ({ partners }: { partners: Partner[] }) => {
   const loop = fillLoop(partners);
-  const { trackRef, isDragging, handlers } = useConveyorDrag(loop.length * SECONDS_PER_TANK);
+  const { trackRef, screwsRef, isDragging, handlers } = useConveyorDrag(loop.length * SECONDS_PER_TANK);
 
   return (
     <div
@@ -60,7 +71,7 @@ const Conveyor = ({ partners }: { partners: Partner[] }) => {
     >
       <div className="partneri-conveyor-belt" />
 
-      <div className="partneri-conveyor-screws">
+      <div className="partneri-conveyor-screws" ref={screwsRef}>
         {Array.from({ length: SCREW_COUNT }, (_, index) => (
           // Svaki drugi sraf je okrenut za 45° ("+" i "x"), kao u Figmi.
           <span
@@ -97,7 +108,18 @@ const Conveyor = ({ partners }: { partners: Partner[] }) => {
 const Partneri = () => {
   return (
     <section id="partneri" className="partneri">
-      <img className="partneri-title" src={naslovImg} alt="Partneri" draggable={false} />
+      <span className="partneri-title-wrap">
+        <img className="partneri-title" src={naslovImg} alt="Partneri" draggable={false} />
+        <span className="partneri-title-drops" aria-hidden="true">
+          {TITLE_DROPS.map((drop, index) => (
+            <span
+              className="partneri-title-drop"
+              key={index}
+              style={{ left: `${drop.left}%`, top: `${drop.top}%`, '--partneri-drop-duration': `${drop.duration}s`, '--partneri-drop-delay': `${drop.delay}s` } as CSSProperties}
+            />
+          ))}
+        </span>
+      </span>
 
       <div className="partneri-pokrovitelj">
         <img

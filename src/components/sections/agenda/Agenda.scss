@@ -1,12 +1,581 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh (dvh se na telefonu menja dok se skroluje).
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--agenda-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--agenda-mobile-design-width) * PX / 390)
+// Sekcija je "platno" dizajna (desktop 1440, mobile 390) sa pozicijama iz Figme; visina platna je visina sadrzaja.
+// --agenda-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
 .agenda {
-  --agenda-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --agenda-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --agenda-px: calc(var(--agenda-design-width) / 1440);
+  // Jedinica unutar kartice: 1px kartice iz desktop dizajna (kartica je 369 x 151).
+  --agenda-card-px: var(--agenda-px);
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasledjuju pixelated.
+  image-rendering: pixelated;
 }
 
-@media #{$mobile} {
+.agenda-canvas {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--agenda-px) * 1440);
+  // Poslednja kartica se zavrsava na 933.
+  height: calc(var(--agenda-px) * 970);
+
+  img {
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+.agenda-title {
+  position: absolute;
+  left: calc(var(--agenda-px) * 443);
+  top: calc(var(--agenda-px) * 55);
+  width: calc(var(--agenda-px) * 570);
+}
+
+// ---------- Duse (kao u Pravilniku): lebde svaka svojim ritmom i pulsiraju sjajem ----------
+.agenda {
+  // Sirina platna u px dizajna (pomeraj prevucene duse je deo te sirine).
+  --agenda-canvas-units: 1440;
+}
+
+// Dusa se prevlaci (pomeraj iz useSoulDrag.ts), a unutrasnji sloj i dalje lebdi.
+.agenda-dusa {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--agenda-px) * 160);
+  transform: translate(
+    calc(var(--agenda-px) * var(--agenda-canvas-units) * var(--agenda-drag-x, 0)),
+    calc(var(--agenda-px) * var(--agenda-canvas-units) * var(--agenda-drag-y, 0))
+  );
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.agenda-dusa--dragging {
+  cursor: grabbing;
+}
+
+.agenda-dusa-float {
+  display: block;
+  animation: agenda-dusa-float var(--agenda-dusa-duration, 4s) linear var(--agenda-dusa-delay, 0s) infinite;
+}
+
+.agenda-dusa-img {
+  width: 100%;
+  height: auto;
+  animation: agenda-dusa-glow 2.4s ease-in-out var(--agenda-dusa-delay, 0s) infinite alternate;
+}
+
+.agenda-dusa--1 {
+  --agenda-dusa-duration: 3.4s;
+  --agenda-dusa-delay: -0.6s;
+  left: calc(var(--agenda-px) * 100);
+  top: calc(var(--agenda-px) * 55);
+}
+
+.agenda-dusa--2 {
+  --agenda-dusa-duration: 4.2s;
+  --agenda-dusa-delay: -2s;
+  left: calc(var(--agenda-px) * 1169);
+  top: calc(var(--agenda-px) * 55);
+}
+
+.agenda-dusa--3 {
+  --agenda-dusa-duration: 3.8s;
+  --agenda-dusa-delay: -1.2s;
+  left: calc(var(--agenda-px) * 1052);
+  top: calc(var(--agenda-px) * 754);
+}
+
+// 16 polozaja po krugu (steps po segmentu), da se pomeraju "po pikselima".
+@keyframes agenda-dusa-float {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(4, end);
+  }
+  25% {
+    transform: translate(calc(var(--agenda-px) * 2), calc(var(--agenda-px) * -4));
+    animation-timing-function: steps(4, end);
+  }
+  50% {
+    transform: translate(0, calc(var(--agenda-px) * -8));
+    animation-timing-function: steps(4, end);
+  }
+  75% {
+    transform: translate(calc(var(--agenda-px) * -2), calc(var(--agenda-px) * -4));
+    animation-timing-function: steps(4, end);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes agenda-dusa-glow {
+  from {
+    filter: drop-shadow(0 0 calc(var(--agenda-px) * 4) rgba($color-green, 0.35));
+  }
+  to {
+    filter: drop-shadow(0 0 calc(var(--agenda-px) * 14) rgba($color-green, 0.75));
+  }
+}
+
+// ---------- Linije i strelice izmedju dogadjaja ----------
+// Pozicije i velicine dolaze iz Agenda.tsx (px dizajna); debljina i vrh strelice zavise od rasporeda.
+.agenda-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.agenda-lines--desktop {
+  --agenda-head-length: 20;
+  --agenda-head-width: 73;
+}
+
+.agenda-lines--mobile {
+  --agenda-head-length: 10;
+  --agenda-head-width: 38;
+
+  display: none;
+}
+
+.agenda-line {
+  position: absolute;
+  left: calc(var(--agenda-px) * var(--agenda-x));
+  top: calc(var(--agenda-px) * var(--agenda-y));
+  width: calc(var(--agenda-px) * var(--agenda-w));
+  height: calc(var(--agenda-px) * var(--agenda-h));
+  background-color: $color-dark-green;
+}
+
+// Vrh strelice: desna sredina slike je tacka u koju strelica pokazuje, a slika se okrece oko nje.
+.agenda-head {
+  position: absolute;
+  left: calc(var(--agenda-px) * (var(--agenda-x) - var(--agenda-head-length)));
+  top: calc(var(--agenda-px) * (var(--agenda-y) - var(--agenda-head-width) / 2));
+  width: calc(var(--agenda-px) * var(--agenda-head-length));
+  height: calc(var(--agenda-px) * var(--agenda-head-width));
+  transform: rotate(var(--agenda-rotation));
+  transform-origin: 100% 50%;
+}
+
+.agenda-head-img {
+  width: 100%;
+  height: 100%;
+}
+
+// ---------- Kartice dogadjaja ----------
+.agenda-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-event {
+  position: absolute;
+  left: calc(var(--agenda-px) * var(--agenda-dx));
+  top: calc(var(--agenda-px) * var(--agenda-dy));
+  width: calc(var(--agenda-card-px) * 369);
+  height: calc(var(--agenda-card-px) * 151);
+  display: flex;
+  align-items: center;
+  // Isti razmak levo i desno; dole malo vise, da tekst bude na sredini tecnog dela (ne cele kartice).
+  padding: 0 calc(var(--agenda-card-px) * 24) calc(var(--agenda-card-px) * 4);
+  box-sizing: border-box;
+  color: $color-light-purple;
+  font-family: $font-accent;
+  font-size: calc(var(--agenda-card-px) * 38);
+  line-height: 0.95;
+  text-transform: uppercase;
+  // VT323 je tanak, pa je malo "podebljan" senkom iste boje (kao pixel font iz dizajna).
+  text-shadow: calc(var(--agenda-card-px) * 1.5) 0 0 currentColor;
+}
+
+.agenda-event-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.agenda-event-date,
+.agenda-event-name {
+  position: relative;
+}
+
+.agenda-event-date {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: calc(var(--agenda-card-px) * 47);
+}
+
+// Naziv je na sredini kartice, izmedju datuma (ili datuma i praznog mesta iste sirine), svaka rec u svom redu.
+.agenda-event-name {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.agenda-event-name-text {
+  display: inline-block;
+  width: min-content;
+}
+
+// Krajnji datum je poravnat uz desnu ivicu.
+.agenda-event-date--end {
+  align-items: flex-end;
+}
+
+// Oznaka statusa iznad kartice: "Zavrseno", "U toku" ili "Za N dana".
+.agenda-event-badge {
+  position: absolute;
+  left: calc(var(--agenda-card-px) * 14);
+  top: calc(var(--agenda-card-px) * -20);
+  padding: calc(var(--agenda-card-px) * 4) calc(var(--agenda-card-px) * 10);
+  font-size: calc(var(--agenda-card-px) * 26);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none;
+  color: $color-light-green;
+  background-color: $color-dark-purple;
+  box-shadow: 0 0 0 calc(var(--agenda-card-px) * 3) $color-dark-green;
+}
+
+.agenda-event-badge--done {
+  color: $color-white;
+  background-color: $color-dark-gray;
+  box-shadow: 0 0 0 calc(var(--agenda-card-px) * 3) $color-gray;
+}
+
+.agenda-event-badge--ongoing {
+  color: $color-black;
+  background-color: $color-green;
+  box-shadow: 0 0 0 calc(var(--agenda-card-px) * 3) $color-light-green;
+}
+
+// Zavrseni dogadjaji su prigaseni; trenutni (ili sledeci) blago svetli.
+.agenda-event--done .agenda-liquid,
+.agenda-event--done .agenda-event-card,
+.agenda-event--done .agenda-event-date,
+.agenda-event--done .agenda-event-name {
+  filter: grayscale(0.7) brightness(0.7);
+}
+
+.agenda-event--ongoing .agenda-event-card,
+.agenda-event--next .agenda-event-card {
+  animation: agenda-card-glow 1.6s steps(4, end) infinite alternate;
+}
+
+@keyframes agenda-card-glow {
+  from {
+    filter: drop-shadow(0 0 0 rgba($color-green, 0));
+  }
+  to {
+    filter: drop-shadow(0 0 calc(var(--agenda-card-px) * 16) rgba($color-light-green, 0.7));
+  }
+}
+
+// ---------- Pojavljivanje kad agenda udje u ekran ----------
+// Pre toga su kartice i linije sakrivene; posle se kartice pojave redom, a linija se "iscrta" ka sledecoj.
+.agenda:not(.agenda--revealed) {
+  .agenda-event,
+  .agenda-line,
+  .agenda-head {
+    opacity: 0;
+  }
+}
+
+.agenda--revealed {
+  .agenda-event {
+    animation: agenda-card-in 0.3s steps(4, end) var(--agenda-delay) backwards;
+  }
+
+  .agenda-line--right,
+  .agenda-line--left {
+    animation: agenda-line-draw-x 0.12s steps(4, end) var(--agenda-delay) backwards;
+  }
+
+  .agenda-line--down,
+  .agenda-line--up {
+    animation: agenda-line-draw-y 0.12s steps(4, end) var(--agenda-delay) backwards;
+  }
+
+  .agenda-head {
+    animation: agenda-head-in 0.01s steps(1, end) var(--agenda-delay) backwards;
+  }
+}
+
+// Linija raste iz svog pocetka (pravac iz Agenda.tsx).
+.agenda-line--right {
+  transform-origin: 0 50%;
+}
+
+.agenda-line--left {
+  transform-origin: 100% 50%;
+}
+
+.agenda-line--down {
+  transform-origin: 50% 0;
+}
+
+.agenda-line--up {
+  transform-origin: 50% 100%;
+}
+
+@keyframes agenda-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--agenda-px) * 12)) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes agenda-line-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes agenda-line-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes agenda-head-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ---------- Signal kroz linije (pomera ga Agenda.tsx) ----------
+.agenda-lines--desktop {
+  --agenda-line-thickness: 14;
+}
+
+.agenda-lines--mobile {
+  --agenda-line-thickness: 6;
+}
+
+.agenda-signal {
+  position: absolute;
+  left: calc(var(--agenda-px) * (var(--agenda-x, 0) - var(--agenda-line-thickness) / 2));
+  top: calc(var(--agenda-px) * (var(--agenda-y, 0) - var(--agenda-line-thickness) / 2));
+  width: calc(var(--agenda-px) * var(--agenda-line-thickness));
+  height: calc(var(--agenda-px) * var(--agenda-line-thickness));
+  background-color: $color-light-green;
+  box-shadow: 0 0 calc(var(--agenda-px) * var(--agenda-line-thickness)) rgba($color-light-green, 0.8);
+  opacity: 0;
+}
+
+// ---------- Tecnost u karticama: vijuge iz dizajna teku kroz cev ----------
+// Vijuge su izdvojene iz kartice u posebne slojeve (kartica-vijuge*.png) i klize vodoravno, u koracima od
+// jednog piksela kartice. Tecni deo kartice (unutar okvira) je 353 x 101 px kartice; piksel kartice je 3.765 px.
+.agenda-liquid {
+  --agenda-card-art-px: calc(var(--agenda-card-px) * 3.765);
+
+  position: absolute;
+  left: calc(var(--agenda-card-px) * 7.5);
+  top: calc(var(--agenda-card-px) * 22.6);
+  width: calc(var(--agenda-card-px) * 353.5);
+  height: calc(var(--agenda-card-px) * 101.6);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.agenda-flow {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: repeat-x;
+  animation: agenda-flow 16s steps(94, end) calc(var(--agenda-delay) * -3) infinite;
+}
+
+.agenda-flow--outer {
+  background-image: url("@/assets/agenda/kartica-vijuge.png");
+}
+
+// Srednji (svetli) sloj tece sporije i na drugu stranu.
+.agenda-flow--middle {
+  background-image: url("@/assets/agenda/kartica-vijuge-sredina.png");
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+// Trenutna i sledeca kartica: tecnost tece brze. Zavrsene: tecnost stoji.
+.agenda-event--next .agenda-flow--outer,
+.agenda-event--ongoing .agenda-flow--outer {
+  animation-duration: 9s;
+}
+
+.agenda-event--next .agenda-flow--middle,
+.agenda-event--ongoing .agenda-flow--middle {
+  animation-duration: 14s;
+}
+
+.agenda-event--done .agenda-flow {
+  animation: none;
+}
+
+@keyframes agenda-flow {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(var(--agenda-card-px) * 353.5);
+  }
+}
+
+// ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390), ogranicen visinom ----------
+@media #{$mobile}, #{$tablet} and (orientation: portrait) {
   .agenda {
-    --agenda-mobile-design-width: 100vw;
+    --agenda-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --agenda-px: calc(var(--agenda-mobile-design-width) / 390);
+    --agenda-card-px: calc(var(--agenda-px) * 178 / 369);
+    --agenda-canvas-units: 390;
+  }
+
+  .agenda-canvas {
+    width: calc(var(--agenda-px) * 390);
+    // Poslednja kartica se zavrsava na 812.
+    height: calc(var(--agenda-px) * 840);
+  }
+
+  .agenda-title {
+    left: calc(var(--agenda-px) * 49);
+    top: calc(var(--agenda-px) * 22);
+    width: calc(var(--agenda-px) * 292);
+  }
+
+  .agenda-dusa--1 {
+    left: calc(var(--agenda-px) * 66);
+    top: calc(var(--agenda-px) * 269);
+    width: calc(var(--agenda-px) * 80);
+  }
+
+  .agenda-dusa--2 {
+    left: calc(var(--agenda-px) * 298);
+    top: calc(var(--agenda-px) * 123);
+    width: calc(var(--agenda-px) * 80);
+  }
+
+  .agenda-dusa--3 {
+    left: calc(var(--agenda-px) * 66);
+    top: calc(var(--agenda-px) * 625);
+    width: calc(var(--agenda-px) * 72);
+  }
+
+  .agenda-lines--desktop {
+    display: none;
+  }
+
+  .agenda-lines--mobile {
+    display: block;
+  }
+
+  .agenda-event {
+    left: calc(var(--agenda-px) * var(--agenda-mx));
+    top: calc(var(--agenda-px) * var(--agenda-my));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agenda-flow,
+  .agenda-dusa-float,
+  .agenda-dusa-img,
+  .agenda-event-card,
+  .agenda--revealed .agenda-event,
+  .agenda--revealed .agenda-line,
+  .agenda--revealed .agenda-head {
+    animation: none;
+  }
+
+  .agenda:not(.agenda--revealed) {
+    .agenda-event,
+    .agenda-line,
+    .agenda-head {
+      opacity: 1;
+    }
+  }
+}
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.agenda-title-drops {
+  aspect-ratio: 1230 / 290;
+  pointer-events: none;
+}
+
+.agenda-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: agenda-title-drop var(--agenda-drop-duration) step-end var(--agenda-drop-delay) infinite;
+}
+
+.agenda-title-drop {
+  width: 0.813%;
+  height: 3.448%;
+}
+
+@keyframes agenda-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agenda-title-drop {
+    animation: none;
   }
 }

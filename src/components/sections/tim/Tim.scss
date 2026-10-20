@@ -378,3 +378,76 @@
     display: none;
   }
 }
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.tim-title-drops {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tim-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: tim-title-drop var(--tim-drop-duration) step-end var(--tim-drop-delay) infinite;
+}
+
+.tim-title-drops--desktop {
+  aspect-ratio: 1440 / 160;
+}
+
+.tim-title-drops--mobile {
+  aspect-ratio: 390 / 123;
+}
+
+.tim-title-drops--desktop .tim-title-drop {
+  width: 0.694%;
+  height: 6.25%;
+}
+
+.tim-title-drops--mobile .tim-title-drop {
+  width: 0.987%;
+  height: 3.13%;
+}
+
+@keyframes tim-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tim-title-drop {
+    animation: none;
+  }
+}

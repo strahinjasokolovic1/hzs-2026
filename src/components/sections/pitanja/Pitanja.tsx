@@ -1,10 +1,31 @@
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type CSSProperties } from "react";
 import desnaStrelicaImg from "@/assets/pitanja/desna_strelica.png";
 import levaStrelicaImg from "@/assets/pitanja/leva_strelica.png";
 import naslovMaliImg from "@/assets/pitanja/naslov_mali.png";
 import naslovVelikiImg from "@/assets/pitanja/naslov_veliki.png";
 import "./Pitanja.scss";
 import PitanjeBoca from "./PitanjeBoca";
+
+// Kapljice ispod slova naslova (u % slike naslova), svaka svojim ritmom.
+const TITLE_DROPS_DESKTOP = [
+  { left: 29.86, top: 81.08, duration: 5.2, delay: 2.2 },
+  { left: 37.05, top: 75.14, duration: 6.4, delay: 0.4 },
+  { left: 44.24, top: 75.14, duration: 4.6, delay: 4.1 },
+  { left: 48.23, top: 68.65, duration: 7, delay: 1.2 },
+  { left: 57.01, top: 75.14, duration: 5.8, delay: 3.8 },
+  { left: 62.6, top: 68.65, duration: 4.9, delay: 2.9 },
+  { left: 68.99, top: 81.08, duration: 6.7, delay: 0.9 },
+];
+
+const TITLE_DROPS_MOBILE = [
+  { left: 30.42, top: 81.44, duration: 5.2, delay: 5 },
+  { left: 37.47, top: 75.26, duration: 6.4, delay: 0.1 },
+  { left: 44.52, top: 75.26, duration: 4.6, delay: 1.7 },
+  { left: 48.43, top: 69.07, duration: 7, delay: 3.4 },
+  { left: 57.05, top: 75.26, duration: 5.8, delay: 2.2 },
+  { left: 62.53, top: 69.07, duration: 4.9, delay: 0.4 },
+  { left: 68.79, top: 81.44, duration: 6.7, delay: 4.1 },
+];
 
 const QUESTIONS: string[] = [
   "Koje TEHNOLOGIJE su dozvoljene za KORIŠĆENJE tokom hakatona?",
@@ -40,6 +61,11 @@ const Pitanja = () => {
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isMobileBroken, setIsMobileBroken] = useState<boolean>(false);
+
+  // Klik na bocu je otvara; klik na vec otvorenu bocu je zatvara (klik na drugu otvara nju).
+  const toggleBottle = (key: string) => {
+    setActiveBottleKey((prev) => (prev === key ? null : key));
+  };
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef<number>(0);
   const dragRef = useRef<MarqueeDrag | null>(null);
@@ -163,6 +189,24 @@ const Pitanja = () => {
           alt="Pitanja"
           draggable={false}
         />
+        <span className="pitanja-title-drops pitanja-title-drops--desktop" aria-hidden="true">
+          {TITLE_DROPS_DESKTOP.map((drop, index) => (
+            <span
+              className="pitanja-title-drop"
+              key={index}
+              style={{ left: `${drop.left}%`, top: `${drop.top}%`, "--pitanja-drop-duration": `${drop.duration}s`, "--pitanja-drop-delay": `${drop.delay}s` } as CSSProperties}
+            />
+          ))}
+        </span>
+        <span className="pitanja-title-drops pitanja-title-drops--mobile" aria-hidden="true">
+          {TITLE_DROPS_MOBILE.map((drop, index) => (
+            <span
+              className="pitanja-title-drop"
+              key={index}
+              style={{ left: `${drop.left}%`, top: `${drop.top}%`, "--pitanja-drop-duration": `${drop.duration}s`, "--pitanja-drop-delay": `${drop.delay}s` } as CSSProperties}
+            />
+          ))}
+        </span>
       </div>
 
       <div
@@ -182,7 +226,7 @@ const Pitanja = () => {
                   pitanje={item}
                   odgovor={ANSWERS[index]}
                   isBroken={activeBottleKey === key}
-                  onClick={() => setActiveBottleKey(key)}
+                  onClick={() => toggleBottle(key)}
                 />
               </div>
             );
@@ -196,7 +240,7 @@ const Pitanja = () => {
                   pitanje={item}
                   odgovor={ANSWERS[index]}
                   isBroken={activeBottleKey === key}
-                  onClick={() => setActiveBottleKey(key)}
+                  onClick={() => toggleBottle(key)}
                 />
               </div>
             );
@@ -210,7 +254,7 @@ const Pitanja = () => {
             pitanje={QUESTIONS[currentIndex]}
             odgovor={ANSWERS[currentIndex]}
             isBroken={isMobileBroken}
-            onClick={() => setIsMobileBroken(true)}
+            onClick={() => setIsMobileBroken((prev) => !prev)}
           />
         </div>
         <div className="pitanja-mobile-arrows">
