@@ -14,6 +14,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  // Platno je sirine 100vw, sto ukljucuje i scrollbar, pa je sire od sekcije. Flex ga centrira
+  // i kad je sire (auto margine bi ga tada prilepile uz levu ivicu).
+  align-items: center;
   background: url('@/assets/naslovna/naslovna_pozadina_desktop.png') center top / cover no-repeat;
   image-rendering: pixelated;
 }
@@ -23,7 +26,6 @@
   z-index: 1;
   width: var(--naslovna-design-width);
   height: calc(var(--naslovna-design-width) * 1024 / 1440);
-  margin-inline: auto;
 }
 
 .naslovna__title {

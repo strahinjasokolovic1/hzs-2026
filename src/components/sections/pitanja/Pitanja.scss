@@ -114,9 +114,11 @@
     display: none;
   }
 
+  // Slova su iste visine kao naslov u Radionicama (~51.5 px na 390). Ranije je sirina bila 874,
+  // pa ju je flex zadrzavao na prirodnih 779 px i naslov se nije smanjivao kao ostali.
   .pitanja-title-img--mobile {
     display: block;
-    width: calc(var(--pitanja-mobile-design-width) * 874 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 729 / 390);
     max-width: none;
     height: auto;
   }
@@ -201,8 +203,8 @@
 
 .pitanja-title-drops--mobile {
   display: none;
-  // Slika naslova se u flex kontejneru skupi do prirodne sirine (779 px), pa i sloj prati to.
-  width: min(calc(var(--pitanja-mobile-design-width) * 874 / 390), 779px);
+  // Ista sirina kao .pitanja-title-img--mobile.
+  width: calc(var(--pitanja-mobile-design-width) * 729 / 390);
   aspect-ratio: 779 / 97;
 }
 

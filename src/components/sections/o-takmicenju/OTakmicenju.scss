@@ -323,7 +323,8 @@
     &__title {
       width: calc(var(--o-takmicenju-mobile-design-width) * 384 / 390);
       margin-top: calc(var(--o-takmicenju-mobile-design-width) * -78 / 390);
-      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -53 / 390);
+      // Ram (providan vrh) ide blize naslovu: razmak od dna slova do rama je ~48 umesto ~126.
+      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -131 / 390);
     }
 
     &__frame-container {
@@ -341,7 +342,7 @@
     }
 
     &__text-box {
-      width: 58%;
+      width: 64%;
       height: auto;
       overflow: hidden;
 
@@ -355,7 +356,7 @@
       justify-content: center;
 
       p {
-        font-size: calc(var(--o-takmicenju-mobile-design-width) * 18 / 390);
+        font-size: calc(var(--o-takmicenju-mobile-design-width) * 21 / 390);
         line-height: 1.25;
         margin: 0;
       }
