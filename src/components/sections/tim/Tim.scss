@@ -44,6 +44,9 @@
   display: none !important;
 }
 
+// TV i ram su pomereni 23 px udesno u odnosu na Figmu: vidljivi delovi slika su na x 33-1361,
+// pa je grupa bila levo od centra. Sada su na 56-1384 (isti razmak do obe ivice platna).
+
 // Naziv tima (menja se strelicama), isti font kao natpisi u Partnerima.
 .tim-team-name {
   position: absolute;
@@ -63,7 +66,7 @@
 
 // Slika koordinatora je iza TV-a, centrirana na ekranu TV-a.
 .tim-coordinator-photo {
-  left: calc(var(--tim-px) * 81);
+  left: calc(var(--tim-px) * 104);
   top: calc(var(--tim-px) * 445);
   width: calc(var(--tim-px) * 315);
   height: calc(var(--tim-px) * 315);
@@ -72,14 +75,14 @@
 }
 
 .tim-tv {
-  left: calc(var(--tim-px) * 23);
+  left: calc(var(--tim-px) * 46);
   top: calc(var(--tim-px) * 274);
   width: calc(var(--tim-px) * 643);
   pointer-events: none;
 }
 
 .tim-name-bg {
-  left: calc(var(--tim-px) * 36);
+  left: calc(var(--tim-px) * 59);
   top: calc(var(--tim-px) * 725);
   width: calc(var(--tim-px) * 465);
   height: calc(var(--tim-px) * 78);
@@ -90,7 +93,7 @@
 // (traka se spusta nadesno ~4.5°, izmereno iz slike ime_pozadina.png; tekst je 1° ravniji, na oko).
 .tim-coordinator-name {
   position: absolute;
-  left: calc(var(--tim-px) * 106);
+  left: calc(var(--tim-px) * 129);
   top: calc(var(--tim-px) * 746.4);
   width: calc(var(--tim-px) * 330);
   height: calc(var(--tim-px) * 40);
@@ -108,7 +111,7 @@
 }
 
 .tim-coordinator-label {
-  left: calc(var(--tim-px) * 143);
+  left: calc(var(--tim-px) * 166);
   top: calc(var(--tim-px) * 847);
   width: calc(var(--tim-px) * 254);
   pointer-events: none;
@@ -116,7 +119,7 @@
 
 // Slika tima je iza rama, centrirana na ekranu rama.
 .tim-team-photo {
-  left: calc(var(--tim-px) * 720);
+  left: calc(var(--tim-px) * 743);
   top: calc(var(--tim-px) * 381);
   width: calc(var(--tim-px) * 611);
   height: calc(var(--tim-px) * 442);
@@ -125,7 +128,7 @@
 }
 
 .tim-frame {
-  left: calc(var(--tim-px) * 675);
+  left: calc(var(--tim-px) * 698);
   top: calc(var(--tim-px) * 255);
   width: calc(var(--tim-px) * 691);
   pointer-events: none;
@@ -145,11 +148,11 @@
 }
 
 .tim-arrow--left {
-  left: calc(var(--tim-px) * 664);
+  left: calc(var(--tim-px) * 687);
 }
 
 .tim-arrow--right {
-  left: calc(var(--tim-px) * 1199);
+  left: calc(var(--tim-px) * 1222);
 }
 
 .tim-arrow-img {
@@ -186,14 +189,14 @@
 
 // Iste pozicije kao slike koje prekriva.
 .tim-static--tv {
-  left: calc(var(--tim-px) * 81);
+  left: calc(var(--tim-px) * 104);
   top: calc(var(--tim-px) * 445);
   width: calc(var(--tim-px) * 315);
   height: calc(var(--tim-px) * 315);
 }
 
 .tim-static--frame {
-  left: calc(var(--tim-px) * 720);
+  left: calc(var(--tim-px) * 743);
   top: calc(var(--tim-px) * 381);
   width: calc(var(--tim-px) * 611);
   height: calc(var(--tim-px) * 442);
