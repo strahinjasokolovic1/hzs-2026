@@ -1,17 +1,12 @@
-// Stranica za proveru jedne sekcije: http://localhost:5173/#/test
-// Zameni <Example /> svojom sekcijom (i import iznad).
-// Izmene u ovom fajlu NE commituj - pre commita: git restore src/pages/test/Test.tsx
-import Example from '@/components/Example/Example';
-import './Test.scss';
+import Radionice from '@/components/sections/radionice/Radionice';
+// ako imaš i OTakmicenju, možeš ih staviti jednu ispod druge:
+import OTakmicenju from '@/components/sections/o-takmicenju/OTakmicenju';
 
 const Test = () => {
   return (
-    <div className="test-page">
-      <div className="test-spacer">prostor iznad sekcije</div>
-
-      <Example />
-
-      <div className="test-spacer">prostor ispod sekcije</div>
+    <div style={{ background: '#1a0b2e', minHeight: '100vh', padding: '20px 0' }}>
+      {/* <OTakmicenju /> */}
+      <Radionice />
     </div>
   );
 };
