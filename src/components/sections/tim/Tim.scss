@@ -3,10 +3,400 @@
 // Mobile vrednost iz Figme (frame 390): calc(var(--tim-mobile-design-width) * PX / 390)
 .tim {
   --tim-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --section-design-width: var(--tim-design-width);
+
+  width: 100%;
+  height: calc(100 * var(--app-dvh));
+  background-color: purple;
+  background-size: calc(var(--tim-design-width) * 6 / 1440)
+    calc(var(--tim-design-width) * 6 / 1440);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tim-content {
+  position: relative;
+  width: var(--tim-design-width);
+  height: calc(var(--tim-design-width) * 1024 / 1440);
+  margin-inline: auto;
+}
+
+.tim-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--tim-design-width) * 80 / 1440);
+}
+
+.tim-title-img {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tim-title-img--desktop {
+  width: calc(var(--tim-design-width) * 1249 / 1440);
+  height: calc(var(--tim-design-width) * 139 / 1440);
+  object-fit: contain;
+}
+
+.tim-title-img--mobile {
+  display: none;
+}
+
+.tim-team-name {
+  margin: 0;
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tim-team-name--desktop {
+  margin-top: calc(var(--tim-design-width) * 14 / 1440);
+  font-size: calc(var(--tim-design-width) * 44 / 1440);
+  letter-spacing: calc(var(--tim-design-width) * 3.5 / 1440);
+}
+
+.tim-team-name--mobile {
+  display: none;
+}
+
+.tim-team-name-ghost {
+  visibility: hidden;
+}
+
+.tim-photo--flashing-out {
+  animation: tim-photo-flash-out 0.26s ease-in forwards;
+}
+
+.tim-photo--settling {
+  animation: tim-photo-settle 0.45s ease-out forwards;
+}
+
+@keyframes tim-photo-flash-out {
+  0% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(3.2);
+  }
+}
+
+@keyframes tim-photo-settle {
+  0% {
+    filter: brightness(3.2);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.tim-stage {
+  position: relative;
+  width: 100%;
+}
+
+.tim-coordinator-col {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 24 / 1440);
+  top: calc(var(--tim-design-width) * 14 / 1440);
+}
+
+.tim-tv-wrapper {
+  position: relative;
+  width: calc(var(--tim-design-width) * 643 / 1440);
+  height: calc(var(--tim-design-width) * 643 / 1440);
+}
+
+.tim-coordinator-photo {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 56 / 1440);
+  top: calc(var(--tim-design-width) * 204 / 1440);
+  width: calc(var(--tim-design-width) * 320 / 1440);
+  height: calc(var(--tim-design-width) * 252 / 1440);
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tim-tv-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tim-coordinator-badge {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 16 / 1440);
+  top: calc(var(--tim-design-width) * 462 / 1440);
+  width: calc(var(--tim-design-width) * 465 / 1440);
+  height: calc(var(--tim-design-width) * 78 / 1440);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tim-coordinator-badge-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.tim-coordinator-name {
+  position: relative;
+  z-index: 1;
+  color: $color-white;
+  font-family: $font-body;
+  font-size: calc(var(--tim-design-width) * 26 / 1440);
+  font-weight: $font-regular;
+  line-height: 1;
+  transform: rotate(1.6deg);
+  white-space: nowrap;
+}
+
+.tim-coordinator-label {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 121 / 1440);
+  top: calc(var(--tim-design-width) * 580 / 1440);
+  margin: 0;
+  color: $color-green;
+  font-family: $font-accent;
+  font-size: calc(var(--tim-design-width) * 34 / 1440);
+  font-weight: $font-regular;
+  letter-spacing: calc(var(--tim-design-width) * 2 / 1440);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tim-group-col {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 678 / 1440);
+  top: calc(var(--tim-design-width) * -4 / 1440);
+}
+
+.tim-frame-wrapper {
+  position: relative;
+  width: calc(var(--tim-design-width) * 691 / 1440);
+  height: calc(var(--tim-design-width) * 691 / 1440);
+}
+
+.tim-group-viewport {
+  position: absolute;
+  left: calc(var(--tim-design-width) * 76 / 1440);
+  top: calc(var(--tim-design-width) * 130 / 1440);
+  width: calc(var(--tim-design-width) * 544 / 1440);
+  height: calc(var(--tim-design-width) * 444 / 1440);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.tim-group-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tim-group-photo {
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tim-group-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tim-arrow-btn {
+  position: absolute;
+  top: calc(var(--tim-design-width) * 274 / 1440);
+  width: calc(var(--tim-design-width) * 173 / 1440);
+  height: calc(var(--tim-design-width) * 173 / 1440);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tim-arrow-btn--left {
+  left: calc(var(--tim-design-width) * -5 / 1440);
+}
+
+.tim-arrow-btn--right {
+  right: calc(var(--tim-design-width) * -5 / 1440);
+}
+
+.tim-arrow-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
 }
 
 @media #{$mobile} {
   .tim {
     --tim-mobile-design-width: 100vw;
+    height: auto;
+    min-height: calc(100 * var(--app-dvh));
+    padding-block: calc(var(--tim-mobile-design-width) * 24 / 390);
+    background-color: purple;
+    box-sizing: border-box;
+  }
+
+  .tim-content {
+    width: var(--tim-mobile-design-width);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tim-header {
+    padding-top: 0;
+  }
+
+  .tim-title-img--desktop {
+    display: none;
+  }
+
+  .tim-title-img--mobile {
+    display: block;
+    width: calc(var(--tim-mobile-design-width) * 390 / 390);
+    height: calc(var(--tim-mobile-design-width) * 123 / 390);
+    object-fit: contain;
+  }
+
+  .tim-team-name--desktop {
+    display: none;
+  }
+
+  .tim-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .tim-coordinator-col {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: calc(var(--tim-mobile-design-width) * 4 / 390);
+  }
+
+  .tim-tv-wrapper {
+    width: calc(var(--tim-mobile-design-width) * 318 / 390);
+    height: calc(var(--tim-mobile-design-width) * 318 / 390);
+    margin-left: calc(var(--tim-mobile-design-width) * 28 / 390);
+  }
+
+  .tim-coordinator-photo {
+    left: calc(var(--tim-mobile-design-width) * 28 / 390);
+    top: calc(var(--tim-mobile-design-width) * 101 / 390);
+    width: calc(var(--tim-mobile-design-width) * 158 / 390);
+    height: calc(var(--tim-mobile-design-width) * 125 / 390);
+  }
+
+  .tim-coordinator-badge {
+    left: calc(var(--tim-mobile-design-width) * 8 / 390);
+    top: calc(var(--tim-mobile-design-width) * 228 / 390);
+    width: calc(var(--tim-mobile-design-width) * 230 / 390);
+    height: calc(var(--tim-mobile-design-width) * 39 / 390);
+  }
+
+  .tim-coordinator-name {
+    font-size: calc(var(--tim-mobile-design-width) * 13 / 390);
+  }
+
+  .tim-coordinator-label {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: calc(var(--tim-mobile-design-width) * -22 / 390);
+    font-size: calc(var(--tim-mobile-design-width) * 20 / 390);
+    letter-spacing: calc(var(--tim-mobile-design-width) * 1.5 / 390);
+  }
+
+  .tim-group-col {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: calc(var(--tim-mobile-design-width) * -8 / 390);
+  }
+
+  .tim-frame-wrapper {
+    width: calc(var(--tim-mobile-design-width) * 315 / 390);
+    height: calc(var(--tim-mobile-design-width) * 315 / 390);
+  }
+
+  .tim-group-viewport {
+    left: calc(var(--tim-mobile-design-width) * 35 / 390);
+    top: calc(var(--tim-mobile-design-width) * 59 / 390);
+    width: calc(var(--tim-mobile-design-width) * 248 / 390);
+    height: calc(var(--tim-mobile-design-width) * 203 / 390);
+  }
+
+  .tim-arrow-btn {
+    top: calc(var(--tim-mobile-design-width) * 125 / 390);
+    width: calc(var(--tim-mobile-design-width) * 79 / 390);
+    height: calc(var(--tim-mobile-design-width) * 79 / 390);
+  }
+
+  .tim-arrow-btn--left {
+    left: calc(var(--tim-mobile-design-width) * -2 / 390);
+  }
+
+  .tim-arrow-btn--right {
+    right: calc(var(--tim-mobile-design-width) * -2 / 390);
+  }
+
+  .tim-team-name--mobile {
+    display: block;
+    margin-top: calc(var(--tim-mobile-design-width) * -4 / 390);
+    font-size: calc(var(--tim-mobile-design-width) * 19 / 390);
+    letter-spacing: calc(var(--tim-mobile-design-width) * 1.2 / 390);
   }
 }
