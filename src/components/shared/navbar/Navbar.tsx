@@ -4,8 +4,11 @@ import { SECTION_ROUTES } from '@/routes/sectionRoutes';
 import './Navbar.scss';
 
 import logoImg from '@/assets/navbar/avion logo 1.png';
-import burgerImg from '@/assets/navbar/burger meni.png';
-import burgerInvertovanImg from '@/assets/navbar/burger meni-invertovan.png';
+// Burger je rastavljen na osnovu (dugme i krug) i znak radijacije, da znak moze da se vrti.
+import burgerOsnovaImg from '@/assets/navbar/burger meni-osnova.png';
+import burgerZnakImg from '@/assets/navbar/burger meni-znak.png';
+import burgerInvertovanOsnovaImg from '@/assets/navbar/burger meni-invertovan-osnova.png';
+import burgerInvertovanZnakImg from '@/assets/navbar/burger meni-invertovan-znak.png';
 import closeImg from '@/assets/navbar/x burger.png';
 import prijavaImg from '@/assets/naslovna/dugme-hero.png';
 
@@ -142,16 +145,20 @@ const Navbar = () => {
             aria-controls="navbar-menu"
             onClick={handleBurgerClick}
           >
-            <img src={burgerImg} alt="" className="navbar-burger-img" />
-            <img
-              src={burgerInvertovanImg}
-              alt=""
-              className={`navbar-burger-img navbar-burger-alarm ${isBurgerBlinking ? 'navbar-burger-alarm--on' : ''}`}
-              onAnimationEnd={() => {
+            <img src={burgerOsnovaImg} alt="" className="navbar-burger-img" />
+            <img src={burgerZnakImg} alt="" className="navbar-burger-img navbar-burger-znak" />
+            <span
+              className={`navbar-burger-alarm ${isBurgerBlinking ? 'navbar-burger-alarm--on' : ''}`}
+              onAnimationEnd={(event) => {
+                // Znak unutra se vrti beskonacno; ovde stize samo kraj treptanja.
+                if (event.target !== event.currentTarget) return;
                 setIsBurgerBlinking(false);
                 setIsMenuOpen(true);
               }}
-            />
+            >
+              <img src={burgerInvertovanOsnovaImg} alt="" className="navbar-burger-img" />
+              <img src={burgerInvertovanZnakImg} alt="" className="navbar-burger-img navbar-burger-znak" />
+            </span>
           </button>
         </div>
       </div>

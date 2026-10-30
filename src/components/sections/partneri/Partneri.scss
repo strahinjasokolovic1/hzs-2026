@@ -16,7 +16,7 @@
   flex-direction: column;
   align-items: center;
   padding-top: calc(var(--partneri-px) * 23);
-  padding-bottom: calc(var(--partneri-px) * 29);
+  padding-bottom: 0;
   overflow: hidden;
 }
 
@@ -32,9 +32,10 @@
   pointer-events: none;
 }
 
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
 .partneri-title {
   display: block;
-  width: calc(var(--partneri-px) * 585);
+  width: calc(var(--partneri-px) * 577.8);
   height: auto;
 }
 
@@ -253,11 +254,11 @@
     --partneri-row-px: calc(var(--partneri-px) * 0.39);
 
     padding-top: calc(var(--partneri-px) * 46);
-    padding-bottom: calc(var(--partneri-px) * 11);
+    padding-bottom: 0;
   }
 
   .partneri-title {
-    width: calc(var(--partneri-px) * 324);
+    width: calc(var(--partneri-px) * 208);
   }
 
   // Na telefonu su natpis i tank jedan ispod drugog.
@@ -271,7 +272,8 @@
     position: static;
     display: block;
     width: calc(var(--partneri-px) * 216);
-    margin: calc(var(--partneri-px) * 16) auto 0;
+    // Malo vazduha ispod naslova (kapljice sa slova padaju u ovaj prostor).
+    margin: calc(var(--partneri-px) * 34) auto 0;
   }
 
   .partneri-pokrovitelj-tank {

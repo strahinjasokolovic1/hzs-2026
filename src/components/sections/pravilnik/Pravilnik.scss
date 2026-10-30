@@ -28,6 +28,8 @@
   flex-shrink: 0;
   width: calc(var(--pravilnik-px) * 1440);
   height: calc(var(--pravilnik-px) * 1024);
+  // Platno je podignuto (sece se prazan vrh), da razmak od Partnera bude ~80 px dizajna.
+  margin-top: calc(var(--pravilnik-px) * -39);
 
   img {
     display: block;
@@ -36,11 +38,12 @@
   }
 }
 
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
 .pravilnik-title {
   position: absolute;
-  left: calc(var(--pravilnik-px) * 405);
-  top: calc(var(--pravilnik-px) * 74);
-  width: calc(var(--pravilnik-px) * 651);
+  left: calc(var(--pravilnik-px) * 368.8);
+  top: calc(var(--pravilnik-px) * 66.6);
+  width: calc(var(--pravilnik-px) * 723.3);
 }
 
 // ---------- Duse (zelene mrlje): lebde svaka svojim ritmom i pulsiraju sjajem ----------
@@ -410,6 +413,7 @@
   .pravilnik-canvas {
     width: calc(var(--pravilnik-px) * 390);
     height: calc(var(--pravilnik-px) * 844);
+    margin-top: calc(var(--pravilnik-px) * -40);
   }
 
   .pravilnik-dusa {
@@ -417,9 +421,9 @@
   }
 
   .pravilnik-title {
-    left: calc(var(--pravilnik-px) * 40);
-    top: calc(var(--pravilnik-px) * 63);
-    width: calc(var(--pravilnik-px) * 329);
+    left: calc(var(--pravilnik-px) * 74.3);
+    top: calc(var(--pravilnik-px) * 70.1);
+    width: calc(var(--pravilnik-px) * 260.4);
   }
 
   .pravilnik-dusa--1,

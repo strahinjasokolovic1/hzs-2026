@@ -41,9 +41,10 @@
   user-select: none;
 }
 
-// Figma: "pit naslov 1" je 1479 x 185. flex-shrink: 0 da ga flex ne sabije na prirodnu velicinu.
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
+// flex-shrink: 0 da ga flex ne sabije na prirodnu velicinu.
 .pitanja-title-img--desktop {
-  width: calc(var(--pitanja-design-width) * 1479 / 1440);
+  width: calc(var(--pitanja-design-width) * 1371.4 / 1440);
   max-width: none;
   height: auto;
   flex-shrink: 0;
@@ -55,7 +56,8 @@
 
 .pitanja-marquee-container {
   width: 100%;
-  padding-block: calc(var(--pitanja-design-width) * 45 / 1440);
+  // Dole bez razmaka: kutija boce je vec ~47 px visa od crteza (mesto za razbijenu bocu).
+  padding-top: calc(var(--pitanja-design-width) * 45 / 1440);
   overflow: hidden;
   display: flex;
   // Traka se prevlaci misem/prstom; vertikalni skrol stranice i dalje radi.
@@ -94,7 +96,9 @@
   .pitanja {
     // Cela sirina ekrana, kao u ostalim sekcijama, da sve sekcije budu iste velicine.
     --pitanja-mobile-design-width: 100vw;
-    padding-block: calc(var(--pitanja-mobile-design-width) * 40 / 390);
+    padding-top: calc(var(--pitanja-mobile-design-width) * 40 / 390);
+    // Dole bez razmaka: strelice imaju providan rub, a naslov Tima prazan prostor iznad slova.
+    padding-bottom: 0;
     gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
   }
 
@@ -106,11 +110,11 @@
     display: none;
   }
 
-  // Slova su iste visine kao naslov u Radionicama (~51.5 px na 390). Ranije je sirina bila 874,
-  // pa ju je flex zadrzavao na prirodnih 779 px i naslov se nije smanjivao kao ostali.
+  // Slova su visoka 36 px na 390, kao u ostalim sekcijama. max-width: none, jer ga je flex
+  // ranije zadrzavao na prirodnih 779 px i naslov se nije smanjivao kao ostali.
   .pitanja-title-img--mobile {
     display: block;
-    width: calc(var(--pitanja-mobile-design-width) * 729 / 390);
+    width: calc(var(--pitanja-mobile-design-width) * 509.9 / 390);
     max-width: none;
     height: auto;
   }
@@ -126,7 +130,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--pitanja-mobile-design-width) * 24 / 390);
   }
 
   .pitanja-mobile-bottle {
@@ -146,11 +149,14 @@
     pointer-events: none;
   }
 
+  // Kutija boce je visa od crteza (mesto za razbijenu bocu), pa se strelice podizu do ~20 px
+  // ispod dna boce.
   .pitanja-mobile-arrows {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: calc(var(--pitanja-mobile-design-width) * 64 / 390);
+    margin-top: calc(var(--pitanja-mobile-design-width) * -19 / 390);
   }
 
   .pitanja-arrow-btn {
@@ -310,14 +316,14 @@
 }
 
 .pitanja-title-drops--desktop {
-  width: calc(var(--pitanja-design-width) * 1479 / 1440);
+  width: calc(var(--pitanja-design-width) * 1371.4 / 1440);
   aspect-ratio: 1440 / 185;
 }
 
 .pitanja-title-drops--mobile {
   display: none;
   // Ista sirina kao .pitanja-title-img--mobile.
-  width: calc(var(--pitanja-mobile-design-width) * 729 / 390);
+  width: calc(var(--pitanja-mobile-design-width) * 509.9 / 390);
   aspect-ratio: 779 / 97;
 }
 

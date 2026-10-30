@@ -23,7 +23,7 @@
   width: calc(var(--radionice-px) * 1440);
   // Zatvoreno: platno se zavrsava ispod plocica (dno 680). Prozor (top 240, visina 781) treba
   // celu visinu frame-a, pa se platno produzi tek kad se radionica otvori.
-  height: calc(var(--radionice-px) * 720);
+  height: calc(var(--radionice-px) * 698);
   // Produzavanje/skracivanje platna je glatko, da se sekcije ispod (Pitanja) ne pomere naglo.
   // Pri otvaranju krece odmah na klik (dok kapsula puca), pri zatvaranju kad se prozor uvuce.
   transition: height 0.41s ease-in-out;
@@ -39,11 +39,12 @@
   height: calc(var(--radionice-px) * 1024);
 }
 
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
 .radionice-title {
   position: absolute;
-  left: calc(var(--radionice-px) * 335);
-  top: calc(var(--radionice-px) * 55);
-  width: calc(var(--radionice-px) * 770);
+  left: calc(var(--radionice-px) * 399.2);
+  top: calc(var(--radionice-px) * 65);
+  width: calc(var(--radionice-px) * 641.7);
 }
 
 // ---------- Mreza radionica ----------
@@ -676,45 +677,46 @@
     --radionice-px: calc(var(--radionice-mobile-design-width) / 390);
   }
 
-  // Plocice se zavrsavaju na ~673, a prozor na ~684, pa platno ne mora da bude 844 i ne menja se pri otvaranju.
-  .radionice-canvas,
-  .radionice--open .radionice-canvas {
+  // Plocice se zavrsavaju na ~667, a prozor na ~684, pa platno ne mora da bude 844; kad je
+  // radionica otvorena, malo se produzi da prozor stane.
+  .radionice-canvas {
     width: calc(var(--radionice-px) * 390);
-    height: calc(var(--radionice-px) * 720);
+    height: calc(var(--radionice-px) * 672);
+  }
+
+  .radionice--open .radionice-canvas {
+    height: calc(var(--radionice-px) * 690);
   }
 
   .radionice-title {
-    left: calc(var(--radionice-px) * 42);
-    top: calc(var(--radionice-px) * 38);
-    width: calc(var(--radionice-px) * 305);
+    left: calc(var(--radionice-px) * 79);
+    top: calc(var(--radionice-px) * 43.8);
+    width: calc(var(--radionice-px) * 231);
   }
 
-  // Na telefonu je kapsula levo, plocica desno, 4 reda; red je 374 px (uvecan 12%), centriran.
+  // Na telefonu je kapsula levo, plocica desno, 4 reda; red je 347 px (uvecan 4%), centriran,
+  // pa do ivica ekrana ostaje ~21 px.
   .radionice-item {
-    --radionice-item-px: calc(var(--radionice-px) * 1.12);
+    --radionice-item-px: calc(var(--radionice-px) * 1.04);
 
-    left: calc(var(--radionice-px) * 8);
+    left: calc(var(--radionice-px) * 21.3);
     width: calc(var(--radionice-item-px) * 334);
     height: calc(var(--radionice-item-px) * 74);
   }
 
   .radionice-item--1 {
-    left: calc(var(--radionice-px) * 8);
     top: calc(var(--radionice-px) * 140);
   }
 
   .radionice-item--2 {
-    left: calc(var(--radionice-px) * 8);
     top: calc(var(--radionice-px) * 290);
   }
 
   .radionice-item--3 {
-    left: calc(var(--radionice-px) * 8);
     top: calc(var(--radionice-px) * 440);
   }
 
   .radionice-item--4 {
-    left: calc(var(--radionice-px) * 8);
     top: calc(var(--radionice-px) * 590);
   }
 

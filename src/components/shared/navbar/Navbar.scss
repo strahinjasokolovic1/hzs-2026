@@ -232,13 +232,33 @@
 }
 
 // Klik na burger: boje se nekoliko puta invertuju (zelena i siva zamene mesta,
-// burger meni-invertovan.png), kao upozorenje, bez medjuboja; pa se otvori meni.
-// Dugme je vec position: absolute, pa je sloj upozorenja tacno preko slike.
+// burger meni-invertovan-*.png), kao upozorenje, bez medjuboja; pa se otvori meni.
+// Dugme je vec position: absolute, pa su znak i sloj upozorenja tacno preko slike.
+.navbar-burger-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
 .navbar-burger-alarm {
   position: absolute;
   inset: 0;
   opacity: 0;
   pointer-events: none;
+}
+
+// Znak radijacije se stalno vrti oko centra kruga (centar slike); krug i dugme stoje.
+.navbar-burger-znak {
+  position: absolute;
+  inset: 0;
+  animation: navbar-burger-znak 6s linear infinite;
+}
+
+@keyframes navbar-burger-znak {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .navbar-burger-alarm--on {
@@ -271,6 +291,10 @@
   .navbar-bar,
   .navbar-menu {
     transition: none;
+  }
+
+  .navbar-burger-znak {
+    animation: none;
   }
 }
 

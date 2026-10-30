@@ -21,7 +21,10 @@
   position: relative;
   flex-shrink: 0;
   width: calc(var(--tim-px) * 1440);
-  height: calc(var(--tim-px) * 1024);
+  // Sadrzaj ide do ~870; platno je krace od Figme (1024) i podignuto, da razmaci do susednih
+  // sekcija budu ~80 px dizajna (sece se samo prazan vrh platna).
+  height: calc(var(--tim-px) * 928);
+  margin-top: calc(var(--tim-px) * -25);
 
   img {
     position: absolute;
@@ -34,10 +37,13 @@
   pointer-events: none;
 }
 
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu
+// (na telefonu je Tim mera: tada "ORGANIZACIONI" tacno staje u sirinu). Slika je sira od
+// platna samo zbog providnog ruba; sekcija ima overflow: hidden.
 .tim-title--desktop {
-  left: calc(var(--tim-px) * 95);
-  top: calc(var(--tim-px) * 64);
-  width: calc(var(--tim-px) * 1249);
+  left: calc(var(--tim-px) * -80.5);
+  top: calc(var(--tim-px) * 38);
+  width: calc(var(--tim-px) * 1600);
 }
 
 .tim-title--mobile {
@@ -301,7 +307,8 @@
 
   .tim-canvas {
     width: calc(var(--tim-px) * 390);
-    height: calc(var(--tim-px) * 844);
+    height: calc(var(--tim-px) * 809);
+    margin-top: 0;
   }
 
   .tim-title--desktop {

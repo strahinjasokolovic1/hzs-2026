@@ -8,7 +8,10 @@
 
   width: 100%;
   // Visina po sadrzaju (ne ceo ekran), da ne ostaje prazan prostor iznad i ispod.
-  padding-block: calc(var(--o-takmicenju-design-width) * 64 / 1440);
+  // Razmak izmedju sekcija: ~80 px dizajna na desktopu, ~50 na telefonu (od sadrzaja do sadrzaja).
+  // Ram ima ~19 px providnog dna, pa je dole razmak manji.
+  padding-top: calc(var(--o-takmicenju-design-width) * 64 / 1440);
+  padding-bottom: calc(var(--o-takmicenju-design-width) * 8 / 1440);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,12 +27,12 @@
   }
 
   // Slika naslova ima dosta praznog prostora iznad i ispod slova, pa ga negativne margine
-  // "seku". Visina slova (~131) je ista kao naslov u Pitanjima (Figma: 1479 x 185).
+  // "seku". Slova svih naslova sekcija su iste visine: 100 px dizajna (telefon 36).
   &__title {
     position: relative;
-    width: calc(var(--o-takmicenju-design-width) * 775 / 1440);
-    margin-top: calc(var(--o-takmicenju-design-width) * -158 / 1440);
-    margin-bottom: calc(var(--o-takmicenju-design-width) * -99 / 1440);
+    width: calc(var(--o-takmicenju-design-width) * 982.1 / 1440);
+    margin-top: calc(var(--o-takmicenju-design-width) * -216 / 1440);
+    margin-bottom: calc(var(--o-takmicenju-design-width) * -155.5 / 1440);
     pointer-events: none;
   }
 
@@ -308,17 +311,20 @@
   .o-takmicenju {
     --o-takmicenju-mobile-design-width: 100vw;
 
-    padding-block: calc(var(--o-takmicenju-mobile-design-width) * 40 / 390);
+    padding-top: calc(var(--o-takmicenju-mobile-design-width) * 40 / 390);
+    padding-bottom: 0;
 
     &__title {
-      width: calc(var(--o-takmicenju-mobile-design-width) * 384 / 390);
-      margin-top: calc(var(--o-takmicenju-mobile-design-width) * -78 / 390);
+      width: calc(var(--o-takmicenju-mobile-design-width) * 353.6 / 390);
+      margin-top: calc(var(--o-takmicenju-mobile-design-width) * -69.5 / 390);
       // Ram (providan vrh) ide blize naslovu: razmak od dna slova do rama je ~48 umesto ~126.
-      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -131 / 390);
+      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -122.7 / 390);
     }
 
+    // Mobilni ram ima ~62 px providnog dna; deo se sece, da razmak do Agende bude ~50.
     &__frame-container {
       width: calc(var(--o-takmicenju-mobile-design-width) * 351 / 390);
+      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -44 / 390);
     }
 
     &__frame {

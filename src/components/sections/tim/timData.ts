@@ -1,5 +1,7 @@
 import koordinatorTimaKoordinatoraImg from '@/assets/tim/koordinator-tim-koordinatora.jpg';
 import timKoordinatoraImg from '@/assets/tim/tim-koordinatora.jpg';
+import koordinatorInformacioneTehnologijeImg from '@/assets/tim/koordinator-informacione-tehnologije.jpg';
+import timInformacioneTehnologijeImg from '@/assets/tim/tim-informacione-tehnologije.jpg';
 import koordinatorLjudskiResursiImg from '@/assets/tim/koordinator-ljudski-resursi.jpg';
 import timLjudskiResursiImg from '@/assets/tim/tim-ljudski-resursi.jpg';
 import koordinatorDizajnImg from '@/assets/tim/koordinator-dizajn.jpg';
@@ -26,6 +28,8 @@ export const ORG_TEAMS: OrgTeam[] = [
   {
     name: 'Tim za informacione tehnologije',
     coordinator: 'Strahinja Sokolović',
+    coordinatorPhoto: koordinatorInformacioneTehnologijeImg,
+    teamPhoto: timInformacioneTehnologijeImg,
   },
   {
     name: 'Tim za odnose sa kompanijama',

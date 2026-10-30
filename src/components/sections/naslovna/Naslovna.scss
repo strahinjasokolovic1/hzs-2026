@@ -178,8 +178,8 @@
   -webkit-user-drag: none;
 }
 
-// Zgrade idu preko cele sirine ekrana. Na sirokim/niskim ekranima bi bile previsoke i pokrile
-// naslov, pa se ogranicavaju i seku odozdo (krovovi ostaju).
+// Zgrade idu preko cele sirine ekrana. Na vrlo sirokim/niskim ekranima bi bile previsoke i
+// pokrile naslov, pa se ogranicavaju i seku odozdo (krovovi ostaju).
 .naslovna__zgrade {
   position: absolute;
   left: 0;
@@ -255,7 +255,9 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: calc(var(--naslovna-design-width) * 600 / 1440);
+  // Dovoljno da se na ekranima do 16:9 vidi cela slika, sa zemljom na dnu; sece se tek na
+  // sirim ekranima (21:9), da zgrade ne pokriju naslov.
+  max-height: calc(var(--naslovna-design-width) * 670 / 1440);
   object-fit: cover;
   object-position: center top;
   user-select: none;
