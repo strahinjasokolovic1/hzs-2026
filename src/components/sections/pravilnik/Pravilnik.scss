@@ -1,12 +1,560 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--pravilnik-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--pravilnik-mobile-design-width) * PX / 390)
+// Sekcija je "platno" dizajna (desktop 1440 x 1024, mobile 390 x 844) i elementi su na pozicijama iz Figme.
+// --pravilnik-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
 .pravilnik {
-  --pravilnik-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --pravilnik-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --pravilnik-px: calc(var(--pravilnik-design-width) / 1440);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  // Visina sekcije je visina platna (ne ceo ekran), da ne ostaje prazan prostor.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
+  image-rendering: pixelated;
+  // Footer (ispod) se podvuce preko dna sekcije, da se magla nastavi u maglu groblja bez praznog
+  // pojasa izmedju. Vrh footera je skoro providan, a klikovi prolaze kroz njega (vidi Footer.scss).
+  margin-bottom: calc(var(--pravilnik-px) * -90);
 }
 
+.pravilnik-canvas {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: calc(var(--pravilnik-px) * 1440);
+  height: calc(var(--pravilnik-px) * 1024);
+  // Platno je podignuto (sece se prazan vrh), da razmak od Partnera bude ~80 px dizajna.
+  margin-top: calc(var(--pravilnik-px) * -39);
+
+  img {
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
+.pravilnik-title {
+  position: absolute;
+  left: calc(var(--pravilnik-px) * 368.8);
+  top: calc(var(--pravilnik-px) * 66.6);
+  width: calc(var(--pravilnik-px) * 723.3);
+}
+
+// ---------- Duse (zelene mrlje): lebde svaka svojim ritmom i pulsiraju sjajem ----------
+// Dusa se prevlaci misem/prstom (pomeraj iz useSoulDrag.ts), a unutrasnji sloj i dalje lebdi.
+// Pomeraj je deo sirine platna (1440 na desktopu, 390 na telefonu).
+.pravilnik-dusa {
+  --pravilnik-canvas-units: 1440;
+
+  position: absolute;
+  z-index: 3;
+  transform: translate(
+    calc(var(--pravilnik-px) * var(--pravilnik-canvas-units) * var(--pravilnik-drag-x, 0)),
+    calc(var(--pravilnik-px) * var(--pravilnik-canvas-units) * var(--pravilnik-drag-y, 0))
+  );
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.pravilnik-dusa--dragging {
+  cursor: grabbing;
+}
+
+.pravilnik-dusa-float {
+  display: block;
+  animation: pravilnik-dusa-float var(--pravilnik-dusa-duration, 4s) linear infinite;
+  animation-delay: var(--pravilnik-dusa-delay, 0s);
+}
+
+.pravilnik-dusa-img {
+  width: 100%;
+  height: auto;
+  animation: pravilnik-dusa-glow 2.4s ease-in-out infinite alternate;
+  animation-delay: var(--pravilnik-dusa-delay, 0s);
+}
+
+.pravilnik-dusa--1 {
+  --pravilnik-dusa-duration: 3.2s;
+  --pravilnik-dusa-delay: -0.4s;
+  left: calc(var(--pravilnik-px) * 136);
+  top: calc(var(--pravilnik-px) * 268);
+  width: calc(var(--pravilnik-px) * 136);
+}
+
+.pravilnik-dusa--2 {
+  --pravilnik-dusa-duration: 4.1s;
+  --pravilnik-dusa-delay: -2.1s;
+  left: calc(var(--pravilnik-px) * 310);
+  top: calc(var(--pravilnik-px) * 495);
+  width: calc(var(--pravilnik-px) * 128);
+}
+
+.pravilnik-dusa--3 {
+  --pravilnik-dusa-duration: 3.6s;
+  --pravilnik-dusa-delay: -1.3s;
+  left: calc(var(--pravilnik-px) * 127);
+  top: calc(var(--pravilnik-px) * 707);
+  width: calc(var(--pravilnik-px) * 106);
+}
+
+.pravilnik-dusa--4 {
+  --pravilnik-dusa-duration: 4.6s;
+  --pravilnik-dusa-delay: -3s;
+  left: calc(var(--pravilnik-px) * 1098);
+  top: calc(var(--pravilnik-px) * 449);
+  width: calc(var(--pravilnik-px) * 144);
+}
+
+.pravilnik-dusa--5 {
+  --pravilnik-dusa-duration: 3.9s;
+  --pravilnik-dusa-delay: -0.9s;
+  left: calc(var(--pravilnik-px) * 1193);
+  top: calc(var(--pravilnik-px) * 105);
+  width: calc(var(--pravilnik-px) * 149);
+}
+
+// 16 polozaja po krugu (steps po segmentu), da se pomeraju "po pikselima".
+@keyframes pravilnik-dusa-float {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: steps(4, end);
+  }
+  25% {
+    transform: translate(calc(var(--pravilnik-px) * 2), calc(var(--pravilnik-px) * -4));
+    animation-timing-function: steps(4, end);
+  }
+  50% {
+    transform: translate(0, calc(var(--pravilnik-px) * -8));
+    animation-timing-function: steps(4, end);
+  }
+  75% {
+    transform: translate(calc(var(--pravilnik-px) * -2), calc(var(--pravilnik-px) * -4));
+    animation-timing-function: steps(4, end);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pravilnik-dusa-glow {
+  from {
+    filter: drop-shadow(0 0 calc(var(--pravilnik-px) * 4) rgba($color-green, 0.35));
+  }
+  to {
+    filter: drop-shadow(0 0 calc(var(--pravilnik-px) * 14) rgba($color-green, 0.75));
+  }
+}
+
+// ---------- Spomenik sa tekstom ----------
+// --pravilnik-stone-px je 1px kamena iz desktop dizajna (kamen je 514 px sirok), pa unutrasnje
+// pozicije vaze i za mobilni, gde je kamen veci/manji.
+.pravilnik-stone {
+  --pravilnik-stone-px: var(--pravilnik-px);
+
+  position: absolute;
+  left: calc(var(--pravilnik-px) * 463);
+  top: calc(var(--pravilnik-px) * 226);
+  width: calc(var(--pravilnik-stone-px) * 514);
+  height: calc(var(--pravilnik-stone-px) * 775);
+}
+
+.pravilnik-stone-img {
+  width: 100%;
+  height: 100%;
+}
+
+// Kratko tresenje pri promeni strane (kao boca u Pitanjima).
+.pravilnik-stone--shake {
+  animation: pravilnik-stone-shake 0.2s steps(1, end);
+}
+
+@keyframes pravilnik-stone-shake {
+  0% {
+    transform: translateX(calc(var(--pravilnik-stone-px) * -4));
+  }
+  25% {
+    transform: translateX(calc(var(--pravilnik-stone-px) * 4));
+  }
+  50% {
+    transform: translateX(calc(var(--pravilnik-stone-px) * -3));
+  }
+  75% {
+    transform: translateX(calc(var(--pravilnik-stone-px) * 2));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+// Tekst je u gornjem (ovalnom) delu kamena i izgleda uklesano: crno slovo sa svetlom ivicom ispod
+// (tamno sivo slovo je na sivom kamenu bilo slabo citljivo).
+.pravilnik-text {
+  position: absolute;
+  left: calc(var(--pravilnik-stone-px) * 62);
+  top: calc(var(--pravilnik-stone-px) * 112);
+  width: calc(var(--pravilnik-stone-px) * 390);
+  height: calc(var(--pravilnik-stone-px) * 520);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--pravilnik-stone-px) * 18);
+  color: $color-black;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  text-align: center;
+  text-shadow: 0 calc(var(--pravilnik-stone-px) * 2) 0 rgba($color-white, 0.25);
+}
+
+.pravilnik-text-title {
+  margin: 0;
+  font-size: calc(var(--pravilnik-stone-px) * 44);
+  font-weight: $font-regular;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pravilnik-text-body {
+  margin: 0;
+  font-size: calc(var(--pravilnik-stone-px) * 27);
+  line-height: 1.15;
+}
+
+.pravilnik-page-number {
+  position: absolute;
+  left: 0;
+  top: calc(var(--pravilnik-stone-px) * 646);
+  width: 100%;
+  margin: 0;
+  color: $color-black;
+  font-family: $font-accent;
+  font-size: calc(var(--pravilnik-stone-px) * 30);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 calc(var(--pravilnik-stone-px) * 2) 0 rgba($color-white, 0.25);
+}
+
+// Raspadanje teksta: kamene kocke se pojave nasumicnim redom (prekriju stari tekst),
+// tekst se zameni, pa kocke nestanu nasumicnim redom (otkriju novi tekst).
+.pravilnik-dust {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  pointer-events: none;
+}
+
+.pravilnik-dust-cell {
+  background-color: $color-gray;
+  opacity: 0;
+  animation:
+    pravilnik-dust-cover var(--pravilnik-dust-cover) steps(1, end) forwards,
+    pravilnik-dust-uncover 1ms linear var(--pravilnik-dust-uncover) forwards;
+}
+
+.pravilnik-dust-cell--dark {
+  background-color: $color-dark-gray;
+}
+
+@keyframes pravilnik-dust-cover {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pravilnik-dust-uncover {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+// ---------- Strelice na postolju ----------
+.pravilnik-arrow {
+  position: absolute;
+  top: calc(var(--pravilnik-px) * 915);
+  width: calc(var(--pravilnik-px) * 92);
+  height: calc(var(--pravilnik-px) * 77);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  &:active .pravilnik-arrow-img {
+    transform: translateY(calc(var(--pravilnik-px) * 3));
+  }
+}
+
+.pravilnik-arrow--left {
+  left: calc(var(--pravilnik-px) * 563);
+}
+
+.pravilnik-arrow--right {
+  left: calc(var(--pravilnik-px) * 789);
+}
+
+.pravilnik-arrow-img {
+  width: 100%;
+  height: 100%;
+}
+
+// ---------- Ruka zombija ----------
+// Ruka stoji na dnu (ne podize se, da ne bi "lebdela"); na ~6 s mrda (rotacija u koracima oko zgloba).
+// Klik: kratko se stisne ("zgrabi").
+.pravilnik-hand {
+  position: absolute;
+  left: calc(var(--pravilnik-px) * 1098);
+  top: calc(var(--pravilnik-px) * 668);
+  width: calc(var(--pravilnik-px) * 235);
+  height: calc(var(--pravilnik-px) * 356);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  // Dno ruke (rukav) se u koracima gubi u magli, umesto da bude odseceno ivicom sekcije.
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0 74%,
+    rgba(0, 0, 0, 0.7) 74% 82%,
+    rgba(0, 0, 0, 0.4) 82% 90%,
+    rgba(0, 0, 0, 0.15) 90% 96%,
+    transparent 96%
+  );
+}
+
+.pravilnik-hand-grab {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.pravilnik-hand-grab--active {
+  animation: pravilnik-hand-grab 0.35s steps(1, end);
+}
+
+.pravilnik-hand-img {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes pravilnik-hand-grab {
+  0% {
+    transform: scaleY(0.88) scaleX(1.06);
+  }
+  35% {
+    transform: scaleY(1.08) scaleX(0.96);
+  }
+  70% {
+    transform: scaleY(0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// ---------- Magla pri dnu (preko cele sirine ekrana) ----------
+// Plocica magle je 160 x 30 piksela, a svaki piksel je 4 px dizajna; klizi po 1 piksel (steps).
+.pravilnik-fog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--pravilnik-px) * 120);
+  pointer-events: none;
+  background-image: url("@/assets/pravilnik/magla.png");
+  background-size: calc(var(--pravilnik-px) * 640) calc(var(--pravilnik-px) * 120);
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  image-rendering: pixelated;
+}
+
+.pravilnik-fog--back {
+  z-index: 0;
+  animation: pravilnik-fog-drift 40s steps(160, end) infinite;
+}
+
+// Prednji sloj je nizi, providniji i klizi u suprotnom smeru (paralaksa).
+.pravilnik-fog--front {
+  z-index: 2;
+  height: calc(var(--pravilnik-px) * 80);
+  opacity: 0.55;
+  animation: pravilnik-fog-drift 28s steps(160, end) infinite reverse;
+}
+
+@keyframes pravilnik-fog-drift {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: calc(var(--pravilnik-px) * 640) 100%;
+  }
+}
+
+// ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844), ogranicen visinom ----------
+@media #{$mobile-layout} {
+  .pravilnik {
+    --pravilnik-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --pravilnik-px: calc(var(--pravilnik-mobile-design-width) / 390);
+  }
+
+  .pravilnik-canvas {
+    width: calc(var(--pravilnik-px) * 390);
+    height: calc(var(--pravilnik-px) * 844);
+    margin-top: calc(var(--pravilnik-px) * -40);
+  }
+
+  .pravilnik-dusa {
+    --pravilnik-canvas-units: 390;
+  }
+
+  .pravilnik-title {
+    left: calc(var(--pravilnik-px) * 74.3);
+    top: calc(var(--pravilnik-px) * 70.1);
+    width: calc(var(--pravilnik-px) * 260.4);
+  }
+
+  .pravilnik-dusa--1,
+  .pravilnik-dusa--2,
+  .pravilnik-dusa--3 {
+    display: none;
+  }
+
+  .pravilnik-dusa--4 {
+    left: calc(var(--pravilnik-px) * 317);
+    top: calc(var(--pravilnik-px) * 177);
+    width: calc(var(--pravilnik-px) * 86);
+  }
+
+  .pravilnik-dusa--5 {
+    left: calc(var(--pravilnik-px) * 31);
+    top: calc(var(--pravilnik-px) * 171);
+    width: calc(var(--pravilnik-px) * 71);
+  }
+
+  .pravilnik-stone {
+    --pravilnik-stone-px: calc(var(--pravilnik-px) * 355 / 514);
+
+    left: calc(var(--pravilnik-px) * 18);
+    top: calc(var(--pravilnik-px) * 264);
+  }
+
+  .pravilnik-arrow {
+    top: calc(var(--pravilnik-px) * 741);
+    width: calc(var(--pravilnik-px) * 55);
+    height: calc(var(--pravilnik-px) * 46);
+  }
+
+  .pravilnik-arrow--left {
+    left: calc(var(--pravilnik-px) * 103);
+  }
+
+  .pravilnik-arrow--right {
+    left: calc(var(--pravilnik-px) * 227);
+  }
+
+  .pravilnik {
+    margin-bottom: calc(var(--pravilnik-px) * -28);
+  }
+
+  .pravilnik-hand {
+    left: calc(var(--pravilnik-px) * 276);
+    top: calc(var(--pravilnik-px) * 655);
+    width: calc(var(--pravilnik-px) * 126);
+    height: calc(var(--pravilnik-px) * 190);
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
+// da sve sekcije budu iste velicine. Ogranicenje visinom ostaje samo za uspravan tablet.
 @media #{$mobile} {
   .pravilnik {
     --pravilnik-mobile-design-width: 100vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pravilnik-dusa-float,
+  .pravilnik-dusa-img,
+  .pravilnik-stone--shake,
+  .pravilnik-hand-grab--active,
+  .pravilnik-fog {
+    animation: none;
+  }
+
+  .pravilnik-dust {
+    display: none;
+  }
+}
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.pravilnik-title-drops {
+  aspect-ratio: 651 / 152;
+  pointer-events: none;
+}
+
+.pravilnik-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: pravilnik-title-drop var(--pravilnik-drop-duration) step-end var(--pravilnik-drop-delay) infinite;
+}
+
+.pravilnik-title-drop {
+  width: 1.536%;
+  height: 6.579%;
+}
+
+@keyframes pravilnik-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pravilnik-title-drop {
+    animation: none;
   }
 }

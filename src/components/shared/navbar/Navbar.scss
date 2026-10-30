@@ -1,12 +1,305 @@
 // Skaliranje: vidi README -> "Skaliranje sekcija".
 // Desktop vrednost iz Figme (frame 1440): calc(var(--navbar-design-width) * PX / 1440)
 // Mobile vrednost iz Figme (frame 390): calc(var(--navbar-mobile-design-width) * PX / 390)
+// Slike su izvezene 4x, pa je velicina iz Figme = sirina slike / 4.
+// --app-svh (stabilna) kao u Naslovnoj, da header prati isto platno kao hero.
 .navbar {
-  --navbar-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --navbar-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  image-rendering: pixelated;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  a,
+  button {
+    &:focus-visible {
+      outline: 2px solid $color-green;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Traka: pozadina (1440 x 95) se ponavlja vodoravno kad je ekran siri od platna.
+.navbar-bar {
+  width: 100%;
+  // Uvecan header (Figma 95): traka 112, logo i linkovi ~35% veci, dugme ~20%.
+  height: calc(var(--navbar-design-width) * 112 / 1440);
+  background: url('@/assets/navbar/navbar pozadina.png') left top / auto 100% repeat-x;
+  transition: transform 0.3s ease;
+}
+
+.navbar--hidden .navbar-bar {
+  transform: translateY(-100%);
+}
+
+.navbar-content {
+  position: relative;
+  width: var(--navbar-design-width);
+  height: 100%;
+  margin-inline: auto;
+}
+
+.navbar-logo {
+  position: absolute;
+  left: calc(var(--navbar-design-width) * 36 / 1440);
+  top: calc(var(--navbar-design-width) * -6 / 1440);
+  width: calc(var(--navbar-design-width) * 104 / 1440);
+}
+
+.navbar-links {
+  position: absolute;
+  left: calc(var(--navbar-design-width) * 156 / 1440);
+  right: calc(var(--navbar-design-width) * 170 / 1440);
+  top: 0;
+  height: calc(var(--navbar-design-width) * 66 / 1440);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-link,
+.navbar-menu-link {
+  display: block;
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-light-green;
+  }
+}
+
+.navbar-link {
+  font-size: calc(var(--navbar-design-width) * 30 / 1440);
+}
+
+.navbar-prijava {
+  position: absolute;
+  left: calc(var(--navbar-design-width) * 1290 / 1440);
+  top: calc(var(--navbar-design-width) * 5 / 1440);
+  width: calc(var(--navbar-design-width) * 124 / 1440);
+  line-height: 0;
+}
+
+.navbar-burger,
+.navbar-close {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+// Meni preko celog ekrana postoji samo u mobile rasporedu.
+.navbar-menu {
+  display: none;
+}
+
+// Uspravan tablet koristi mobile raspored kao i Naslovna.
+// Platno je ograniceno visinom (390 x 844 frame), da ne bude ogromno.
+@media #{$tablet-portrait} {
+  .navbar {
+    --navbar-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+  }
 }
 
 @media #{$mobile} {
   .navbar {
     --navbar-mobile-design-width: 100vw;
   }
+}
+
+@media #{$mobile-layout} {
+  // Zatvoren meni je samo burger dugme preko heroja, bez trake.
+  .navbar-bar {
+    height: calc(var(--navbar-mobile-design-width) * 72 / 390);
+    background: none;
+    pointer-events: none;
+  }
+
+  .navbar-content {
+    width: var(--navbar-mobile-design-width);
+  }
+
+  .navbar-logo,
+  .navbar-links,
+  .navbar-prijava {
+    display: none;
+  }
+
+  .navbar-burger {
+    display: block;
+    position: absolute;
+    left: calc(var(--navbar-mobile-design-width) * 12 / 390);
+    top: calc(var(--navbar-mobile-design-width) * 12 / 390);
+    width: calc(var(--navbar-mobile-design-width) * 48 / 390);
+    pointer-events: auto;
+  }
+
+  // Meni uvek staje u jedan ekran: platno 390 x 720 (Figma 390 x 844, razmaci malo zbijeni)
+  // ograniceno je i visinom ekrana, isto kao desktop platno. 390 / 720 * 100 = 54.17.
+  .navbar-menu {
+    --navbar-menu-design-width: min(
+      var(--navbar-mobile-design-width),
+      calc(54.17 * var(--app-svh))
+    );
+
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background-color: $color-black;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .navbar--open .navbar-menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+
+  // Logo i X su u uglovima ekrana; linkovi i dugme su centrirani u prostoru ispod njih
+  // (na visim ekranima od platna visak ide podjednako iznad i ispod).
+  .navbar-menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding-top: calc(var(--navbar-menu-design-width) * 72 / 390);
+    padding-bottom: calc(var(--navbar-menu-design-width) * 32 / 390);
+  }
+
+  .navbar-menu-logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--navbar-menu-design-width) * 81 / 390);
+  }
+
+  .navbar-close {
+    display: block;
+    position: absolute;
+    right: calc(var(--navbar-menu-design-width) * 12 / 390);
+    top: calc(var(--navbar-menu-design-width) * 12 / 390);
+    width: calc(var(--navbar-menu-design-width) * 54 / 390);
+  }
+
+  .navbar-menu-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  // Razmak izmedju linkova je 62 px od sredine do sredine (u Figmi 71, zbijeno da sve stane).
+  .navbar-menu-link {
+    font-size: calc(var(--navbar-menu-design-width) * 32 / 390);
+    line-height: calc(var(--navbar-menu-design-width) * 62 / 390);
+  }
+
+  .navbar-menu-prijava {
+    flex-shrink: 0;
+    width: calc(var(--navbar-menu-design-width) * 169 / 390);
+    margin-top: calc(var(--navbar-menu-design-width) * 36 / 390);
+    line-height: 0;
+  }
+}
+
+// Klik na burger: boje se nekoliko puta invertuju (zelena i siva zamene mesta,
+// burger meni-invertovan-*.png), kao upozorenje, bez medjuboja; pa se otvori meni.
+// Dugme je vec position: absolute, pa su znak i sloj upozorenja tacno preko slike.
+.navbar-burger-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.navbar-burger-alarm {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Znak radijacije se stalno vrti oko centra kruga (centar slike); krug i dugme stoje.
+.navbar-burger-znak {
+  position: absolute;
+  inset: 0;
+  animation: navbar-burger-znak 6s linear infinite;
+}
+
+@keyframes navbar-burger-znak {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navbar-burger-alarm--on {
+  animation: navbar-burger-alarm 0.48s step-end;
+}
+
+@keyframes navbar-burger-alarm {
+  0% {
+    opacity: 1;
+  }
+
+  17% {
+    opacity: 0;
+  }
+
+  33% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  67% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-bar,
+  .navbar-menu {
+    transition: none;
+  }
+
+  .navbar-burger-znak {
+    animation: none;
+  }
+}
+
+// Dok je otvoren prozor sa predavacem u Radionicama, burger dugme se ne vidi
+// (atribut postavlja Radionice.tsx).
+html[data-radionice-modal='open'] .navbar-burger {
+  visibility: hidden;
 }

@@ -1,12 +1,368 @@
-// Skaliranje: vidi README -> "Skaliranje sekcija".
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
+// Skaliranje: vidi README -> "Skaliranje sekcija" (isto kao u Pitanjima).
 // Desktop vrednost iz Figme (frame 1440): calc(var(--o-takmicenju-design-width) * PX / 1440)
 // Mobile vrednost iz Figme (frame 390): calc(var(--o-takmicenju-mobile-design-width) * PX / 390)
 .o-takmicenju {
-  --o-takmicenju-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --o-takmicenju-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+
+  width: 100%;
+  // Visina po sadrzaju (ne ceo ekran), da ne ostaje prazan prostor iznad i ispod.
+  // Razmak izmedju sekcija: ~80 px dizajna na desktopu, ~50 na telefonu (od sadrzaja do sadrzaja).
+  // Ram ima ~19 px providnog dna, pa je dole razmak manji.
+  padding-top: calc(var(--o-takmicenju-design-width) * 64 / 1440);
+  padding-bottom: calc(var(--o-takmicenju-design-width) * 8 / 1440);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  // Slika naslova ima dosta praznog prostora iznad i ispod slova, pa ga negativne margine
+  // "seku". Slova svih naslova sekcija su iste visine: 100 px dizajna (telefon 36).
+  &__title {
+    position: relative;
+    width: calc(var(--o-takmicenju-design-width) * 982.1 / 1440);
+    margin-top: calc(var(--o-takmicenju-design-width) * -216 / 1440);
+    margin-bottom: calc(var(--o-takmicenju-design-width) * -155.5 / 1440);
+    pointer-events: none;
+  }
+
+  &__title-img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  &__frame-container {
+    position: relative;
+    width: calc(var(--o-takmicenju-design-width) * 1240 / 1440);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__frame {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    &--desktop {
+      display: block;
+    }
+
+    &--mobile {
+      display: none;
+    }
+  }
+
+  &__text-box {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; // Nema skrola ni na desktopu
+
+    p {
+      color: $color-white;
+      // Isti font kao tekst u bocama (Pitanja).
+      font-family: $font-accent;
+      font-weight: $font-regular;
+      font-size: calc(var(--o-takmicenju-design-width) * 32 / 1440);
+      line-height: 1.3;
+      text-align: center;
+      margin: 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  }
 }
 
-@media #{$mobile} {
+// ---------- Ozivljavanje (sve u pixel koracima; hover ne utice ni na sta) ----------
+
+// Kapljica sluzi: jedan pixel naslova (18.6 px od 1650 x 912 slike). Vecinu ciklusa je nema,
+// pa se pojavi ispod slova, izduzi, otkine i padne nekoliko pixela.
+.o-takmicenju__drop {
+  position: absolute;
+  width: calc(100% * 18.6 / 1650);
+  height: calc(100% * 18.6 / 912);
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation-name: o-takmicenju-drop;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+}
+
+@keyframes o-takmicenju-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+// Slojevi okvira leze tacno preko osnove.
+.o-takmicenju__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+// Sluz u uglovima blago pulsira zelenim sjajem.
+.o-takmicenju__layer--slime {
+  animation: o-takmicenju-slime-glow 3s steps(5, end) infinite alternate;
+}
+
+@keyframes o-takmicenju-slime-glow {
+  from {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  to {
+    filter: drop-shadow(0 0 calc(var(--o-takmicenju-design-width) * 7 / 1440) rgba($color-green, 0.75));
+  }
+}
+
+// Tackice oko sluzi trepere u dve grupe, u razlicitim trenucima.
+.o-takmicenju__layer--specks-a {
+  animation: o-takmicenju-specks 2.6s steps(1, end) infinite;
+}
+
+.o-takmicenju__layer--specks-b {
+  animation: o-takmicenju-specks 3.4s steps(1, end) -1.3s infinite;
+}
+
+@keyframes o-takmicenju-specks {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  78% {
+    opacity: 1;
+  }
+}
+
+// Tekst se kuca: neotkucani deo zauzima mesto, ali se ne vidi.
+.o-takmicenju__untyped {
+  visibility: hidden;
+}
+
+// Kursor bez sirine (ne menja prelom redova); znak visi desno od poslednjeg slova.
+.o-takmicenju__cursor {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.05em;
+    bottom: -0.1em;
+    width: 0.5em;
+    height: 1.1em;
+    background: $color-green;
+    animation: o-takmicenju-cursor 0.8s steps(1, end) infinite;
+  }
+}
+
+.o-takmicenju__cursor--waiting::after {
+  animation-duration: 1s;
+}
+
+// Kad je sve otkucano, kursor trepne jos tri puta i nestane.
+.o-takmicenju__cursor--done::after {
+  animation: o-takmicenju-cursor 0.8s steps(1, end) 3 forwards;
+}
+
+@keyframes o-takmicenju-cursor {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Kljucne reci: zelene, sa tankim sjajem, i retko zatrepere kao neon.
+.o-takmicenju__keyword {
+  color: $color-green;
+  text-shadow: 0 0 0.3em rgba($color-green, 0.45);
+  animation: o-takmicenju-neon 9s steps(1, end) infinite;
+}
+
+.o-takmicenju__keyword--3 {
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+.o-takmicenju__keyword--5 {
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+.o-takmicenju__keyword--7 {
+  animation-duration: 8s;
+  animation-delay: -6s;
+}
+
+@keyframes o-takmicenju-neon {
+  0%,
+  88%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 0.3em rgba($color-green, 0.45);
+  }
+  89% {
+    opacity: 0.3;
+    text-shadow: none;
+  }
+  90% {
+    opacity: 1;
+    text-shadow: 0 0 0.5em rgba($color-green, 0.8);
+  }
+  91% {
+    opacity: 0.45;
+    text-shadow: none;
+  }
+  92% {
+    opacity: 1;
+    text-shadow: 0 0 0.5em rgba($color-green, 0.8);
+  }
+}
+
+// Ceo tekst za citace ekrana (vizuelno skriven).
+.o-takmicenju__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .o-takmicenju__drop,
+  .o-takmicenju__layer--slime,
+  .o-takmicenju__layer--specks-a,
+  .o-takmicenju__layer--specks-b,
+  .o-takmicenju__keyword {
+    animation: none;
+  }
+
+  .o-takmicenju__cursor {
+    display: none;
+  }
+}
+
+// Mobile prilagođavanje
+@media #{$mobile-layout} {
   .o-takmicenju {
     --o-takmicenju-mobile-design-width: 100vw;
+
+    padding-top: calc(var(--o-takmicenju-mobile-design-width) * 40 / 390);
+    padding-bottom: 0;
+
+    &__title {
+      width: calc(var(--o-takmicenju-mobile-design-width) * 353.6 / 390);
+      margin-top: calc(var(--o-takmicenju-mobile-design-width) * -69.5 / 390);
+      // Ram (providan vrh) ide blize naslovu: razmak od dna slova do rama je ~48 umesto ~126.
+      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -122.7 / 390);
+    }
+
+    // Mobilni ram ima ~62 px providnog dna; deo se sece, da razmak do Agende bude ~50.
+    &__frame-container {
+      width: calc(var(--o-takmicenju-mobile-design-width) * 351 / 390);
+      margin-bottom: calc(var(--o-takmicenju-mobile-design-width) * -44 / 390);
+    }
+
+    &__frame {
+      &--desktop {
+        display: none;
+      }
+
+      &--mobile {
+        display: block;
+      }
+    }
+
+    &__text-box {
+      width: 64%;
+      height: auto;
+      overflow: hidden;
+
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        font-size: calc(var(--o-takmicenju-mobile-design-width) * 21 / 390);
+        line-height: 1.25;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .o-takmicenju {
+    --o-takmicenju-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
 }

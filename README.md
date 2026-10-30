@@ -507,7 +507,9 @@ U `src/index.scss` su definisane CSS promenljive:
 
 `src/utils/fixViewportHeight.ts` (poziva se u `main.tsx`) izmeri stvarnu vidljivu visinu i **samo kad je browser očigledno pogrešio** prepiše `--app-svh` / `--app-dvh` / `--app-vh` tačnom vrednošću. U ispravnim browserima ne menja ništa. Ponovo računa samo kad se promeni širina (okretanje telefona), da se sekcije ne bi pomerale dok traka za adresu nestaje i pojavljuje se pri skrolovanju.
 
-Visina full screen sekcije:
+Sekcija **ne mora** da bude visoka ceo ekran: visina treba da prati sadržaj (visina platna ili sadržaj + `padding-block`), da ne ostaje veliki prazan prostor na ekranima drugačijih proporcija od Figme. `--app-svh` se koristi za širinu platna (ispod), da desktop sekcija i dalje stane u jedan ekran.
+
+Ako sekcija baš treba da bude full screen:
 
 ```scss
 .agenda {

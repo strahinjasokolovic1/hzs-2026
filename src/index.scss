@@ -34,7 +34,29 @@ html {
   text-size-adjust: 100%;
 }
 
+html {
+  background-color: $color-black;
+}
+
 body {
   overflow-x: clip;
   font-family: $font-body;
+}
+
+/* Pozadina celog sajta: plocica sare 4 x 8 piksela (24 x 48 px dizajna iz frame-a 1440),
+   ponavlja se i stoji u mestu dok se skroluje. Sekcije nemaju svoju pozadinu.
+   Poseban sloj umesto background-attachment: fixed (ne radi na iOS-u), a pixelated
+   ostaje na njemu i ne nasleđuje se na ostatak sajta. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("@/assets/pozadina-sara.png");
+  background-position: center top;
+  background-size: calc(min(100vw, calc(140.625 * var(--app-svh))) * 24 / 1440)
+    calc(min(100vw, calc(140.625 * var(--app-svh))) * 48 / 1440);
+  background-repeat: repeat;
+  image-rendering: pixelated;
 }

@@ -1,12 +1,388 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
 // Desktop vrednost iz Figme (frame 1440): calc(var(--pitanja-design-width) * PX / 1440)
 // Mobile vrednost iz Figme (frame 390): calc(var(--pitanja-mobile-design-width) * PX / 390)
 .pitanja {
-  --pitanja-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --pitanja-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --section-design-width: var(--pitanja-design-width);
+
+  width: 100%;
+  // Visina po sadrzaju (ne ceo ekran), da ne ostaje prazan prostor iznad i ispod.
+  // Dole nema razmaka: traka vec ima prostor ispod boce za razbijenu bocu (scale 1.12 + prskanje).
+  padding-top: calc(var(--pitanja-design-width) * 40 / 1440);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pitanja-design-width) * 24 / 1440);
+  overflow: hidden;
+
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
+  image-rendering: pixelated;
 }
 
-@media #{$mobile} {
+.pitanja-title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: calc(var(--pitanja-design-width) * 920 / 1440);
+  // Sece sliku naslova levo i desno, ali ne i kapljice koje padaju ispod nje.
+  overflow-x: clip;
+  overflow-y: visible;
+  flex-shrink: 0;
+}
+
+.pitanja-title-img {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
+// flex-shrink: 0 da ga flex ne sabije na prirodnu velicinu.
+.pitanja-title-img--desktop {
+  width: calc(var(--pitanja-design-width) * 1371.4 / 1440);
+  max-width: none;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.pitanja-title-img--mobile {
+  display: none;
+}
+
+.pitanja-marquee-container {
+  width: 100%;
+  // Dole bez razmaka: kutija boce je vec ~47 px visa od crteza (mesto za razbijenu bocu).
+  padding-top: calc(var(--pitanja-design-width) * 45 / 1440);
+  overflow: hidden;
+  display: flex;
+  // Traka se prevlaci misem/prstom; vertikalni skrol stranice i dalje radi.
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pitanja-marquee-container--dragging,
+.pitanja-marquee-container--dragging .pitanje-boca-hitbox {
+  cursor: grabbing;
+}
+
+// Pomeranje trake (automatsko i prevlacenje) radi Pitanja.tsx preko transform-a.
+.pitanja-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.pitanja-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pitanja-design-width) * 570 / 1440);
+  height: calc(var(--pitanja-design-width) * 640 / 1440);
+  flex-shrink: 0;
+}
+
+.pitanja-mobile-slider {
+  display: none;
+}
+
+@media #{$mobile-layout} {
   .pitanja {
+    // Cela sirina ekrana, kao u ostalim sekcijama, da sve sekcije budu iste velicine.
     --pitanja-mobile-design-width: 100vw;
+    padding-top: calc(var(--pitanja-mobile-design-width) * 40 / 390);
+    // Dole bez razmaka: strelice imaju providan rub, a naslov Tima prazan prostor iznad slova.
+    padding-bottom: 0;
+    gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
+  }
+
+  .pitanja-title-container {
+    width: calc(var(--pitanja-mobile-design-width) * 342 / 390);
+  }
+
+  .pitanja-title-img--desktop {
+    display: none;
+  }
+
+  // Slova su visoka 36 px na 390, kao u ostalim sekcijama. max-width: none, jer ga je flex
+  // ranije zadrzavao na prirodnih 779 px i naslov se nije smanjivao kao ostali.
+  .pitanja-title-img--mobile {
+    display: block;
+    width: calc(var(--pitanja-mobile-design-width) * 509.9 / 390);
+    max-width: none;
+    height: auto;
+  }
+
+  .pitanja-marquee-container {
+    display: none;
+  }
+
+  .pitanja-mobile-slider {
+    width: var(--pitanja-mobile-design-width);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-mobile-bottle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Stara boca lezi preko nove dok odlazi.
+  .pitanja-mobile-card--out {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  // Kutija boce je visa od crteza (mesto za razbijenu bocu), pa se strelice podizu do ~20 px
+  // ispod dna boce.
+  .pitanja-mobile-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pitanja-mobile-design-width) * 64 / 390);
+    margin-top: calc(var(--pitanja-mobile-design-width) * -19 / 390);
+  }
+
+  .pitanja-arrow-btn {
+    width: calc(var(--pitanja-mobile-design-width) * 96 / 390);
+    height: calc(var(--pitanja-mobile-design-width) * 96 / 390);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pitanja-arrow-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pitanja-arrow-img--right {
+    transform: translateY(calc(var(--pitanja-mobile-design-width) * 5 / 390));
+  }
+
+  // Pritisnuta strelica cimne za jedan pixel u svom smeru.
+  .pitanja-arrow-btn:active .pitanja-arrow-img--left {
+    transform: translateX(calc(var(--pitanja-mobile-design-width) * -4 / 390));
+  }
+
+  .pitanja-arrow-btn:active .pitanja-arrow-img--right {
+    transform: translate(
+      calc(var(--pitanja-mobile-design-width) * 4 / 390),
+      calc(var(--pitanja-mobile-design-width) * 5 / 390)
+    );
+  }
+}
+
+// ---------- Promena pitanja na telefonu: boce klize u koracima, kao pixel art ----------
+// Stara boca se prvo protrese, pa ode u smeru strelice i nagne se; nova tek tada dolazi
+// sa druge strane, malo pretera i slegne se.
+.pitanja-mobile-card--out-next {
+  animation:
+    pitanja-card-shake 0.36s steps(1, end),
+    pitanja-card-out-next 0.3s steps(5, end) 0.36s forwards;
+}
+
+.pitanja-mobile-card--out-prev {
+  animation:
+    pitanja-card-shake 0.36s steps(1, end),
+    pitanja-card-out-prev 0.3s steps(5, end) 0.36s forwards;
+}
+
+.pitanja-mobile-card--in-next {
+  --pitanja-card-from: 1;
+  animation: pitanja-card-in 0.42s 0.36s both;
+}
+
+.pitanja-mobile-card--in-prev {
+  --pitanja-card-from: -1;
+  animation: pitanja-card-in 0.42s 0.36s both;
+}
+
+// Nova boca ceka ispod stare dok se stara trese.
+.pitanja-mobile-card--in-next,
+.pitanja-mobile-card--in-prev {
+  pointer-events: none;
+}
+
+@keyframes pitanja-card-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  25% {
+    transform: translateX(3%) rotate(4deg);
+  }
+  37% {
+    transform: translateX(-3%) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(2%) rotate(3deg);
+  }
+  62% {
+    transform: translateX(-2%) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(1%) rotate(1deg);
+  }
+  87% {
+    transform: none;
+  }
+}
+
+// Bez bledjenja (nigde na sajtu nema fade-a): boca cela izleti iza ivice ekrana
+// (sekcija sece sve van sebe), pa ostaje tamo dok nova ne sleti.
+@keyframes pitanja-card-out-next {
+  to {
+    transform: translateX(-125%) rotate(-8deg);
+  }
+}
+
+@keyframes pitanja-card-out-prev {
+  to {
+    transform: translateX(125%) rotate(8deg);
+  }
+}
+
+@keyframes pitanja-card-in {
+  0% {
+    transform: translateX(calc(var(--pitanja-card-from) * 125%)) rotate(calc(var(--pitanja-card-from) * 8deg));
+    animation-timing-function: steps(5, end);
+  }
+  65% {
+    transform: translateX(calc(var(--pitanja-card-from) * -4%)) rotate(calc(var(--pitanja-card-from) * -3deg));
+    animation-timing-function: steps(2, end);
+  }
+  82% {
+    transform: translateX(calc(var(--pitanja-card-from) * 2%)) rotate(calc(var(--pitanja-card-from) * 1deg));
+    animation-timing-function: steps(1, end);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .pitanja {
+    --pitanja-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+  }
+}
+
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.pitanja-title-drops {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pitanja-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: pitanja-title-drop var(--pitanja-drop-duration) step-end var(--pitanja-drop-delay) infinite;
+}
+
+.pitanja-title-drops--desktop {
+  width: calc(var(--pitanja-design-width) * 1371.4 / 1440);
+  aspect-ratio: 1440 / 185;
+}
+
+.pitanja-title-drops--mobile {
+  display: none;
+  // Ista sirina kao .pitanja-title-img--mobile.
+  width: calc(var(--pitanja-mobile-design-width) * 509.9 / 390);
+  aspect-ratio: 779 / 97;
+}
+
+@media #{$mobile-layout} {
+  .pitanja-title-drops--desktop {
+    display: none;
+  }
+
+  .pitanja-title-drops--mobile {
+    display: block;
+  }
+}
+
+.pitanja-title-drops--desktop .pitanja-title-drop {
+  width: 0.799%;
+  height: 6.216%;
+}
+
+.pitanja-title-drops--mobile .pitanja-title-drop {
+  width: 0.783%;
+  height: 6.289%;
+}
+
+@keyframes pitanja-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pitanja-title-drop,
+  .pitanja-mobile-card {
+    animation: none;
   }
 }

@@ -1,12 +1,500 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--tim-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--tim-mobile-design-width) * PX / 390)
+// Sekcija je "platno" dizajna (desktop 1440 x 1024, mobile 390 x 844) i elementi su na pozicijama iz Figme.
+// --tim-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
 .tim {
-  --tim-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --tim-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --tim-px: calc(var(--tim-design-width) / 1440);
+
+  width: 100%;
+  // Visina sekcije je visina platna (ne ceo ekran), da ne ostaje prazan prostor.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
+  image-rendering: pixelated;
 }
 
+.tim-canvas {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--tim-px) * 1440);
+  // Sadrzaj ide do ~870; platno je krace od Figme (1024) i podignuto, da razmaci do susednih
+  // sekcija budu ~80 px dizajna (sece se samo prazan vrh platna).
+  height: calc(var(--tim-px) * 928);
+  margin-top: calc(var(--tim-px) * -25);
+
+  img {
+    position: absolute;
+    display: block;
+    user-select: none;
+  }
+}
+
+.tim-title {
+  pointer-events: none;
+}
+
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu
+// (na telefonu je Tim mera: tada "ORGANIZACIONI" tacno staje u sirinu). Slika je sira od
+// platna samo zbog providnog ruba; sekcija ima overflow: hidden.
+.tim-title--desktop {
+  left: calc(var(--tim-px) * -80.5);
+  top: calc(var(--tim-px) * 38);
+  width: calc(var(--tim-px) * 1600);
+}
+
+.tim-title--mobile {
+  display: none !important;
+}
+
+// TV i ram su pomereni 23 px udesno u odnosu na Figmu: vidljivi delovi slika su na x 33-1361,
+// pa je grupa bila levo od centra. Sada su na 56-1384 (isti razmak do obe ivice platna).
+
+// Naziv tima (menja se strelicama), isti font kao natpisi u Partnerima.
+.tim-team-name {
+  position: absolute;
+  left: 0;
+  top: calc(var(--tim-px) * 206.7);
+  width: 100%;
+  margin: 0;
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--tim-px) * 55.6);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Slika koordinatora je iza TV-a, centrirana na ekranu TV-a.
+.tim-coordinator-photo {
+  left: calc(var(--tim-px) * 74);
+  top: calc(var(--tim-px) * 445);
+  width: calc(var(--tim-px) * 315);
+  height: calc(var(--tim-px) * 315);
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.tim-tv {
+  left: calc(var(--tim-px) * 16);
+  top: calc(var(--tim-px) * 274);
+  width: calc(var(--tim-px) * 643);
+  pointer-events: none;
+}
+
+.tim-name-bg {
+  left: calc(var(--tim-px) * 29);
+  top: calc(var(--tim-px) * 725);
+  width: calc(var(--tim-px) * 465);
+  height: calc(var(--tim-px) * 78);
+  pointer-events: none;
+}
+
+// Ime prati sivu traku: centrirano na njenu srednju liniju i nagnuto kao ona
+// (traka se spusta nadesno ~4.5°, izmereno iz slike ime_pozadina.png; tekst je 1° ravniji, na oko).
+.tim-coordinator-name {
+  position: absolute;
+  left: calc(var(--tim-px) * 99);
+  top: calc(var(--tim-px) * 746.4);
+  width: calc(var(--tim-px) * 330);
+  height: calc(var(--tim-px) * 40);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-white;
+  // Isti font kao ostali tekst; VT323 nema kurziv, pa je ime blago ukoseno preko skewX.
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--tim-px) * 38);
+  white-space: nowrap;
+  transform: rotate(3.47deg) skewX(-10deg);
+}
+
+.tim-coordinator-label {
+  left: calc(var(--tim-px) * 136);
+  top: calc(var(--tim-px) * 847);
+  width: calc(var(--tim-px) * 254);
+  pointer-events: none;
+}
+
+// Slika tima je iza rama, centrirana na ekranu rama.
+.tim-team-photo {
+  left: calc(var(--tim-px) * 771);
+  top: calc(var(--tim-px) * 407.8);
+  width: calc(var(--tim-px) * 522.2);
+  height: calc(var(--tim-px) * 347.2);
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+// Ram je prosiren (otvor 3:2, kao fotografije) i iste visine kao TV; strelice su levo i desno
+// od njega i ne pokrivaju ljude na slici tima. Cela fotografija se vidi, bez secenja.
+.tim-frame {
+  left: calc(var(--tim-px) * 735.8);
+  top: calc(var(--tim-px) * 308.9);
+  width: calc(var(--tim-px) * 585);
+  pointer-events: none;
+}
+
+.tim-arrow {
+  position: absolute;
+  top: calc(var(--tim-px) * 503);
+  width: calc(var(--tim-px) * 173);
+  height: calc(var(--tim-px) * 173);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  // Klik zona je samo vidljivi deo strelice (slika ima prazan prostor okolo).
+  clip-path: inset(15% 24% 9% 28%);
+}
+
+.tim-arrow--left {
+  left: calc(var(--tim-px) * 600.4);
+}
+
+.tim-arrow--right {
+  left: calc(var(--tim-px) * 1277.9);
+}
+
+.tim-arrow-img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+// TV "sneg" pri promeni tima: pixel sum (4 px dizajna po tacki) preko ekrana TV-a i rama.
+// Sum skace po nasumicnim pozicijama (steps), a preko njega prolazi svetla linija kao na starom TV-u.
+.tim-static {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba($color-white, 0.35) 45%,
+      rgba($color-white, 0.35) 55%,
+      transparent 100%
+    ),
+    url("@/assets/tim/tv-sum.png");
+  background-size:
+    100% calc(var(--tim-px) * 60),
+    calc(var(--tim-px) * 256) calc(var(--tim-px) * 256);
+  background-repeat: no-repeat, repeat;
+  image-rendering: pixelated;
+  animation:
+    tim-static-show 0.3s linear forwards,
+    tim-static-noise 0.3s steps(1, end) forwards;
+}
+
+// Iste pozicije kao slike koje prekriva.
+.tim-static--tv {
+  left: calc(var(--tim-px) * 74);
+  top: calc(var(--tim-px) * 445);
+  width: calc(var(--tim-px) * 315);
+  height: calc(var(--tim-px) * 315);
+}
+
+.tim-static--frame {
+  left: calc(var(--tim-px) * 771);
+  top: calc(var(--tim-px) * 407.8);
+  width: calc(var(--tim-px) * 522.2);
+  height: calc(var(--tim-px) * 347.2);
+}
+
+// Tim jos nema sliku: na ekranu stalno "nema signala" (isti sneg, vrti se ukrug, bez nestajanja).
+.tim-no-signal {
+  position: absolute;
+  pointer-events: none;
+  background-color: $color-black;
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba($color-white, 0.2) 45%,
+      rgba($color-white, 0.2) 55%,
+      transparent 100%
+    ),
+    url("@/assets/tim/tv-sum.png");
+  background-size:
+    100% calc(var(--tim-px) * 60),
+    calc(var(--tim-px) * 256) calc(var(--tim-px) * 256);
+  background-repeat: no-repeat, repeat;
+  image-rendering: pixelated;
+  animation: tim-static-noise 0.9s steps(1, end) infinite;
+}
+
+@keyframes tim-static-show {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tim-static-noise {
+  0% {
+    background-position: 0 -20%, 0 0;
+  }
+  12% {
+    background-position: 0 10%, calc(var(--tim-px) * -84) calc(var(--tim-px) * 36);
+  }
+  25% {
+    background-position: 0 35%, calc(var(--tim-px) * 52) calc(var(--tim-px) * -112);
+  }
+  37% {
+    background-position: 0 55%, calc(var(--tim-px) * -140) calc(var(--tim-px) * -28);
+  }
+  50% {
+    background-position: 0 75%, calc(var(--tim-px) * 96) calc(var(--tim-px) * 160);
+  }
+  62% {
+    background-position: 0 95%, calc(var(--tim-px) * -36) calc(var(--tim-px) * 76);
+  }
+  75% {
+    background-position: 0 115%, calc(var(--tim-px) * 188) calc(var(--tim-px) * -64);
+  }
+  87% {
+    background-position: 0 130%, calc(var(--tim-px) * -208) calc(var(--tim-px) * 120);
+  }
+  100% {
+    background-position: 0 140%, calc(var(--tim-px) * 12) calc(var(--tim-px) * -184);
+  }
+}
+
+// Treperenje teksta pri promeni tima (kao stari TV).
+.tim-flicker {
+  animation: tim-flicker 0.3s steps(1, end);
+}
+
+@keyframes tim-flicker {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  45% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+// Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844), ogranicen visinom ekrana.
+@media #{$mobile-layout} {
+  .tim {
+    --tim-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --tim-px: calc(var(--tim-mobile-design-width) / 390);
+  }
+
+  .tim-canvas {
+    width: calc(var(--tim-px) * 390);
+    height: calc(var(--tim-px) * 809);
+    margin-top: 0;
+  }
+
+  .tim-title--desktop {
+    display: none !important;
+  }
+
+  .tim-title--mobile {
+    display: block !important;
+    left: 0;
+    top: calc(var(--tim-px) * 23);
+    width: calc(var(--tim-px) * 390);
+  }
+
+  .tim-team-name {
+    top: calc(var(--tim-px) * 782);
+    font-size: calc(var(--tim-px) * 23.7);
+  }
+
+  .tim-coordinator-photo {
+    left: calc(var(--tim-px) * 67.5);
+    top: calc(var(--tim-px) * 234);
+    width: calc(var(--tim-px) * 164);
+    height: calc(var(--tim-px) * 164);
+  }
+
+  .tim-tv {
+    left: calc(var(--tim-px) * 38);
+    top: calc(var(--tim-px) * 146);
+    width: calc(var(--tim-px) * 334);
+  }
+
+  .tim-name-bg {
+    left: calc(var(--tim-px) * 39);
+    top: calc(var(--tim-px) * 378);
+    width: calc(var(--tim-px) * 240);
+    height: calc(var(--tim-px) * 40);
+  }
+
+  .tim-coordinator-name {
+    left: calc(var(--tim-px) * 75.3);
+    top: calc(var(--tim-px) * 389.1);
+    width: calc(var(--tim-px) * 170);
+    height: calc(var(--tim-px) * 20.6);
+    font-size: calc(var(--tim-px) * 20.5);
+  }
+
+  .tim-coordinator-label {
+    left: calc(var(--tim-px) * 129);
+    top: calc(var(--tim-px) * 447);
+    width: calc(var(--tim-px) * 151);
+  }
+
+  .tim-team-photo {
+    left: calc(var(--tim-px) * 66.9);
+    top: calc(var(--tim-px) * 530.4);
+    width: calc(var(--tim-px) * 260);
+    height: calc(var(--tim-px) * 172.8);
+  }
+
+  .tim-static--tv {
+    left: calc(var(--tim-px) * 67.5);
+    top: calc(var(--tim-px) * 234);
+    width: calc(var(--tim-px) * 164);
+    height: calc(var(--tim-px) * 164);
+  }
+
+  .tim-static--frame {
+    left: calc(var(--tim-px) * 66.9);
+    top: calc(var(--tim-px) * 530.4);
+    width: calc(var(--tim-px) * 260);
+    height: calc(var(--tim-px) * 172.8);
+  }
+
+  .tim-frame {
+    left: calc(var(--tim-px) * 49.4);
+    top: calc(var(--tim-px) * 481.1);
+    width: calc(var(--tim-px) * 291.2);
+  }
+
+  .tim-arrow {
+    top: calc(var(--tim-px) * 581);
+    width: calc(var(--tim-px) * 80);
+    height: calc(var(--tim-px) * 80);
+  }
+
+  .tim-arrow--left {
+    left: calc(var(--tim-px) * -14.5);
+  }
+
+  .tim-arrow--right {
+    left: calc(var(--tim-px) * 322);
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
+// da sve sekcije budu iste velicine. Ogranicenje visinom ostaje samo za uspravan tablet.
 @media #{$mobile} {
   .tim {
     --tim-mobile-design-width: 100vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tim-flicker {
+    animation: none;
+  }
+
+  .tim-static {
+    display: none;
+  }
+
+  // Sneg "nema signala" ostaje, samo miruje.
+  .tim-no-signal {
+    animation: none;
+  }
+}
+
+// ---------- Kapljice sluzi ispod slova naslova (kao u O takmicenju) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod slova,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.tim-title-drops {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tim-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: tim-title-drop var(--tim-drop-duration) step-end var(--tim-drop-delay) infinite;
+}
+
+.tim-title-drops--desktop {
+  aspect-ratio: 1440 / 160;
+}
+
+.tim-title-drops--mobile {
+  aspect-ratio: 390 / 123;
+}
+
+.tim-title-drops--desktop .tim-title-drop {
+  width: 0.694%;
+  height: 6.25%;
+}
+
+.tim-title-drops--mobile .tim-title-drop {
+  width: 0.987%;
+  height: 3.13%;
+}
+
+@keyframes tim-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tim-title-drop {
+    animation: none;
   }
 }
