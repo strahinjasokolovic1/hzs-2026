@@ -245,7 +245,7 @@
   user-select: none;
 }
 
-@media #{$mobile} {
+@media #{$mobile-layout} {
   .partneri {
     --partneri-mobile-design-width: 100vw;
     --partneri-px: calc(var(--partneri-mobile-design-width) / 390);
@@ -314,6 +314,13 @@
     .partneri-conveyor {
       margin-top: calc(var(--partneri-px) * 30);
     }
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .partneri {
+    --partneri-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
 }
 

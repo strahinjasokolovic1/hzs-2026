@@ -448,7 +448,7 @@
 }
 
 // ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390), ogranicen visinom ----------
-@media #{$mobile}, #{$tablet} and (orientation: portrait) {
+@media #{$mobile-layout} {
   .agenda {
     --agenda-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
     --agenda-px: calc(var(--agenda-mobile-design-width) / 390);
@@ -497,6 +497,14 @@
   .agenda-event {
     left: calc(var(--agenda-px) * var(--agenda-mx));
     top: calc(var(--agenda-px) * var(--agenda-my));
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
+// da sve sekcije budu iste velicine. Ogranicenje visinom ostaje samo za uspravan tablet.
+@media #{$mobile} {
+  .agenda {
+    --agenda-mobile-design-width: 100vw;
   }
 }
 

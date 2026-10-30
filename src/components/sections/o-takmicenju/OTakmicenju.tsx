@@ -25,7 +25,9 @@ const TEXT_PARTS: { text: string; keyword?: boolean }[] = [
       'finalne prezentacije projekta pred stručnim žirijem. Takmičarima su tokom celog trajanja događaja obezbeđeni ',
   },
   { text: 'mentori', keyword: true },
-  { text: ', hrana, osveženje i prostor za rad. Prijavi se sa svojim timom i osvoji ' },
+  { text: ', ' },
+  { text: 'hrana, osveženje i prostor za rad', keyword: true },
+  { text: '. Prijavi se sa svojim timom i osvoji ' },
   { text: 'vredne nagrade', keyword: true },
   { text: '!' },
 ];

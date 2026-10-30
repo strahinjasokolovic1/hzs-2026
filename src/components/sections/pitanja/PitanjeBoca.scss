@@ -104,38 +104,45 @@
   }
 }
 
-// Pena: piksel krene sa povrsine (red 29), skoci par piksela nagore i nestane.
+// Pena (vrenje): tackice iz originalne bocice (mreza 128 x 128), na svom mestu; svaka se digne
+// par piksela, izbledi i pojavi ponovo, svojim ritmom. Isecak iz sloja pene (boca-pena.png).
 .pitanje-boca-foam {
   position: absolute;
-  left: calc(var(--pitanje-boca-art-px) * 10);
-  top: calc(var(--pitanje-boca-art-px) * 29);
-  width: calc(var(--pitanje-boca-art-px) * 43);
-  height: var(--pitanje-boca-art-px);
+  inset: 0;
+  container-type: inline-size;
 }
 
 .pitanje-boca-foam-drop {
+  --pitanje-boca-pena-px: calc(100cqw / var(--pitanje-boca-pikseli));
+
   position: absolute;
-  top: 0;
-  left: calc(var(--pitanje-boca-art-px) * var(--pitanje-boca-foam-column));
-  width: var(--pitanje-boca-art-px);
-  height: var(--pitanje-boca-art-px);
-  background-color: $color-light-green;
+  left: calc(var(--x) * var(--pitanje-boca-pena-px));
+  top: calc(var(--y) * var(--pitanje-boca-pena-px));
+  width: calc(var(--w) * var(--pitanje-boca-pena-px));
+  height: calc(var(--h) * var(--pitanje-boca-pena-px));
+  background: url("@/assets/pitanja/boca-pena.png") no-repeat;
+  background-size: 100cqw auto;
+  background-position: calc(var(--x) * var(--pitanje-boca-pena-px) * -1) calc(var(--y) * var(--pitanje-boca-pena-px) * -1);
+  image-rendering: pixelated;
   opacity: 0;
-  animation: pitanja-boca-foam-pop var(--pitanje-boca-foam-duration) steps(4, end)
+  animation: pitanja-boca-foam-pop var(--pitanje-boca-foam-duration) steps(var(--pitanje-boca-foam-rise), end)
     var(--pitanje-boca-foam-delay) infinite;
 }
 
 @keyframes pitanja-boca-foam-pop {
   0% {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
+    transform: none;
   }
-  80% {
+  12% {
+    opacity: 1;
+  }
+  65% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translateY(calc(var(--pitanje-boca-art-px) * var(--pitanje-boca-foam-rise) * -1));
+    transform: translateY(calc(var(--pitanje-boca-pena-px) * var(--pitanje-boca-foam-rise) * -1));
   }
 }
 
@@ -237,7 +244,7 @@
   visibility: hidden;
 }
 
-@media #{$mobile} {
+@media #{$mobile-layout} {
   .pitanje-boca {
     width: calc(var(--pitanja-mobile-design-width) * 370 / 390);
     height: calc(var(--pitanja-mobile-design-width) * 370 / 390);

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import "./PitanjeBoca.scss";
-import bocaImg from "@/assets/pitanja/boca.png";
+// Originalna bocica (128 x 128 piksela), bez tackica pene; tackice su zasebne (BOCA_PENA).
+import bocaImg from "@/assets/pitanja/boca-bez-pene.png";
 import razbijenaBocaImg from "@/assets/pitanja/razbijena_boca.png";
+import { BOCA_PENA, BOCA_PIKSELA } from "./bocaPena";
 
 interface PitanjeBocaProps {
   pitanje: string;
@@ -13,9 +15,6 @@ interface PitanjeBocaProps {
 // Mehurici: boca je sirine 63 "piksela"; tecnost ispod pene je kolone 9-49, redovi 33-53.
 const BUBBLE_AREA_COLUMNS = 41;
 const BUBBLE_COUNT = 10;
-// Pena: pikseli iskacu sa povrsine (red 29) i nestaju par redova iznad, kolone 10-52.
-const FOAM_AREA_COLUMNS = 43;
-const FOAM_COUNT = 16;
 
 // Isti tekst pitanja daje uvek isti raspored mehurica (a razlicita pitanja razlicit).
 const createBubbles = (seedText: string) => {
@@ -37,18 +36,7 @@ const createBubbles = (seedText: string) => {
     };
   });
 
-  const foam = Array.from({ length: FOAM_COUNT }, () => {
-    const duration = 0.8 + random() * 1.2;
-    return {
-      column: Math.floor(random() * FOAM_AREA_COLUMNS),
-      // Koliko redova piksel skoci iznad pene.
-      rise: 2 + Math.floor(random() * 4),
-      duration,
-      delay: -random() * duration,
-    };
-  });
-
-  return { bubbles, foam };
+  return bubbles;
 };
 
 // Kucanje krece tek kad boca "pukne" (isto kasnjenje kao fade-in odgovora u SCSS-u).
@@ -97,7 +85,7 @@ const PitanjeBoca = ({
   isBroken,
   onClick,
 }: PitanjeBocaProps) => {
-  const { bubbles, foam } = useMemo(() => createBubbles(pitanje), [pitanje]);
+  const bubbles = useMemo(() => createBubbles(pitanje), [pitanje]);
 
   return (
     <div className={`pitanje-boca ${isBroken ? "pitanje-boca--broken" : ""}`}>
@@ -130,16 +118,23 @@ const PitanjeBoca = ({
             />
           ))}
         </div>
-        <div className="pitanje-boca-foam">
-          {foam.map((drop, index) => (
+        {/* Vrenje: tackice pene iznad tecnosti se dizu, izblede i pojave ponovo, svaka svojim ritmom. */}
+        <div
+          className="pitanje-boca-foam"
+          style={{ "--pitanje-boca-pikseli": BOCA_PIKSELA } as CSSProperties}
+        >
+          {BOCA_PENA.map((tackica, index) => (
             <span
               className="pitanje-boca-foam-drop"
               style={
                 {
-                  "--pitanje-boca-foam-column": drop.column,
-                  "--pitanje-boca-foam-rise": drop.rise,
-                  "--pitanje-boca-foam-duration": `${drop.duration.toFixed(2)}s`,
-                  "--pitanje-boca-foam-delay": `${drop.delay.toFixed(2)}s`,
+                  "--x": tackica.x,
+                  "--y": tackica.y,
+                  "--w": tackica.w,
+                  "--h": tackica.h,
+                  "--pitanje-boca-foam-rise": tackica.rise,
+                  "--pitanje-boca-foam-duration": `${tackica.duration}s`,
+                  "--pitanje-boca-foam-delay": `${tackica.delay}s`,
                 } as CSSProperties
               }
               key={index}

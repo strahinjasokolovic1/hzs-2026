@@ -1,12 +1,1170 @@
-// Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--prijava-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--prijava-mobile-design-width) * PX / 390)
+// Prijava je duga stranica forme (skroluje se), pa se skalira samo po sirini.
+// --prijava-u je 1px dizajna: desktop iz Figme (frame 1440, najvise 1440 px),
+// telefon: Figma 390 frame, gde su elementi ~0.6 velicine desktop elemenata.
+// Slike epruveta, naslova i dugmadi su 4x eksport iz Figme (velicina = sirina slike / 4);
+// boce su originalni pikseli, prikazani u velicini iz Figme.
+// Pozadina je globalna (src/index.scss).
 .prijava {
-  --prijava-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --prijava-design-width: min(100vw, 1440px);
+  --prijava-u: calc(var(--prijava-design-width) / 1440);
+  // Header je fiksiran (visina iz Navbar.scss), pa sadrzaj krece ispod njega.
+  --prijava-navbar-height: calc(min(100vw, calc(140.625 * var(--app-svh))) * 112 / 1440);
+
+  width: 100%;
+  min-height: calc(100 * var(--app-svh));
+  // Red sa 3 pitanja je sirok 100vw (sa trakom za skrol bi virio malo udesno).
+  overflow-x: clip;
+  padding-top: calc(var(--prijava-navbar-height) + var(--prijava-u) * 40);
+  padding-bottom: calc(var(--prijava-u) * 140);
+  color: $color-white;
+  // Isti font kao tekst na ostatku sajta (Pitanja, O takmicenju).
+  font-family: $font-accent;
+  image-rendering: pixelated;
+
+  img {
+    display: block;
+    max-width: none;
+    user-select: none;
+  }
 }
 
+.prijava-page {
+  position: relative;
+  width: var(--prijava-design-width);
+  margin: 0 auto;
+}
+
+.prijava-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// ---------- Naslovi ----------
+.prijava-heading {
+  margin: 0;
+}
+
+.prijava-title {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+}
+
+.prijava-title-img {
+  width: 100%;
+  height: auto;
+}
+
+// ---------- Kapljice sluzi ispod slova naslova (kao na glavnom sajtu) ----------
+// Kapljice vecinu ciklusa nema, pa se pojavi ispod slova, izduzi, otkine i padne nekoliko piksela.
+.prijava-title-drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.prijava-title-drop {
+  position: absolute;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: prijava-title-drop var(--prijava-drop-duration) step-end var(--prijava-drop-delay) infinite;
+}
+
+@keyframes prijava-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+.prijava-title--prijava {
+  width: calc(var(--prijava-u) * 380);
+}
+
+.prijava-title--clan {
+  width: calc(var(--prijava-u) * 171.5);
+}
+
+.prijava-title--tip {
+  width: calc(var(--prijava-u) * 577);
+}
+
+// Legenda fieldset-a je naslov bloka (slika), centriran iznad polja.
+.prijava-title-legend {
+  float: none;
+  margin: 0 auto calc(var(--prijava-u) * 30);
+  padding: 0;
+}
+
+// ---------- Izbor tipa prijave ----------
+.prijava-choose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 120);
+  margin-top: calc(var(--prijava-u) * 90);
+}
+
+.prijava-type-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 70);
+}
+
+.prijava-type-button {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    height: auto;
+  }
+
+  &:active img {
+    transform: translateY(calc(var(--prijava-u) * 4));
+  }
+}
+
+.prijava-type-button--full_team img {
+  width: calc(var(--prijava-u) * 542.5);
+}
+
+.prijava-type-button--individual img {
+  width: calc(var(--prijava-u) * 493.75);
+}
+
+.prijava-type-button--missing_member img {
+  width: calc(var(--prijava-u) * 359);
+}
+
+.prijava-note {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 50);
+}
+
+.prijava-zombie {
+  position: relative;
+  display: block;
+  width: calc(var(--prijava-u) * 126);
+}
+
+.prijava-zombie-img {
+  width: 100%;
+  height: auto;
+}
+
+.prijava-note-text {
+  max-width: calc(var(--prijava-u) * 520);
+  margin: 0;
+  font-size: calc(var(--prijava-u) * 29);
+  line-height: 1.35;
+  text-align: center;
+}
+
+// ---------- Forma ----------
+.prijava-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 90);
+}
+
+.prijava-member,
+.prijava-roles {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 26);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+// Zombi stoji dole levo pored prvog clana (kao u Figmi).
+.prijava-zombie--member {
+  position: absolute;
+  left: calc(var(--prijava-u) * 40);
+  bottom: 0;
+  width: calc(var(--prijava-u) * 100);
+}
+
+.prijava-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 8);
+}
+
+.prijava-label {
+  font-size: calc(var(--prijava-u) * 38);
+  line-height: 1.1;
+  text-align: center;
+}
+
+// ---------- Epruveta sa poljem za unos ----------
+// --prijava-area-*: unutrasnjost stakla u % slike epruvete (tu ide tekst).
+.prijava-tube {
+  --prijava-area-left: 26.7%;
+  --prijava-area-top: 16.7%;
+  --prijava-area-width: 70%;
+  --prijava-area-height: 33%;
+
+  position: relative;
+  display: block;
+  width: calc(var(--prijava-u) * 437);
+  // Centrira se tekst (unutrasnjost stakla), ne cela slika: epruveta se pomeri tako da je
+  // sredina polja za unos na sredini strane, ispod naslova polja.
+  transform: translateX(calc(50% - var(--prijava-area-left) - var(--prijava-area-width) / 2));
+}
+
+.prijava-tube-img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.prijava-tube--city {
+  --prijava-area-left: 6.7%;
+  --prijava-area-top: 20%;
+  --prijava-area-width: 75%;
+  --prijava-area-height: 40%;
+
+  width: calc(var(--prijava-u) * 377);
+}
+
+.prijava-tube--high_school {
+  --prijava-area-left: 21.7%;
+  --prijava-area-top: 20%;
+  --prijava-area-width: 63%;
+  --prijava-area-height: 40%;
+
+  width: calc(var(--prijava-u) * 502.5);
+}
+
+.prijava-tube--grade {
+  --prijava-area-left: 18%;
+  --prijava-area-top: 21%;
+  --prijava-area-width: 60%;
+  --prijava-area-height: 50%;
+
+  width: calc(var(--prijava-u) * 371);
+}
+
+.prijava-tube--email {
+  --prijava-area-left: 2%;
+  --prijava-area-top: 27%;
+  --prijava-area-width: 80%;
+  --prijava-area-height: 27%;
+
+  width: calc(var(--prijava-u) * 408.75);
+}
+
+.prijava-tube-input {
+  position: absolute;
+  left: var(--prijava-area-left);
+  top: var(--prijava-area-top);
+  width: var(--prijava-area-width);
+  height: var(--prijava-area-height);
+  padding: 0 calc(var(--prijava-u) * 10);
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: $color-light-purple;
+  font-family: $font-accent;
+  font-size: calc(var(--prijava-u) * 30);
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+  cursor: text;
+
+  // Primer u praznom polju: tamnija ljubicasta (dobro se vidi na zelenom), malo providna,
+  // da se razlikuje od unetog teksta.
+  &::placeholder {
+    color: $color-purple;
+    opacity: 0.85;
+  }
+}
+
+.prijava-flask-textarea::placeholder {
+  color: $color-purple;
+  opacity: 0.85;
+}
+
+// ---------- Razred: dugme u epruveti + lista ----------
+// .prijava-grade zauzima unutrasnjost stakla (kao polje za unos), lista se otvara ispod epruvete.
+.prijava-grade {
+  position: absolute;
+  inset: 0;
+}
+
+// Epruveta ima transform (centriranje), pa je svoj sloj: lista razreda mora da bude iznad
+// epruveta ispod nje (telefon, email), zato je epruveta za razred visa od ostalih.
+.prijava-tube--grade {
+  z-index: 10;
+}
+
+.prijava-grade-button {
+  cursor: pointer;
+}
+
+.prijava-grade-button--empty {
+  color: rgba($color-purple, 0.85);
+}
+
+// Strelica je pixel art (5 x 3 piksela, piksel kao u epruveti ~7.3 px dizajna),
+// na desnom kraju tecnosti, vertikalno na sredini polja.
+.prijava-select-arrow {
+  position: absolute;
+  left: calc(var(--prijava-area-left) + var(--prijava-area-width) - var(--prijava-u) * 48);
+  top: calc(var(--prijava-area-top) + var(--prijava-area-height) / 2 - var(--prijava-u) * 11);
+  width: calc(var(--prijava-u) * 36.5);
+  height: calc(var(--prijava-u) * 22);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.prijava-select-arrow--open {
+  transform: scaleY(-1);
+}
+
+.prijava-grade-list {
+  position: absolute;
+  z-index: 5;
+  left: var(--prijava-area-left);
+  top: 92%;
+  width: var(--prijava-area-width);
+  margin: 0;
+  padding: calc(var(--prijava-u) * 4);
+  border: calc(var(--prijava-u) * 4) solid $color-white;
+  background: $color-dark-purple;
+  box-shadow: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 6) 0 $color-black;
+  list-style: none;
+}
+
+.prijava-grade-option {
+  padding: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 12);
+  color: $color-white;
+  font-size: calc(var(--prijava-u) * 30);
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.prijava-grade-option--active {
+  background: $color-green;
+  color: $color-light-purple;
+}
+
+.prijava-grade-option[aria-selected='true']::before {
+  content: '> ';
+}
+
+// Fokus i greska: epruveta zasvetli (zeleno / ljubicasto).
+.prijava-tube:focus-within .prijava-tube-img,
+.prijava-flask:focus-within .prijava-flask-img {
+  filter: drop-shadow(0 0 calc(var(--prijava-u) * 6) $color-green);
+}
+
+.prijava-tube:has([aria-invalid='true']) .prijava-tube-img,
+.prijava-flask:has([aria-invalid='true']) .prijava-flask-img {
+  filter: drop-shadow(0 0 calc(var(--prijava-u) * 6) $color-light-purple);
+}
+
+// ---------- Boce za duze odgovore ----------
+// --prijava-area-*: tecnost u boci (tu ide tekst), u % slike neokrenute boce.
+.prijava-question {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 30);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.prijava-question-label {
+  max-width: calc(var(--prijava-u) * 700);
+  margin: 0;
+  padding: 0;
+}
+
+.prijava-flask {
+  // Piksel boce (cqw = sirina boce): casa 127, izliva 147, pukla 109 piksela.
+  --prijava-flask-pixels: 127;
+  --prijava-bubble-rise: 30;
+
+  container-type: inline-size;
+  --prijava-area-left: 13.4%;
+  --prijava-area-top: 40.5%;
+  --prijava-area-width: 81%;
+  --prijava-area-height: 47.7%;
+
+  position: relative;
+  display: block;
+  width: calc(var(--prijava-u) * 583);
+}
+
+.prijava-flask--izliva {
+  --prijava-flask-pixels: 147;
+  --prijava-bubble-rise: 34;
+  --prijava-area-left: 35%;
+  --prijava-area-top: 18.2%;
+  --prijava-area-width: 60%;
+  --prijava-area-height: 54.5%;
+
+  width: calc(var(--prijava-u) * 817);
+}
+
+.prijava-flask--pukla {
+  --prijava-flask-pixels: 109;
+  --prijava-bubble-rise: 24;
+  --prijava-area-left: 4%;
+  --prijava-area-top: 11.2%;
+  --prijava-area-width: 86%;
+  --prijava-area-height: 39%;
+
+  width: calc(var(--prijava-u) * 541);
+}
+
+.prijava-flask-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 127 / 77;
+  background: url('@/assets/prijava/boca-casa.png') 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.prijava-flask--izliva .prijava-flask-img {
+  aspect-ratio: 147 / 75;
+  background-image: url('@/assets/prijava/boca-izliva.png');
+}
+
+.prijava-flask--pukla .prijava-flask-img {
+  aspect-ratio: 109 / 82;
+  background-image: url('@/assets/prijava/boca-pukla.png');
+}
+
+// Vrenje: mehuric se pojavi, dize se piksel po piksel, pa izbledi i nestane; posle se ponovo
+// pojavi na svom mestu (novi mehuric). Svaki ima svoju brzinu, pocetak i visinu (flaskBubbles.ts).
+.prijava-flask-mehur {
+  --prijava-mehur-px: calc(100cqw / var(--prijava-flask-pixels));
+
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  image-rendering: pixelated;
+  animation: prijava-mehur var(--prijava-mehur-duration) steps(var(--prijava-mehur-rise), end)
+    var(--prijava-mehur-delay) infinite;
+}
+
+@keyframes prijava-mehur {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--prijava-mehur-rise) * var(--prijava-mehur-px) * -1));
+  }
+}
+
+// Kod pukle epruvete kapljice ispod pukotine padaju (isti ritam, nadole).
+.prijava-flask--pukla .prijava-flask-mehur {
+  animation-name: prijava-mehur-pada;
+}
+
+@keyframes prijava-mehur-pada {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--prijava-mehur-rise) * var(--prijava-mehur-px)));
+  }
+}
+
+.prijava-flask--mirrored .prijava-flask-img {
+  transform: scaleX(-1);
+}
+
+.prijava-flask-content {
+  position: absolute;
+  left: var(--prijava-area-left);
+  top: var(--prijava-area-top);
+  width: var(--prijava-area-width);
+  height: var(--prijava-area-height);
+}
+
+.prijava-flask--mirrored .prijava-flask-content {
+  left: calc(100% - var(--prijava-area-left) - var(--prijava-area-width));
+}
+
+.prijava-flask-textarea {
+  padding: calc(var(--prijava-u) * 8) calc(var(--prijava-u) * 12);
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: $color-light-purple;
+  font-family: $font-accent;
+  font-size: calc(var(--prijava-u) * 27);
+  line-height: 1.1;
+  text-align: center;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: $color-dark-green transparent;
+}
+
+// "Kako ste saznali": opcije u boci.
+.prijava-heard-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--prijava-u) * 6);
+  padding-left: calc(var(--prijava-u) * 30);
+}
+
+// ---------- Izbor (kruzic / znak radijacije) ----------
+.prijava-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 16);
+  cursor: pointer;
+}
+
+.prijava-choice-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.prijava-choice-icon {
+  flex-shrink: 0;
+  width: calc(var(--prijava-u) * 48);
+  height: calc(var(--prijava-u) * 48);
+}
+
+.prijava-choice-input:focus-visible + .prijava-choice-icon {
+  outline: calc(var(--prijava-u) * 3) solid $color-white;
+  outline-offset: calc(var(--prijava-u) * 3);
+  border-radius: 50%;
+}
+
+.prijava-choice-text {
+  font-size: calc(var(--prijava-u) * 32);
+  line-height: 1.3;
+}
+
+.prijava-roles-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--prijava-u) * 40);
+  margin-top: calc(var(--prijava-u) * 40);
+}
+
+// "Pitanja 1-3 od 7" iznad pitanja.
+.prijava-step {
+  margin: 0 0 calc(var(--prijava-u) * -60);
+  color: $color-green;
+  font-size: calc(var(--prijava-u) * 30);
+}
+
+// Pitanje za domen (individualna prijava) je naslov svoje stranice.
+.prijava-roles-question {
+  display: block;
+  margin-top: calc(var(--prijava-u) * 40);
+  font-size: calc(var(--prijava-u) * 46);
+}
+
+.prijava-choice--role .prijava-choice-text {
+  font-size: calc(var(--prijava-u) * 42);
+  text-transform: uppercase;
+}
+
+.prijava-choice--heard {
+  gap: calc(var(--prijava-u) * 10);
+
+  // Zeleni kruzic bi se izgubio u zelenoj tecnosti, pa je ovde potamnjen.
+  .prijava-choice-icon {
+    width: calc(var(--prijava-u) * 30);
+    height: calc(var(--prijava-u) * 30);
+    filter: brightness(0.3);
+  }
+
+  .prijava-choice-text {
+    color: $color-light-purple;
+    font-size: calc(var(--prijava-u) * 30);
+  }
+}
+
+.prijava-choice--fourth .prijava-choice-text {
+  font-size: calc(var(--prijava-u) * 38);
+}
+
+.prijava-rules {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(var(--prijava-u) * 1180);
+  padding: 0 calc(var(--prijava-u) * 20);
+}
+
+.prijava-link {
+  color: $color-green;
+}
+
+// ---------- Greske i dugmad ----------
+.prijava-error {
+  max-width: calc(var(--prijava-u) * 620);
+  margin: calc(var(--prijava-u) * 10) 0 0;
+  padding: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 14);
+  background: $color-light-purple;
+  color: $color-white;
+  font-size: calc(var(--prijava-u) * 27);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.prijava-actions {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--prijava-u) * 40);
+}
+
+// Dugme kao zelena traka sluzi sa tamnom ivicom (pikselski font, kao natpisi na dugmadima iz Figme).
+.prijava-button {
+  display: inline-block;
+  padding: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 36) calc(var(--prijava-u) * 12);
+  border: calc(var(--prijava-u) * 4) solid $color-dark-green;
+  border-radius: 0;
+  background: $color-green;
+  box-shadow: inset 0 calc(var(--prijava-u) * -6) 0 $color-dark-green;
+  color: $color-light-purple;
+  font-family: $font-accent;
+  font-size: calc(var(--prijava-u) * 40);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:active {
+    transform: translateY(calc(var(--prijava-u) * 3));
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: calc(var(--prijava-u) * 3) solid $color-white;
+    outline-offset: calc(var(--prijava-u) * 4);
+  }
+}
+
+.prijava-button--back {
+  border-color: $color-dark-gray;
+  background: $color-gray;
+  box-shadow: inset 0 calc(var(--prijava-u) * -6) 0 $color-dark-gray;
+  color: $color-white;
+}
+
+// ---------- Poslata prijava ----------
+.prijava-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 30);
+  margin-top: calc(var(--prijava-u) * 80);
+  text-align: center;
+}
+
+.prijava-done-title {
+  margin: 0;
+  color: $color-green;
+  font-family: $font-accent;
+  font-size: calc(var(--prijava-u) * 64);
+  font-weight: 400;
+}
+
+.prijava-done-text {
+  margin: 0;
+  font-size: calc(var(--prijava-u) * 34);
+}
+
+// ---------- Desktop raspored (siri od telefona) ----------
+// Telefon ima sve u jednoj koloni; na desktopu se koristi sirina ekrana:
+// izbor tipa pored napomene, polja clana u dve kolone, uloge u redu, pitanja cik-cak
+// (tekst pitanja pored boce, naizmenicno levo i desno).
+@media (min-width: 769px) {
+  .prijava-choose {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--prijava-u) * 140);
+    margin-top: calc(var(--prijava-u) * 110);
+  }
+
+  .prijava-note {
+    flex-direction: column;
+    gap: calc(var(--prijava-u) * 30);
+  }
+
+  .prijava-zombie {
+    width: calc(var(--prijava-u) * 168);
+  }
+
+  .prijava-note-text {
+    max-width: calc(var(--prijava-u) * 400);
+  }
+
+  // Na desktopu je stranica clana jedan ekran: platno je ograniceno i visinom (kao sekcije),
+  // da naslov, sva polja i dugmad stanu bez skrolovanja.
+  .prijava {
+    --prijava-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  }
+
+  // Polja clana: dve kolone (ime | grad, skola | razred, telefon | email), zbijene oko sredine.
+  .prijava-member {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    justify-items: center;
+    // Nazivi polja u istom redu su na istoj visini (epruvete su razlicite visine).
+    align-items: start;
+    column-gap: calc(var(--prijava-u) * 110);
+    row-gap: calc(var(--prijava-u) * 6);
+  }
+
+  .prijava-member .prijava-title-legend {
+    margin-bottom: calc(var(--prijava-u) * 10);
+  }
+
+  .prijava-member .prijava-field {
+    gap: 0;
+  }
+
+  // Epruvete imaju kapljice ispod stakla; malo se preklope sa sledecim redom.
+  .prijava-member .prijava-tube {
+    margin-bottom: calc(var(--prijava-u) * -24);
+  }
+
+  .prijava-member + .prijava-actions,
+  .prijava-basic + .prijava-actions,
+  .prijava-choice--fourth + .prijava-actions {
+    margin-top: calc(var(--prijava-u) * -40);
+  }
+
+  .prijava-zombie--member {
+    bottom: calc(var(--prijava-u) * -20);
+    width: calc(var(--prijava-u) * 130);
+  }
+
+  .prijava-roles-list {
+    flex-direction: row;
+    gap: calc(var(--prijava-u) * 80);
+  }
+
+  // Individualna prijava, prva strana: polja u dve kolone, domen kao treca kolona desno.
+  .prijava-basic {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: calc(var(--prijava-u) * 110);
+    width: 100%;
+  }
+
+  .prijava-basic .prijava-member {
+    width: auto;
+  }
+
+  .prijava-basic .prijava-zombie--member {
+    left: calc(var(--prijava-u) * -190);
+  }
+
+  .prijava-roles--compact {
+    width: auto;
+    align-items: flex-start;
+    gap: calc(var(--prijava-u) * 10);
+
+    .prijava-title-legend {
+      margin: 0 0 calc(var(--prijava-u) * 10);
+    }
+
+    .prijava-roles-list {
+      flex-direction: column;
+      gap: calc(var(--prijava-u) * 26);
+      margin-top: calc(var(--prijava-u) * 12);
+    }
+  }
+
+  // Pitanje: tekst (levo poravnat) pored boce; --alt zameni strane.
+  .prijava-question {
+    display: grid;
+    grid-template-columns: calc(var(--prijava-u) * 440) calc(var(--prijava-u) * 820);
+    grid-template-areas: 'label flask' '. error';
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    column-gap: calc(var(--prijava-u) * 60);
+    row-gap: calc(var(--prijava-u) * 10);
+    width: 100%;
+  }
+
+  .prijava-question--alt {
+    grid-template-columns: calc(var(--prijava-u) * 820) calc(var(--prijava-u) * 440);
+    grid-template-areas: 'flask label' 'error .';
+  }
+
+  .prijava-question-label {
+    grid-area: label;
+    justify-self: stretch;
+    max-width: none;
+    font-size: calc(var(--prijava-u) * 42);
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .prijava-question--alt .prijava-question-label {
+    text-align: right;
+  }
+
+  .prijava-question .prijava-flask {
+    grid-area: flask;
+  }
+
+  .prijava-question .prijava-error {
+    grid-area: error;
+  }
+
+  // Stranica sa 3 pitanja: tri kolone (pitanje iznad boce), da sva tri stanu na ekran.
+  // Boce su manje, a nazivi pitanja imaju istu visinu, pa su boce u istoj liniji.
+  .prijava-questions {
+    // Tri velike boce su sire od platna (1440), pa ovaj red koristi celu sirinu ekrana;
+    // --prijava-qu je jedinica reda, smanjena kad ekran nije dovoljno sirok za 1700 jedinica.
+    --prijava-qu: min(var(--prijava-u), calc(100vw / 1700));
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: calc(var(--prijava-qu) * 90);
+    // Siri je od forme; forma ga centrira (align-items: center), pa viri podjednako levo i desno.
+    width: 100vw;
+    flex-shrink: 0;
+
+    .prijava-question {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--prijava-qu) * 20);
+      width: calc(var(--prijava-qu) * 500);
+    }
+
+    .prijava-question-label,
+    .prijava-question--alt .prijava-question-label {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: calc(var(--prijava-qu) * 170);
+      font-size: calc(var(--prijava-qu) * 32);
+      text-align: center;
+    }
+
+    // Boce su malo sire od kolone (providne ivice i izliv slobodno prelaze u razmak).
+    .prijava-flask {
+      width: calc(var(--prijava-qu) * 520);
+    }
+
+    .prijava-flask--izliva {
+      width: calc(var(--prijava-qu) * 540);
+    }
+
+    .prijava-flask--pukla {
+      width: calc(var(--prijava-qu) * 500);
+    }
+
+    .prijava-flask-textarea {
+      font-size: calc(var(--prijava-qu) * 34);
+    }
+
+    .prijava-error {
+      max-width: calc(var(--prijava-qu) * 480);
+      font-size: calc(var(--prijava-qu) * 27);
+    }
+  }
+
+  // Mali razmaci na strani sa pitanjima: natpis "Pitanja 1-3", boce i dugmad su blizu.
+  .prijava-step + .prijava-questions {
+    margin-top: calc(var(--prijava-u) * -30);
+  }
+
+  .prijava-questions + .prijava-actions {
+    margin-top: calc(var(--prijava-u) * -70);
+  }
+
+  // Legenda fieldset-a ne moze u grid, pa je "kako ste saznali" naslov iznad boce, centrirano.
+  fieldset.prijava-question {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  fieldset.prijava-question .prijava-question-label {
+    margin-bottom: calc(var(--prijava-u) * 20);
+    text-align: center;
+  }
+
+  .prijava-form {
+    gap: calc(var(--prijava-u) * 110);
+  }
+}
+
+// ---------- Animacije (sve u pixel koracima; gase se uz smanjeno kretanje) ----------
+// Mehurici: piksel boce, dizu se od dna tecnosti do povrsine (po jedan piksel) i nestanu.
+.prijava-flask-bubbles {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.prijava-flask-bubble {
+  // Piksel boce; veci mehuric je 2 x 2 (svetao, sa tamnijom donjom desnom ivicom).
+  --prijava-bubble-px: calc(100cqw / var(--prijava-flask-pixels));
+
+  position: absolute;
+  bottom: 0;
+  width: var(--prijava-bubble-px);
+  height: var(--prijava-bubble-px);
+  background: rgba($color-white, 0.8);
+  opacity: 0;
+  animation: prijava-bubble var(--prijava-bubble-duration) var(--prijava-bubble-delay) infinite;
+}
+
+.prijava-flask-bubble--big {
+  width: calc(var(--prijava-bubble-px) * 2);
+  height: calc(var(--prijava-bubble-px) * 2);
+  background: $color-white;
+  box-shadow: inset calc(var(--prijava-bubble-px) * -1) calc(var(--prijava-bubble-px) * -1) 0 $color-light-green;
+}
+
+// Mehuric se dize piksel po piksel, usput se malo zanjise levo-desno, a na povrsini pukne
+// (kratko se poveca i nestane). Svaki ima svoju brzinu i pocetak.
+@keyframes prijava-bubble {
+  0% {
+    opacity: 0.9;
+    transform: none;
+    animation-timing-function: steps(8, end);
+  }
+  30% {
+    transform: translate(var(--prijava-bubble-px), calc(var(--prijava-bubble-rise) * var(--prijava-bubble-px) * -0.3));
+    animation-timing-function: steps(8, end);
+  }
+  60% {
+    transform: translate(0, calc(var(--prijava-bubble-rise) * var(--prijava-bubble-px) * -0.6));
+    animation-timing-function: steps(8, end);
+  }
+  88% {
+    opacity: 0.9;
+    transform: translate(calc(var(--prijava-bubble-px) * -1), calc(var(--prijava-bubble-rise) * var(--prijava-bubble-px) * -0.88));
+    animation-timing-function: steps(1, end);
+  }
+  94% {
+    opacity: 0.6;
+    transform: translate(calc(var(--prijava-bubble-px) * -1), calc(var(--prijava-bubble-rise) * var(--prijava-bubble-px) * -0.94)) scale(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--prijava-bubble-px) * -1), calc(var(--prijava-bubble-rise) * var(--prijava-bubble-px) * -0.94)) scale(1.5);
+  }
+}
+
+// Kucanje: epruveta se trgne za piksel (translate, jer transform vec koristi centriranje).
+.prijava-bump {
+  animation: prijava-bump 0.24s steps(1, end);
+}
+
+@keyframes prijava-bump {
+  0% {
+    translate: 0 calc(var(--prijava-u) * -5);
+  }
+  50% {
+    translate: 0 calc(var(--prijava-u) * 2);
+  }
+  100% {
+    translate: none;
+  }
+}
+
+
+.prijava-zombie-sloj {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: 3.52s steps(1, end) infinite;
+}
+
+.prijava-zombie-sloj--oci {
+  animation-name: prijava-zombi-oci;
+}
+
+// Ciklus od 3,52 s: pred kraj zombi trepne.
+// Zombi je mirna slika; menjaju se samo ovi slojevi (iste velicine), pa nema ni piksela pomeranja.
+@keyframes prijava-zombi-oci {
+  0%,
+  84.375%,
+  100% {
+    opacity: 0;
+  }
+  81.25% {
+    opacity: 1;
+  }
+}
+
+// Izabrana opcija: znak radijacije se jednom zavrti (u koracima od 45°).
+.prijava-choice-icon--checked {
+  animation: prijava-radiation-spin 0.6s steps(8, end);
+}
+
+@keyframes prijava-radiation-spin {
+  from {
+    transform: rotate(-360deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+// Prelaz izmedju strana: sadrzaj se pojavi u pikselskim koracima (malo odozdo).
+.prijava-enter {
+  animation: prijava-enter 0.3s steps(5, end);
+}
+
+@keyframes prijava-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--prijava-u) * 24));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Telefon ----------
 @media #{$mobile} {
   .prijava {
-    --prijava-mobile-design-width: 100vw;
+    --prijava-design-width: 100vw;
+    --prijava-u: calc(100vw / 390 * 0.6);
+    --prijava-navbar-height: calc(100vw * 72 / 390);
+  }
+
+  .prijava-page {
+    padding: 0 calc(100vw * 16 / 390);
+  }
+
+  .prijava .prijava-zombie--member {
+    display: none;
+  }
+
+  // U uzanoj boci opcije "kako ste saznali" zauzimaju skoro celu tecnost.
+  .prijava-flask--izliva .prijava-heard-list {
+    top: 10%;
+    height: 72%;
+    gap: 0;
+    padding-left: calc(var(--prijava-u) * 12);
+  }
+
+  .prijava-choice--heard .prijava-choice-text {
+    font-size: calc(var(--prijava-u) * 26);
+  }
+
+  .prijava-label,
+  .prijava-question-label {
+    font-size: calc(var(--prijava-u) * 40);
+  }
+
+  .prijava-note-text {
+    font-size: calc(var(--prijava-u) * 29);
+  }
+
+  .prijava-flask--izliva {
+    width: calc(var(--prijava-u) * 580);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prijava-title-drop,
+  .prijava-flask-mehur,
+  .prijava-flask-bubble,
+  .prijava-bump,
+  .prijava-zombie-sloj,
+  .prijava-choice-icon--checked,
+  .prijava-enter {
+    animation: none;
+  }
+
+  .prijava-type-button:active img,
+  .prijava-button:active {
+    transform: none;
   }
 }

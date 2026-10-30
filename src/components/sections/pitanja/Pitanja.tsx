@@ -49,6 +49,13 @@ const MARQUEE_LOOP_SECONDS = 28;
 // Koliko piksela mis mora da se pomeri da bi se racunalo kao prevlacenje, a ne klik.
 const DRAG_THRESHOLD = 5;
 
+// Prelaz izmedju pitanja na telefonu: stara boca odlazi u smeru strelice, nova dolazi sa druge strane.
+interface MobileSlide {
+  from: number;
+  dir: 1 | -1;
+  id: number;
+}
+
 interface MarqueeDrag {
   pointerId: number;
   startX: number;
@@ -61,6 +68,9 @@ const Pitanja = () => {
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isMobileBroken, setIsMobileBroken] = useState<boolean>(false);
+  const [mobileSlide, setMobileSlide] = useState<MobileSlide | null>(null);
+  // Broj promena pitanja: key nove boce, da se animacija dolaska pokrene i za isto pitanje.
+  const [changeCount, setChangeCount] = useState<number>(0);
 
   // Klik na bocu je otvara; klik na vec otvorenu bocu je zatvara (klik na drugu otvara nju).
   const toggleBottle = (key: string) => {
@@ -164,15 +174,18 @@ const Pitanja = () => {
     event.preventDefault();
   };
 
-  const handlePrev = () => {
+  const changeQuestion = (dir: 1 | -1) => {
     setIsMobileBroken(false);
-    setCurrentIndex((prev) => (prev - 1 + QUESTIONS.length) % QUESTIONS.length);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setMobileSlide(reduceMotion ? null : { from: currentIndex, dir, id: Date.now() });
+    setCurrentIndex((currentIndex + dir + QUESTIONS.length) % QUESTIONS.length);
+    setChangeCount((prev) => prev + 1);
   };
 
-  const handleNext = () => {
-    setIsMobileBroken(false);
-    setCurrentIndex((prev) => (prev + 1) % QUESTIONS.length);
-  };
+  const handlePrev = () => changeQuestion(-1);
+  const handleNext = () => changeQuestion(1);
+
+  const slideSide = mobileSlide ? (mobileSlide.dir === 1 ? "next" : "prev") : null;
 
   return (
     <section id="pitanja" className="pitanja">
@@ -250,12 +263,38 @@ const Pitanja = () => {
 
       <div className="pitanja-mobile-slider">
         <div className="pitanja-mobile-bottle">
-          <PitanjeBoca
-            pitanje={QUESTIONS[currentIndex]}
-            odgovor={ANSWERS[currentIndex]}
-            isBroken={isMobileBroken}
-            onClick={() => setIsMobileBroken((prev) => !prev)}
-          />
+          <div
+            className={`pitanja-mobile-card ${slideSide ? `pitanja-mobile-card--in-${slideSide}` : ""}`}
+            key={`in-${changeCount}`}
+            onAnimationEnd={(event) => {
+              // Prelaz je gotov kad nova boca sleti (stara je do tada vec otisla).
+              if (event.target === event.currentTarget && event.animationName === "pitanja-card-in") {
+                setMobileSlide(null);
+              }
+            }}
+          >
+            <PitanjeBoca
+              pitanje={QUESTIONS[currentIndex]}
+              odgovor={ANSWERS[currentIndex]}
+              isBroken={isMobileBroken}
+              onClick={() => setIsMobileBroken((prev) => !prev)}
+            />
+          </div>
+          {mobileSlide && (
+            <div
+              className={`pitanja-mobile-card pitanja-mobile-card--out pitanja-mobile-card--out-${slideSide}`}
+              key={`out-${mobileSlide.id}`}
+              aria-hidden="true"
+              inert
+            >
+              <PitanjeBoca
+                pitanje={QUESTIONS[mobileSlide.from]}
+                odgovor={ANSWERS[mobileSlide.from]}
+                isBroken={false}
+                onClick={() => {}}
+              />
+            </div>
+          )}
         </div>
         <div className="pitanja-mobile-arrows">
           <button

@@ -244,6 +244,11 @@
 }
 
 .o-takmicenju__keyword--5 {
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+.o-takmicenju__keyword--7 {
   animation-duration: 8s;
   animation-delay: -6s;
 }
@@ -298,23 +303,8 @@
   }
 }
 
-// Uspravan tablet: kao u Pitanjima, uvecano platno da sekcija ne bude sitna
-// (1.1 = okvir zauzima ~95% sirine ekrana).
-@media #{$tablet} and (orientation: portrait) {
-  .o-takmicenju {
-    --o-takmicenju-design-width: min(calc(100vw * 1.1), calc(140.625 * var(--app-svh)));
-  }
-
-  // Pitanja na tabletu koriste faktor 1.4, pa je naslov ovde uvecan za 1.4 / 1.1 da budu iste visine.
-  .o-takmicenju__title {
-    width: calc(var(--o-takmicenju-design-width) * 986 / 1440);
-    margin-top: calc(var(--o-takmicenju-design-width) * -201 / 1440);
-    margin-bottom: calc(var(--o-takmicenju-design-width) * -126 / 1440);
-  }
-}
-
 // Mobile prilagođavanje
-@media #{$mobile} {
+@media #{$mobile-layout} {
   .o-takmicenju {
     --o-takmicenju-mobile-design-width: 100vw;
 
@@ -361,5 +351,12 @@
         margin: 0;
       }
     }
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .o-takmicenju {
+    --o-takmicenju-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
 }

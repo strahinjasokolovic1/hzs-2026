@@ -90,18 +90,10 @@
   display: none;
 }
 
-// Uspravan tablet: platno ograniceno sirinom ostavlja pola ekrana prazno,
-// pa se desktop raspored uvecava (boce i naslov i dalje staju u sirinu).
-@media #{$tablet} and (orientation: portrait) {
+@media #{$mobile-layout} {
   .pitanja {
-    --pitanja-design-width: min(calc(100vw * 1.4), calc(140.625 * var(--app-svh)));
-  }
-}
-
-@media #{$mobile} {
-  .pitanja {
-    // Ograniceno visinom (mobile frame 390 x 844), da boca i strelice uvek stanu u ekran.
-    --pitanja-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    // Cela sirina ekrana, kao u ostalim sekcijama, da sve sekcije budu iste velicine.
+    --pitanja-mobile-design-width: 100vw;
     padding-block: calc(var(--pitanja-mobile-design-width) * 40 / 390);
     gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
   }
@@ -138,9 +130,20 @@
   }
 
   .pitanja-mobile-bottle {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  // Stara boca lezi preko nove dok odlazi.
+  .pitanja-mobile-card--out {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
   }
 
   .pitanja-mobile-arrows {
@@ -173,6 +176,116 @@
 
   .pitanja-arrow-img--right {
     transform: translateY(calc(var(--pitanja-mobile-design-width) * 5 / 390));
+  }
+
+  // Pritisnuta strelica cimne za jedan pixel u svom smeru.
+  .pitanja-arrow-btn:active .pitanja-arrow-img--left {
+    transform: translateX(calc(var(--pitanja-mobile-design-width) * -4 / 390));
+  }
+
+  .pitanja-arrow-btn:active .pitanja-arrow-img--right {
+    transform: translate(
+      calc(var(--pitanja-mobile-design-width) * 4 / 390),
+      calc(var(--pitanja-mobile-design-width) * 5 / 390)
+    );
+  }
+}
+
+// ---------- Promena pitanja na telefonu: boce klize u koracima, kao pixel art ----------
+// Stara boca se prvo protrese, pa ode u smeru strelice i nagne se; nova tek tada dolazi
+// sa druge strane, malo pretera i slegne se.
+.pitanja-mobile-card--out-next {
+  animation:
+    pitanja-card-shake 0.36s steps(1, end),
+    pitanja-card-out-next 0.3s steps(5, end) 0.36s forwards;
+}
+
+.pitanja-mobile-card--out-prev {
+  animation:
+    pitanja-card-shake 0.36s steps(1, end),
+    pitanja-card-out-prev 0.3s steps(5, end) 0.36s forwards;
+}
+
+.pitanja-mobile-card--in-next {
+  --pitanja-card-from: 1;
+  animation: pitanja-card-in 0.42s 0.36s both;
+}
+
+.pitanja-mobile-card--in-prev {
+  --pitanja-card-from: -1;
+  animation: pitanja-card-in 0.42s 0.36s both;
+}
+
+// Nova boca ceka ispod stare dok se stara trese.
+.pitanja-mobile-card--in-next,
+.pitanja-mobile-card--in-prev {
+  pointer-events: none;
+}
+
+@keyframes pitanja-card-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  25% {
+    transform: translateX(3%) rotate(4deg);
+  }
+  37% {
+    transform: translateX(-3%) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(2%) rotate(3deg);
+  }
+  62% {
+    transform: translateX(-2%) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(1%) rotate(1deg);
+  }
+  87% {
+    transform: none;
+  }
+}
+
+// Bez bledjenja (nigde na sajtu nema fade-a): boca cela izleti iza ivice ekrana
+// (sekcija sece sve van sebe), pa ostaje tamo dok nova ne sleti.
+@keyframes pitanja-card-out-next {
+  to {
+    transform: translateX(-125%) rotate(-8deg);
+  }
+}
+
+@keyframes pitanja-card-out-prev {
+  to {
+    transform: translateX(125%) rotate(8deg);
+  }
+}
+
+@keyframes pitanja-card-in {
+  0% {
+    transform: translateX(calc(var(--pitanja-card-from) * 125%)) rotate(calc(var(--pitanja-card-from) * 8deg));
+    animation-timing-function: steps(5, end);
+  }
+  65% {
+    transform: translateX(calc(var(--pitanja-card-from) * -4%)) rotate(calc(var(--pitanja-card-from) * -3deg));
+    animation-timing-function: steps(2, end);
+  }
+  82% {
+    transform: translateX(calc(var(--pitanja-card-from) * 2%)) rotate(calc(var(--pitanja-card-from) * 1deg));
+    animation-timing-function: steps(1, end);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .pitanja {
+    --pitanja-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
 }
 
@@ -208,7 +321,7 @@
   aspect-ratio: 779 / 97;
 }
 
-@media #{$mobile} {
+@media #{$mobile-layout} {
   .pitanja-title-drops--desktop {
     display: none;
   }
@@ -262,7 +375,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pitanja-title-drop {
+  .pitanja-title-drop,
+  .pitanja-mobile-card {
     animation: none;
   }
 }

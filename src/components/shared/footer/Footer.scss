@@ -1,12 +1,205 @@
-// Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--footer-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--footer-mobile-design-width) * PX / 390)
+// Footer je traka groblja preko cele sirine ekrana (Figma: desktop 1440 x 288, mobilni 390 x 130),
+// produzena nadole tamnom zemljom (desktop 348, mobilni 170), da adresa, logo i mreze budu veci.
+// Za razliku od sekcija, skalira se samo po sirini (cqw), jer je nizak i mora da ide od ivice do ivice.
+// Desktop vrednost iz Figme: calc(var(--footer-px) * PX), gde je --footer-px = 1/1440 sirine footera.
+// Mobile vrednost iz Figme: isto, sa --footer-px = 1/390 sirine footera.
+// Pozadina je globalna (src/index.scss); slika groblja na dnu ima sopstvenu tamnu zemlju.
 .footer {
-  --footer-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 348;
+  // Ista boja kao zemlja na dnu slike groblja: produzetak ispod slike. Samo donji deo, jer je
+  // vrh slike providan (magla Pravilnika se vidi kroz njega); na 60% je zemlja na slici vec puna.
+  background: linear-gradient(to bottom, transparent 60%, $color-black 60%);
+  container-type: inline-size;
+  overflow: hidden;
+  image-rendering: pixelated;
+  // Iznad dna poslednje sekcije (Pravilnik se podvlaci ispod footera), da se magle spoje.
+  // Klikovi prolaze kroz footer (npr. do strelica Pravilnika), osim na linkovima.
+  z-index: 1;
+  pointer-events: none;
+
+  a {
+    pointer-events: auto;
+  }
+}
+
+.footer-canvas {
+  --footer-px: calc(100cqw / 1440);
+
+  position: absolute;
+  inset: 0;
+
+  img {
+    display: block;
+    user-select: none;
+  }
+}
+
+.footer-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.footer-art--mobile,
+.footer-address--mobile {
+  display: none !important;
+}
+
+// Pin i adresa su jedan link (otvara mapu).
+.footer-location {
+  position: absolute;
+  left: calc(var(--footer-px) * 49);
+  top: calc(var(--footer-px) * 210);
+  width: calc(var(--footer-px) * 406);
+  height: calc(var(--footer-px) * 112);
+}
+
+.footer-location-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--footer-px) * 70);
+  height: calc(var(--footer-px) * 92);
+}
+
+.footer-address {
+  position: absolute;
+  left: calc(var(--footer-px) * 90);
+  top: calc(var(--footer-px) * 22);
+  width: calc(var(--footer-px) * 316);
+  height: calc(var(--footer-px) * 90);
+}
+
+.footer-logo {
+  position: absolute;
+  left: calc(var(--footer-px) * 602.5);
+  top: calc(var(--footer-px) * 236);
+  width: calc(var(--footer-px) * 235);
+  height: calc(var(--footer-px) * 60);
+
+  img {
+    width: 100%;
+    height: 100%;
+    // Logo nije pixel art.
+    image-rendering: auto;
+  }
+}
+
+.footer-socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social {
+  --footer-social-left: 0;
+
+  position: absolute;
+  left: calc(var(--footer-px) * var(--footer-social-left));
+  top: calc(var(--footer-px) * 233);
+  width: calc(var(--footer-px) * 66);
+  height: calc(var(--footer-px) * 66);
+
+  a,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.footer-social--instagram {
+  --footer-social-left: 1091;
+}
+
+.footer-social--facebook {
+  --footer-social-left: 1169;
+}
+
+.footer-social--tiktok {
+  --footer-social-left: 1247;
+}
+
+.footer-social--linkedin {
+  --footer-social-left: 1325;
+}
+
+.footer a:focus-visible {
+  outline: calc(var(--footer-px) * 3) solid $color-green;
+  outline-offset: calc(var(--footer-px) * 4);
 }
 
 @media #{$mobile} {
   .footer {
-    --footer-mobile-design-width: 100vw;
+    aspect-ratio: 390 / 170;
+  }
+
+  .footer-canvas {
+    --footer-px: calc(100cqw / 390);
+  }
+
+  .footer-art--desktop,
+  .footer-address--desktop {
+    display: none !important;
+  }
+
+  .footer-art--mobile,
+  .footer-address--mobile {
+    display: block !important;
+  }
+
+  // Telefon: dva reda u zemlji (od 51 do 170) - logo gore na sredini, ispod adresa levo i mreze
+  // desno; sve oko 1.4-1.5 puta vece nego u Figmi.
+  .footer-location {
+    left: calc(var(--footer-px) * 12);
+    top: calc(var(--footer-px) * 112);
+    width: calc(var(--footer-px) * 177);
+    height: calc(var(--footer-px) * 48);
+  }
+
+  .footer-location-pin {
+    width: calc(var(--footer-px) * 36);
+    height: calc(var(--footer-px) * 48);
+  }
+
+  .footer-address {
+    left: calc(var(--footer-px) * 52);
+    top: calc(var(--footer-px) * 4);
+    width: calc(var(--footer-px) * 125);
+    height: calc(var(--footer-px) * 42);
+  }
+
+  .footer-logo {
+    left: calc(var(--footer-px) * 136.5);
+    top: calc(var(--footer-px) * 62);
+    width: calc(var(--footer-px) * 117);
+    height: calc(var(--footer-px) * 30);
+  }
+
+  .footer-social {
+    top: calc(var(--footer-px) * 120);
+    width: calc(var(--footer-px) * 31);
+    height: calc(var(--footer-px) * 31);
+  }
+
+  .footer-social--instagram {
+    --footer-social-left: 236;
+  }
+
+  .footer-social--facebook {
+    --footer-social-left: 272;
+  }
+
+  .footer-social--tiktok {
+    --footer-social-left: 308;
+  }
+
+  .footer-social--linkedin {
+    --footer-social-left: 344;
   }
 }

@@ -5,6 +5,7 @@ import './Navbar.scss';
 
 import logoImg from '@/assets/navbar/avion logo 1.png';
 import burgerImg from '@/assets/navbar/burger meni.png';
+import burgerInvertovanImg from '@/assets/navbar/burger meni-invertovan.png';
 import closeImg from '@/assets/navbar/x burger.png';
 import prijavaImg from '@/assets/naslovna/dugme-hero.png';
 
@@ -25,6 +26,17 @@ const Navbar = () => {
   const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  // Burger prvo zatreperi invertovanim bojama, kao upozorenje, pa se meni otvori (meni bi ga inace odmah prekrio).
+  const [isBurgerBlinking, setIsBurgerBlinking] = useState(false);
+
+  const handleBurgerClick = () => {
+    if (isBurgerBlinking) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsMenuOpen(true);
+      return;
+    }
+    setIsBurgerBlinking(true);
+  };
 
   // Skrol na dole sakriva header, skrol na gore ga vraca.
   useEffect(() => {
@@ -128,9 +140,18 @@ const Navbar = () => {
             aria-label="Otvori meni"
             aria-expanded={isMenuOpen}
             aria-controls="navbar-menu"
-            onClick={() => setIsMenuOpen(true)}
+            onClick={handleBurgerClick}
           >
             <img src={burgerImg} alt="" className="navbar-burger-img" />
+            <img
+              src={burgerInvertovanImg}
+              alt=""
+              className={`navbar-burger-img navbar-burger-alarm ${isBurgerBlinking ? 'navbar-burger-alarm--on' : ''}`}
+              onAnimationEnd={() => {
+                setIsBurgerBlinking(false);
+                setIsMenuOpen(true);
+              }}
+            />
           </button>
         </div>
       </div>

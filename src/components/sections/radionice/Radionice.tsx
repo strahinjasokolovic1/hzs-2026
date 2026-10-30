@@ -157,16 +157,41 @@ const Radionice = () => {
     modal.style.transformOrigin = `${x}px ${y}px`;
   }, [phase, activeIndex]);
 
-  // Otvoren prozor: fokus na X, a Esc zatvara.
+  // Otvoren prozor: stranica se pomeri da prozor bude na sredini ekrana (ako je visi od ekrana,
+  // vrh prozora je na vrhu), fokus na X, a Esc zatvara.
   useEffect(() => {
     if (phase !== 'open') return;
-    closeRef.current?.focus();
+    const modal = modalRef.current;
+    if (modal) {
+      // offsetTop/offsetHeight ne zavise od animacije otvaranja (transform).
+      let top = 0;
+      for (let el: HTMLElement | null = modal; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+      const offset = Math.max(0, (window.innerHeight - modal.offsetHeight) / 2);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, top - offset), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    closeRef.current?.focus({ preventScroll: true });
     document.addEventListener('keydown', onEscape);
     return () => document.removeEventListener('keydown', onEscape);
   }, [phase]);
 
   const active = activeIndex !== null ? WORKSHOPS[activeIndex] : null;
   const isModalShown = phase === 'open' || phase === 'closing';
+
+  // Dok je prozor otvoren stranica se ne skroluje. Bez scrollbar-gutter: on menja 100vw,
+  // pa bi se cela stranica (platna u vw) smanjila i prozor ne bi ostao na sredini.
+  useEffect(() => {
+    if (!isModalShown) return;
+    const root = document.documentElement;
+    const { overflow } = root.style;
+    root.style.overflow = 'hidden';
+    // Navbar sakriva burger dugme dok je prozor otvoren (vidi Navbar.scss).
+    root.dataset.radioniceModal = 'open';
+    return () => {
+      root.style.overflow = overflow;
+      delete root.dataset.radioniceModal;
+    };
+  }, [isModalShown]);
 
   return (
     <section id="radionice" className={`radionice ${activeIndex !== null ? 'radionice--open' : ''}`} ref={sectionRef}>

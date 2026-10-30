@@ -670,7 +670,7 @@
 }
 
 // ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844), ogranicen visinom ----------
-@media #{$mobile}, #{$tablet} and (orientation: portrait) {
+@media #{$mobile-layout} {
   .radionice {
     --radionice-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
     --radionice-px: calc(var(--radionice-mobile-design-width) / 390);
@@ -788,6 +788,14 @@
     top: calc(var(--radionice-modal-px) * 23);
     width: calc(var(--radionice-modal-px) * 31);
     height: calc(var(--radionice-modal-px) * 31);
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
+// da sve sekcije budu iste velicine. Ogranicenje visinom ostaje samo za uspravan tablet.
+@media #{$mobile} {
+  .radionice {
+    --radionice-mobile-design-width: 100vw;
   }
 }
 
