@@ -1,4 +1,9 @@
 $small-mobile: 'only screen and (max-width: 390px)';
 $mobile: 'only screen and (max-width: 768px)';
 $tablet: 'only screen and (min-width: 769px) and (max-width: 1024px)';
+// Uspravan tablet koristi mobilni raspored (Figma 390), ogranicen visinom ekrana (390 x 844 frame).
+$tablet-portrait: 'only screen and (min-width: 769px) and (max-width: 1024px) and (orientation: portrait)';
+// Sve sekcije prelaze na mobilni raspored na istom mestu: telefon i uspravan tablet.
+// Ista granica je u Naslovna.tsx (MOBILE_LAYOUT_MEDIA).
+$mobile-layout: '#{$mobile}, #{$tablet-portrait}';
 $desktop: 'only screen and (min-width: 1025px)';

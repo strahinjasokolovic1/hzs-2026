@@ -5,7 +5,8 @@ import koordinatorTimaImg from '@/assets/tim/koordinator-tima.svg';
 import levaStrelicaImg from '@/assets/tim/leva_strelica.png';
 import naslovMaliImg from '@/assets/tim/naslov_mali-bez-kapljica.png';
 import naslovVelikiImg from '@/assets/tim/naslov_veliki-bez-kapljica.png';
-import ramImg from '@/assets/tim/ram.png';
+// Ram iz Figme, prosiren po sirini (ponovljen ravan deo), da otvor bude 3:2 kao fotografije timova.
+import ramImg from '@/assets/tim/ram-siri.png';
 import tvImg from '@/assets/tim/tv.png';
 import './Tim.scss';
 import { ORG_TEAMS } from './timData';
@@ -80,7 +81,11 @@ const Tim = () => {
         </p>
 
         {/* Slike su iza TV-a i rama; okviri imaju providan "ekran" i seku sliku. */}
-        <img className="tim-coordinator-photo" src={team.coordinatorPhoto} alt={team.coordinator} draggable={false} />
+        {team.coordinatorPhoto ? (
+          <img className="tim-coordinator-photo" src={team.coordinatorPhoto} alt={team.coordinator} draggable={false} />
+        ) : (
+          <span className="tim-no-signal tim-static--tv" aria-hidden="true" />
+        )}
         {/* TV "sneg" pri promeni tima: ispod okvira, preko slike. */}
         {changeCount > 0 && (
           <span className="tim-static tim-static--tv" key={`tv-static-${changeCount}`} aria-hidden="true" />
@@ -92,7 +97,11 @@ const Tim = () => {
         </p>
         <img className="tim-coordinator-label" src={koordinatorTimaImg} alt="Koordinator tima" draggable={false} />
 
-        <img className="tim-team-photo" src={team.teamPhoto} alt={team.name} draggable={false} />
+        {team.teamPhoto ? (
+          <img className="tim-team-photo" src={team.teamPhoto} alt={team.name} draggable={false} />
+        ) : (
+          <span className="tim-no-signal tim-static--frame" aria-hidden="true" />
+        )}
         {changeCount > 0 && (
           <span className="tim-static tim-static--frame" key={`frame-static-${changeCount}`} aria-hidden="true" />
         )}

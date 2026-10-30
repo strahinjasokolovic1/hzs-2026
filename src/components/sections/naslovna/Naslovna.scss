@@ -35,6 +35,9 @@
   width: calc(var(--naslovna-design-width) * 719 / 1440);
   margin: 0;
   line-height: 0;
+  // Tap na telefonu ne oznacava naslov (ni plavi pravougaonik ni selekcija).
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .naslovna__title-img {
@@ -53,33 +56,60 @@
   left: 0;
   opacity: 0;
   pointer-events: none;
-  animation: naslovna-blink 5s step-end infinite;
+  animation: naslovna-blink 15s step-end infinite;
 }
 
-.naslovna__title:hover .naslovna__title-img--glow {
-  animation: none;
-  opacity: 1;
+// Samo za mis: na telefonu tap ostavlja :hover "zalepljen", pa bi naslov ostao upaljen.
+@media (hover: hover) and (pointer: fine) {
+  .naslovna__title:hover .naslovna__title-img--glow {
+    animation: none;
+    opacity: 1;
+  }
 }
 
-// Pauza, pa dva kratka bljeska (step-end: bez fade-a, kao pixel art).
+// Tap (klik) na naslov: isti dvostruki bljesak kao u petlji, odmah. Posle njega se petlja vraca.
+.naslovna__title-img--tap {
+  animation: naslovna-blink-tap 0.4s step-end;
+}
+
+@keyframes naslovna-blink-tap {
+  0% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+// Duga pauza (svakih 15 s), pa dva kratka bljeska iste duzine kao ranije (0,1 s i 0,2 s);
+// step-end: bez fade-a, kao pixel art.
 @keyframes naslovna-blink {
   0% {
     opacity: 0;
   }
 
-  86% {
+  95.33% {
     opacity: 1;
   }
 
-  88% {
+  96% {
     opacity: 0;
   }
 
-  90% {
+  96.67% {
     opacity: 1;
   }
 
-  94% {
+  98% {
     opacity: 0;
   }
 }
@@ -88,10 +118,43 @@
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1129 / 1440);
   top: calc(var(--naslovna-design-width) * 331 / 1440);
+  display: block;
   width: calc(var(--naslovna-design-width) * 136 / 1440);
-  height: auto;
   pointer-events: none;
   user-select: none;
+}
+
+.naslovna__zombi-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.naslovna__zombi-sloj {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: 3.52s steps(1, end) infinite;
+}
+
+.naslovna__zombi-sloj--oci {
+  animation-name: naslovna-zombi-oci;
+}
+
+// Ciklus od 3,52 s: pred kraj zombi trepne.
+// Zombi je mirna slika; menjaju se samo ovi slojevi (iste velicine), pa nema ni piksela pomeranja.
+@keyframes naslovna-zombi-oci {
+  0%,
+  84.375%,
+  100% {
+    opacity: 0;
+  }
+  81.25% {
+    opacity: 1;
+  }
 }
 
 .naslovna__prijava {
@@ -115,8 +178,8 @@
   -webkit-user-drag: none;
 }
 
-// Zgrade idu preko cele sirine ekrana. Na sirokim/niskim ekranima bi bile previsoke i pokrile
-// naslov, pa se ogranicavaju i seku odozdo (krovovi ostaju).
+// Zgrade idu preko cele sirine ekrana. Na vrlo sirokim/niskim ekranima bi bile previsoke i
+// pokrile naslov, pa se ogranicavaju i seku odozdo (krovovi ostaju).
 .naslovna__zgrade {
   position: absolute;
   left: 0;
@@ -124,27 +187,93 @@
   width: 100%;
   line-height: 0;
   pointer-events: none;
+  // Prozori se racunaju u pikselima slike zgrada (cqw = sirina zgrada); slika moze da bude
+  // odsecena odozdo (max-height), pa ono sto visi ispod se ne vidi.
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+// Sloj prozora tacno preko slike zgrada (pocinje od vrha slike, iste sirine).
+.naslovna__prozori {
+  --naslovna-px: calc(100cqw / var(--naslovna-prozori-sirina));
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.naslovna__prozori--telefon {
+  display: none;
+}
+
+// Ugasen prozor: isecak iz iste slike zgrada, ali sa ugasenim prozorima, malo veci od prozora
+// (piksel zida oko njega), pa se ivice poklope i kad se slika skalira. Vecinu vremena je
+// providan (prozor svetli), pa se polako pojavi i nestane (vidi keyframes ispod).
+.naslovna__prozor {
+  --naslovna-ivica: 4;
+
+  position: absolute;
+  left: calc((var(--x) - var(--naslovna-ivica)) * var(--naslovna-px));
+  top: calc((var(--y) - var(--naslovna-ivica)) * var(--naslovna-px));
+  width: calc((var(--w) + 2 * var(--naslovna-ivica)) * var(--naslovna-px));
+  height: calc((var(--h) + 2 * var(--naslovna-ivica)) * var(--naslovna-px));
+  background: url('@/assets/naslovna/zgrade-desktop-ugaseni-prozori.png') no-repeat;
+  background-size: 100cqw auto;
+  background-position: calc((var(--x) - var(--naslovna-ivica)) * var(--naslovna-px) * -1)
+    calc((var(--y) - var(--naslovna-ivica)) * var(--naslovna-px) * -1);
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: naslovna-prozor var(--naslovna-prozor-trajanje) steps(1, end) var(--naslovna-prozor-kasnjenje)
+    infinite;
+}
+
+.naslovna__prozori--telefon .naslovna__prozor {
+  background-image: url('@/assets/naslovna/zgrade-telefon-ugaseni-prozori.png');
+}
+
+// Horor, retko: prozor vecinu vremena svetli, a jednom u 40-80 s zatreperi kao svetlo koje
+// pali-gasi (nekoliko brzih gasenja, poslednje malo duze) i ostane upaljen. Samo upaljen ili
+// ugasen (opacity 0 / 1), bez medjuboja.
+// steps(1, end): svaka vrednost vazi do sledeceg koraka (0 = svetli, 1 = ugasen).
+@keyframes naslovna-prozor {
+  0%,
+  97.2%,
+  97.5%,
+  98.4%,
+  100% {
+    opacity: 0;
+  }
+  97%,
+  97.4%,
+  97.7% {
+    opacity: 1;
+  }
 }
 
 .naslovna__zgrade-img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: calc(var(--naslovna-design-width) * 600 / 1440);
+  // Dovoljno da se na ekranima do 16:9 vidi cela slika, sa zemljom na dnu; sece se tek na
+  // sirim ekranima (21:9), da zgrade ne pokriju naslov.
+  max-height: calc(var(--naslovna-design-width) * 670 / 1440);
   object-fit: cover;
   object-position: center top;
   user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .naslovna__title-img--glow {
+  .naslovna__title-img--glow,
+  .naslovna__prozor,
+  .naslovna__zombi-sloj {
     animation: none;
   }
 }
 
 // Uspravan tablet koristi mobile raspored (desktop platno bi bilo nisko, sa praznim nebom iznad).
 // Platno je ograniceno visinom (390 x 844 frame), da ne bude ogromno.
-@media #{$tablet} and (orientation: portrait) {
+@media #{$tablet-portrait} {
   .naslovna {
     --naslovna-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
@@ -157,7 +286,7 @@
 }
 
 // Mobile raspored: naslov, zombi i dugme jedno ispod drugog, zgrade dole preko cele sirine.
-@media #{$mobile}, #{$tablet} and (orientation: portrait) {
+@media #{$mobile-layout} {
   .naslovna {
     // Najmanje koliko treba sadrzaju (600) + vidljivom delu zgrada (242), da se ne preklapaju.
     min-height: max(
@@ -207,5 +336,13 @@
 
   .naslovna__zgrade-img {
     max-height: none;
+  }
+
+  .naslovna__prozori--desktop {
+    display: none;
+  }
+
+  .naslovna__prozori--telefon {
+    display: block;
   }
 }

@@ -25,14 +25,18 @@ const TEXT_PARTS: { text: string; keyword?: boolean }[] = [
       'finalne prezentacije projekta pred stručnim žirijem. Takmičarima su tokom celog trajanja događaja obezbeđeni ',
   },
   { text: 'mentori', keyword: true },
-  { text: ', hrana, osveženje i prostor za rad. Prijavi se sa svojim timom i osvoji ' },
+  { text: ', ' },
+  { text: 'hrana, osveženje i prostor za rad', keyword: true },
+  { text: '. Prijavi se sa svojim timom i osvoji ' },
   { text: 'vredne nagrade', keyword: true },
   { text: '!' },
 ];
 const FULL_TEXT = TEXT_PARTS.map((part) => part.text).join('');
 // Indeks prvog slova svakog dela u celom tekstu.
 const PART_STARTS = TEXT_PARTS.map((_, index) => TEXT_PARTS.slice(0, index).reduce((sum, part) => sum + part.text.length, 0));
+// Kucanje: na svakih TYPE_MS ms se dodaje TYPE_CHARS slova (~165 slova u sekundi, ceo tekst za ~3 s).
 const TYPE_MS = 18;
+const TYPE_CHARS = 3;
 
 // Kapljice sluzi ispod slova naslova. Mreza naslova: pixel je 18.6 px slike (1650 x 912),
 // pocetak mreze je (55, 337); kapljica se otkida iz reda 12, ispod donjeg reda slova.
@@ -85,8 +89,8 @@ const OTakmicenju = () => {
     if (!isTyping) return;
     const intervalId = window.setInterval(() => {
       setTypedCount((prev) => {
-        if (prev + 1 >= FULL_TEXT.length) window.clearInterval(intervalId);
-        return Math.min(prev + 1, FULL_TEXT.length);
+        if (prev + TYPE_CHARS >= FULL_TEXT.length) window.clearInterval(intervalId);
+        return Math.min(prev + TYPE_CHARS, FULL_TEXT.length);
       });
     }, TYPE_MS);
     return () => window.clearInterval(intervalId);

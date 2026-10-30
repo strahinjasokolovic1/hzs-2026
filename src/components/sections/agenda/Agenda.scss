@@ -21,8 +21,8 @@
   position: relative;
   flex-shrink: 0;
   width: calc(var(--agenda-px) * 1440);
-  // Poslednja kartica se zavrsava na 933.
-  height: calc(var(--agenda-px) * 970);
+  // Poslednja kartica se zavrsava na 933; ispod je jos malo prostora (razmak izmedju sekcija).
+  height: calc(var(--agenda-px) * 944);
 
   img {
     display: block;
@@ -31,11 +31,12 @@
   }
 }
 
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
 .agenda-title {
   position: absolute;
-  left: calc(var(--agenda-px) * 443);
-  top: calc(var(--agenda-px) * 55);
-  width: calc(var(--agenda-px) * 570);
+  left: calc(var(--agenda-px) * 471.8);
+  top: calc(var(--agenda-px) * 60.6);
+  width: calc(var(--agenda-px) * 512.5);
 }
 
 // ---------- Duse (kao u Pravilniku): lebde svaka svojim ritmom i pulsiraju sjajem ----------
@@ -448,7 +449,7 @@
 }
 
 // ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390), ogranicen visinom ----------
-@media #{$mobile}, #{$tablet} and (orientation: portrait) {
+@media #{$mobile-layout} {
   .agenda {
     --agenda-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
     --agenda-px: calc(var(--agenda-mobile-design-width) / 390);
@@ -459,13 +460,13 @@
   .agenda-canvas {
     width: calc(var(--agenda-px) * 390);
     // Poslednja kartica se zavrsava na 812.
-    height: calc(var(--agenda-px) * 840);
+    height: calc(var(--agenda-px) * 817);
   }
 
   .agenda-title {
-    left: calc(var(--agenda-px) * 49);
-    top: calc(var(--agenda-px) * 22);
-    width: calc(var(--agenda-px) * 292);
+    left: calc(var(--agenda-px) * 102.8);
+    top: calc(var(--agenda-px) * 32.5);
+    width: calc(var(--agenda-px) * 184.5);
   }
 
   .agenda-dusa--1 {
@@ -497,6 +498,14 @@
   .agenda-event {
     left: calc(var(--agenda-px) * var(--agenda-mx));
     top: calc(var(--agenda-px) * var(--agenda-my));
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
+// da sve sekcije budu iste velicine. Ogranicenje visinom ostaje samo za uspravan tablet.
+@media #{$mobile} {
+  .agenda {
+    --agenda-mobile-design-width: 100vw;
   }
 }
 

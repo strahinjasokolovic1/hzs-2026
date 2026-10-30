@@ -5,8 +5,15 @@
   --nagrade-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
 }
 
-@media #{$mobile} {
+@media #{$mobile-layout} {
   .nagrade {
     --nagrade-mobile-design-width: 100vw;
+  }
+}
+
+// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
+@media #{$tablet-portrait} {
+  .nagrade {
+    --nagrade-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
   }
 }
