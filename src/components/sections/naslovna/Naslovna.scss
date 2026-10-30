@@ -158,6 +158,9 @@
 }
 
 .naslovna__prijava {
+  // Jedan piksel dugmeta (dugme je ~66 piksela siroko).
+  --naslovna-prijava-px: calc(var(--naslovna-design-width) * 3.1 / 1440);
+
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1089 / 1440);
   top: calc(var(--naslovna-design-width) * 465 / 1440);
@@ -176,6 +179,73 @@
   width: 100%;
   height: auto;
   -webkit-user-drag: none;
+  animation: naslovna-prijava-blink 5s step-end infinite;
+}
+
+// Upaljeno dugme: beli obod od jednog piksela i sivi oko njega, kao bela podloga naslova (tekst.png).
+$naslovna-prijava-glow:
+  drop-shadow(var(--naslovna-prijava-px) 0 0 $color-white)
+  drop-shadow(calc(var(--naslovna-prijava-px) * -1) 0 0 $color-white)
+  drop-shadow(0 var(--naslovna-prijava-px) 0 $color-white)
+  drop-shadow(0 calc(var(--naslovna-prijava-px) * -1) 0 $color-white)
+  drop-shadow(var(--naslovna-prijava-px) 0 0 $color-gray)
+  drop-shadow(calc(var(--naslovna-prijava-px) * -1) 0 0 $color-gray)
+  drop-shadow(0 var(--naslovna-prijava-px) 0 $color-gray)
+  drop-shadow(0 calc(var(--naslovna-prijava-px) * -1) 0 $color-gray)
+  brightness(1.12);
+
+// Samo za mis (kao naslov): dugme ostaje upaljeno dok je mis preko njega.
+@media (hover: hover) and (pointer: fine) {
+  .naslovna__prijava:hover .naslovna__prijava-img {
+    animation: none;
+    filter: $naslovna-prijava-glow;
+  }
+}
+
+.naslovna__prijava-img--tap {
+  animation: naslovna-prijava-blink-tap 0.4s step-end;
+}
+
+// Isti dvostruki bljesak kao naslov (0,1 s i 0,2 s), ali svakih 5 s: trenuci su 4,3-4,4 s i
+// 4,5-4,7 s ciklusa, pa je svaki treci bljesak tacno zajedno sa naslovom (14,3 s od 15).
+@keyframes naslovna-prijava-blink {
+  0% {
+    filter: none;
+  }
+
+  86% {
+    filter: $naslovna-prijava-glow;
+  }
+
+  88% {
+    filter: none;
+  }
+
+  90% {
+    filter: $naslovna-prijava-glow;
+  }
+
+  94% {
+    filter: none;
+  }
+}
+
+@keyframes naslovna-prijava-blink-tap {
+  0% {
+    filter: $naslovna-prijava-glow;
+  }
+
+  25% {
+    filter: none;
+  }
+
+  50% {
+    filter: $naslovna-prijava-glow;
+  }
+
+  100% {
+    filter: none;
+  }
 }
 
 // Zgrade idu preko cele sirine ekrana. Na vrlo sirokim/niskim ekranima bi bile previsoke i
@@ -265,6 +335,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .naslovna__title-img--glow,
+  .naslovna__prijava-img,
   .naslovna__prozor,
   .naslovna__zombi-sloj {
     animation: none;
@@ -324,6 +395,8 @@
   }
 
   .naslovna__prijava {
+    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.05 / 390);
+
     width: calc(var(--naslovna-mobile-design-width) * 137 / 390);
     margin-top: calc(var(--naslovna-mobile-design-width) * 2 / 390);
   }

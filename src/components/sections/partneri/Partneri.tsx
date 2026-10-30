@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import naslovImg from '@/assets/partneri/naslov.png';
 import pokroviteljLabel from '@/assets/partneri/pokrovitelj.svg';
+import pokroviteljLogo from '@/assets/partneri/pokrovitelj-logo.svg';
 import srafImg from '@/assets/partneri/sraf.png';
 import tankImg from '@/assets/partneri/tank.png';
 import tenkPokroviteljImg from '@/assets/partneri/tenk-pokrovitelj.png';
@@ -135,6 +136,10 @@ const Partneri = () => {
             alt=""
             draggable={false}
           />
+          {/* Logo pokrovitelja pluta u tecnosti (iza mehurica). */}
+          <span className="partneri-sponsor-logo">
+            <img className="partneri-sponsor-logo-img" src={pokroviteljLogo} alt="Nordeus" draggable={false} />
+          </span>
           <div className="partneri-bubbles" aria-hidden="true">
             {BUBBLES.map((bubble, index) => (
               <span

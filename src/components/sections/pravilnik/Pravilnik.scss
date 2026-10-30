@@ -27,7 +27,7 @@
   z-index: 1;
   flex-shrink: 0;
   width: calc(var(--pravilnik-px) * 1440);
-  height: calc(var(--pravilnik-px) * 1024);
+  height: calc(var(--pravilnik-px) * 1064);
   // Platno je podignuto (sece se prazan vrh), da razmak od Partnera bude ~80 px dizajna.
   margin-top: calc(var(--pravilnik-px) * -39);
 
@@ -104,11 +104,12 @@
   width: calc(var(--pravilnik-px) * 106);
 }
 
+// Pomerena nize i desno od Figme (1098, 449), da ne bude preko zida sa porukom pauka.
 .pravilnik-dusa--4 {
   --pravilnik-dusa-duration: 4.6s;
   --pravilnik-dusa-delay: -3s;
-  left: calc(var(--pravilnik-px) * 1098);
-  top: calc(var(--pravilnik-px) * 449);
+  left: calc(var(--pravilnik-px) * 1270);
+  top: calc(var(--pravilnik-px) * 555);
   width: calc(var(--pravilnik-px) * 144);
 }
 
@@ -160,7 +161,7 @@
 
   position: absolute;
   left: calc(var(--pravilnik-px) * 463);
-  top: calc(var(--pravilnik-px) * 226);
+  top: calc(var(--pravilnik-px) * 266);
   width: calc(var(--pravilnik-stone-px) * 514);
   height: calc(var(--pravilnik-stone-px) * 775);
 }
@@ -226,6 +227,25 @@
   line-height: 1.15;
 }
 
+// Drugi (treci...) clan na istoj strani je malo odvojen od teksta prethodnog.
+.pravilnik-text-title--next {
+  margin-top: calc(var(--pravilnik-stone-px) * 8);
+}
+
+// Strana sa vise clanova: naslovi su manji i razmaci zbijeniji, da dva clana stanu na kamen.
+.pravilnik-text--multi {
+  gap: calc(var(--pravilnik-stone-px) * 12);
+
+  .pravilnik-text-title {
+    font-size: calc(var(--pravilnik-stone-px) * 36);
+  }
+}
+
+// Najduzi clanovi (preko ~450 znakova, npr. clan 35) su malo sitniji, da stanu na kamen.
+.pravilnik-text-body--long {
+  font-size: calc(var(--pravilnik-stone-px) * 25);
+}
+
 .pravilnik-page-number {
   position: absolute;
   left: 0;
@@ -284,7 +304,7 @@
 // ---------- Strelice na postolju ----------
 .pravilnik-arrow {
   position: absolute;
-  top: calc(var(--pravilnik-px) * 915);
+  top: calc(var(--pravilnik-px) * 955);
   width: calc(var(--pravilnik-px) * 92);
   height: calc(var(--pravilnik-px) * 77);
   padding: 0;
@@ -316,7 +336,7 @@
 .pravilnik-hand {
   position: absolute;
   left: calc(var(--pravilnik-px) * 1098);
-  top: calc(var(--pravilnik-px) * 668);
+  top: calc(var(--pravilnik-px) * 708);
   width: calc(var(--pravilnik-px) * 235);
   height: calc(var(--pravilnik-px) * 356);
   padding: 0;
@@ -412,7 +432,7 @@
 
   .pravilnik-canvas {
     width: calc(var(--pravilnik-px) * 390);
-    height: calc(var(--pravilnik-px) * 844);
+    height: calc(var(--pravilnik-px) * 874);
     margin-top: calc(var(--pravilnik-px) * -40);
   }
 
@@ -432,10 +452,9 @@
     display: none;
   }
 
+  // Na telefonu je na mestu duse 4 zid sa porukom pauka, pa se ona ne vidi.
   .pravilnik-dusa--4 {
-    left: calc(var(--pravilnik-px) * 317);
-    top: calc(var(--pravilnik-px) * 177);
-    width: calc(var(--pravilnik-px) * 86);
+    display: none;
   }
 
   .pravilnik-dusa--5 {
@@ -448,11 +467,11 @@
     --pravilnik-stone-px: calc(var(--pravilnik-px) * 355 / 514);
 
     left: calc(var(--pravilnik-px) * 18);
-    top: calc(var(--pravilnik-px) * 264);
+    top: calc(var(--pravilnik-px) * 294);
   }
 
   .pravilnik-arrow {
-    top: calc(var(--pravilnik-px) * 741);
+    top: calc(var(--pravilnik-px) * 771);
     width: calc(var(--pravilnik-px) * 55);
     height: calc(var(--pravilnik-px) * 46);
   }
@@ -471,7 +490,7 @@
 
   .pravilnik-hand {
     left: calc(var(--pravilnik-px) * 276);
-    top: calc(var(--pravilnik-px) * 655);
+    top: calc(var(--pravilnik-px) * 685);
     width: calc(var(--pravilnik-px) * 126);
     height: calc(var(--pravilnik-px) * 190);
   }
@@ -555,6 +574,296 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pravilnik-title-drop {
+    animation: none;
+  }
+}
+
+// ---------- Pauk na niti sa naslova i probijen zid sa porukom (PravilnikPauk.tsx) ----------
+// Spomenik, strelice i ruka su 40 px (telefon 30) nize nego u Figmi, da nit bude duza.
+// .pravilnik-spider stoji tacno ispod naslova, na mestu gde nit krece. Pauk je mreza 19 x 16
+// piksela; jedan njegov piksel je --pravilnik-spider-px. Nit je duga --pravilnik-spider-drop.
+// Zid sa porukom je pozicioniran u odnosu na isto mesto (--pravilnik-wall-x / -y).
+.pravilnik-spider {
+  --pravilnik-spider-px: calc(var(--pravilnik-px) * 5);
+  --pravilnik-spider-drop: calc(var(--pravilnik-px) * 240);
+  // Zid je slika 80 x 50 piksela; jedan njen piksel je 4 px dizajna (telefon 2.5).
+  --pravilnik-wall-x: calc(var(--pravilnik-px) * 70);
+  --pravilnik-wall-y: calc(var(--pravilnik-px) * 130);
+  --pravilnik-wall-width: calc(var(--pravilnik-px) * 320);
+  --pravilnik-spider-body: #{$color-black};
+  --pravilnik-spider-shine: #{$color-dark-gray};
+  --pravilnik-spider-eye: #{$color-green};
+
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--pravilnik-px) * 1040);
+  top: calc(var(--pravilnik-px) * 200);
+  width: 0;
+  height: 0;
+}
+
+// Nit i pauk se njisu zajedno, oko mesta gde je nit zakacena. Ugao postavlja PravilnikPauk.tsx
+// (klatno, pa i dok se pauk vuce rukom).
+.pravilnik-spider-swing {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--pravilnik-spider-px) * -9.5);
+  top: 0;
+  width: calc(var(--pravilnik-spider-px) * 19);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  visibility: hidden;
+}
+
+.pravilnik-spider--down .pravilnik-spider-swing {
+  visibility: visible;
+}
+
+// Nit je jedan piksel paukove mreze; pri spustanju raste u koracima.
+.pravilnik-spider-thread {
+  display: block;
+  width: var(--pravilnik-spider-px);
+  height: 0;
+  background: rgba($color-white, 0.6);
+  transition: height 1.6s steps(16, end);
+}
+
+.pravilnik-spider--down .pravilnik-spider-thread {
+  height: var(--pravilnik-spider-drop);
+}
+
+// Dok pauk nije dole (pre prvog spustanja i posle puzanja u rupu) nit je odmah skupljena, bez
+// animacije, pa sledece spustanje uvek krece sa naslova.
+.pravilnik-spider:not(.pravilnik-spider--down) .pravilnik-spider-thread {
+  transition: none;
+}
+
+// Pauk se hvata i vuce (misem ili prstom), pa touch-action: none (ne skroluje stranicu dok se vuce).
+.pravilnik-spider-button {
+  display: block;
+  width: calc(var(--pravilnik-spider-px) * 19);
+  height: calc(var(--pravilnik-spider-px) * 16);
+  // Nit ulazi u stomak (prvi red pauka je uzi od niti).
+  margin-top: calc(var(--pravilnik-spider-px) * -1);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pravilnik-spider-button--dragging {
+  cursor: grabbing;
+}
+
+.pravilnik-spider-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  // Crni pauk na tamnoj pozadini: svetao obod, da se vidi.
+  filter: drop-shadow(0 0 calc(var(--pravilnik-spider-px) * 0.6) rgba($color-white, 0.55));
+  pointer-events: none;
+}
+
+// ---------- Puzanje u rupu (posle njihanja koje je pokrenuo korisnik) ----------
+// Pauk se okrene glavom ka rupi, otpuzi do njene sredine (u koracima, noge "hodaju" tako sto se slika
+// naizmenicno ogleda) i nestane u njoj. Nit se za to vreme skupi nagore. Pomeraj i okret postavlja
+// PravilnikPauk.tsx (--pravilnik-crawl-x / -y / -rotate); trajanje je isto kao CRAWL_MS.
+.pravilnik-spider--crawl .pravilnik-spider-button {
+  animation: pravilnik-spider-crawl 1.8s steps(24, end) forwards;
+}
+
+@keyframes pravilnik-spider-crawl {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+  12% {
+    translate: 0 0;
+    rotate: var(--pravilnik-crawl-rotate);
+  }
+  80% {
+    translate: var(--pravilnik-crawl-x) var(--pravilnik-crawl-y);
+    rotate: var(--pravilnik-crawl-rotate);
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    translate: var(--pravilnik-crawl-x) var(--pravilnik-crawl-y);
+    rotate: var(--pravilnik-crawl-rotate);
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+.pravilnik-spider--crawl .pravilnik-spider-img {
+  animation: pravilnik-spider-legs 0.16s steps(1, end) infinite;
+}
+
+@keyframes pravilnik-spider-legs {
+  50% {
+    scale: -1 1;
+  }
+}
+
+// Nit ostaje gore: skupi se ka naslovu (scaleY, da se pauk u rasporedu ne pomeri).
+.pravilnik-spider--crawl .pravilnik-spider-thread {
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.9s steps(9, end) 0.2s;
+}
+
+// ---------- Rupa u zidu sa porukom ----------
+// Crna nazubljena rupa sa belim pukotinama okolo (zid-rupa.png, 80 x 50 piksela, bez cigli). U rupi
+// su poruka i dugme. Pojavi se kad se pauk prvi put uhvati za ivicu i ostaje; posle se na svako
+// hvatanje trzne.
+.pravilnik-wall {
+  position: absolute;
+  z-index: 0;
+  left: var(--pravilnik-wall-x);
+  top: var(--pravilnik-wall-y);
+  width: var(--pravilnik-wall-width);
+  aspect-ratio: 80 / 50;
+  visibility: hidden;
+}
+
+.pravilnik-wall--shown {
+  visibility: visible;
+}
+
+.pravilnik-wall-shake {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// Pojavljivanje: zid "pukne" iz tacke gde se pauk uhvatio (leva ivica), u nekoliko koraka.
+.pravilnik-wall--shown .pravilnik-wall-shake {
+  transform-origin: 0 60%;
+  animation: pravilnik-wall-open 0.4s steps(4, end);
+}
+
+@keyframes pravilnik-wall-open {
+  from {
+    scale: 0.2;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+// Pauk se uhvatio (zid je vec tu): kratak trzaj od po jedan piksel zida.
+.pravilnik-wall--shown .pravilnik-wall-shake--grabbed {
+  animation: pravilnik-wall-grabbed 0.3s steps(1, end);
+}
+
+@keyframes pravilnik-wall-grabbed {
+  0% {
+    translate: calc(var(--pravilnik-wall-width) / -80) 0;
+  }
+  33% {
+    translate: calc(var(--pravilnik-wall-width) / 80) 0;
+  }
+  66% {
+    translate: 0 calc(var(--pravilnik-wall-width) / -80);
+  }
+  100% {
+    translate: none;
+  }
+}
+
+.pravilnik-canvas .pravilnik-wall-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+// Mirni deo rupe (x 20-80%, y 26-74% slike): tekst i dugme su centrirani u njemu.
+.pravilnik-wall-hole {
+  position: absolute;
+  left: 20%;
+  top: 26%;
+  width: 60%;
+  height: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pravilnik-wall-width) * 6 / 320);
+  text-align: center;
+}
+
+.pravilnik-wall-text {
+  margin: 0;
+  color: $color-white;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--pravilnik-wall-width) * 22 / 320);
+  line-height: 1;
+}
+
+// Dugme u istom stilu kao ostala na sajtu (ljubicasto, zelena slova i ivica).
+.pravilnik-wall-link {
+  display: inline-block;
+  padding: calc(var(--pravilnik-wall-width) * 4 / 320) calc(var(--pravilnik-wall-width) * 12 / 320);
+  border: calc(var(--pravilnik-wall-width) / 80) solid $color-green;
+  background: $color-purple;
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--pravilnik-wall-width) * 22 / 320);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid $color-green;
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background: $color-dark-purple;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pravilnik-wall-link:hover {
+    background: $color-light-purple;
+    color: $color-light-green;
+  }
+}
+
+// Telefon i uspravni tablet: pauk visi ispod slova "R"; zid je desno od njega, iznad spomenika
+// (na mestu duse 4, koja se tu ne vidi).
+@media #{$mobile-layout} {
+  .pravilnik-spider {
+    --pravilnik-spider-px: calc(var(--pravilnik-px) * 2.2);
+    --pravilnik-spider-drop: calc(var(--pravilnik-px) * 90);
+    --pravilnik-wall-x: calc(var(--pravilnik-px) * 29);
+    --pravilnik-wall-y: calc(var(--pravilnik-px) * 46);
+    --pravilnik-wall-width: calc(var(--pravilnik-px) * 200);
+
+    left: calc(var(--pravilnik-px) * 128);
+    top: calc(var(--pravilnik-px) * 118);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pravilnik-spider-thread {
+    transition: none;
+  }
+
+  .pravilnik-wall--shown .pravilnik-wall-shake,
+  .pravilnik-wall--shown .pravilnik-wall-shake--grabbed,
+  .pravilnik-spider--crawl .pravilnik-spider-button,
+  .pravilnik-spider--crawl .pravilnik-spider-img {
     animation: none;
   }
 }

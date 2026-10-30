@@ -36,7 +36,7 @@ const QUESTIONS: string[] = [
   "Kako se donosi odluka o POBEDNIKU takmičenja?",
 ];
 const ANSWERS: string[] = [
-  "Takmicari mogu koristiti tehnologije po izboru, internet i bilo koju dodatnu literaturu, koja im moze pomoci tokom takmicenja.",
+  "Takmičari mogu koristiti tehnologije po izboru, internet i bilo koju dodatnu literaturu koja im može pomoći tokom takmičenja.",
   "Tim treba da ima tri ili četiri člana i svi učesnici moraju biti srednjoškolci iz Republike Srbije. Mogu biti različitih godišta i iz različitih škola.",
   "Svakom timu biće dodeljen stručni mentor koji će im pružati savete i sugestije, kako bi maksimalno iskoristili potencijal svojih ideja.",
   "Prijava se vrši putem sajta individualno ili timski gde će se od individualnih prijava naknadno formirati timovi. Nakon toga sledi onlajn IT test. Najbolje timove očekuju radionice, a domaći zadatak odlučuje o ulasku u finale.",

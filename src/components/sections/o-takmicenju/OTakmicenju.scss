@@ -67,13 +67,15 @@
     }
   }
 
+  // Siva povrsina rama je x 9-91%, y 7.5-88% slike; tekst zauzima veci deo (72% x 76%), da stane
+  // opis sa hzs.fonis.rs (~720 znakova), a da ne dodiruje ivice i sluz u uglovima.
   &__text-box {
     position: absolute;
-    top: 47%;
+    top: 47.75%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 68%;
-    height: 70%;
+    width: 72%;
+    height: 76%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -84,7 +86,7 @@
       // Isti font kao tekst u bocama (Pitanja).
       font-family: $font-accent;
       font-weight: $font-regular;
-      font-size: calc(var(--o-takmicenju-design-width) * 32 / 1440);
+      font-size: calc(var(--o-takmicenju-design-width) * 29 / 1440);
       line-height: 1.3;
       text-align: center;
       margin: 0;
@@ -337,14 +339,15 @@
       }
     }
 
+    // Siva povrsina mobilnog rama je x 12-92.5%, y 16-89.5% slike; tekst je centriran na nju.
     &__text-box {
-      width: 64%;
-      height: auto;
+      width: 74%;
+      height: 72%;
       overflow: hidden;
 
       position: absolute;
-      left: 50%;
-      top: 55%;
+      left: 52%;
+      top: 52.7%;
       transform: translate(-50%, -50%);
 
       display: flex;
@@ -352,7 +355,7 @@
       justify-content: center;
 
       p {
-        font-size: calc(var(--o-takmicenju-mobile-design-width) * 21 / 390);
+        font-size: calc(var(--o-takmicenju-mobile-design-width) * 19 / 390);
         line-height: 1.25;
         margin: 0;
       }

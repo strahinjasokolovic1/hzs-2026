@@ -14,29 +14,42 @@ import mobileSluzImg from '@/assets/o-takmicenju/mobile-sluz.png';
 import mobileTackiceAImg from '@/assets/o-takmicenju/mobile-tackice-a.png';
 import mobileTackiceBImg from '@/assets/o-takmicenju/mobile-tackice-b.png';
 
-// Tekst je podeljen na delove; kljucne reci svetle kao neon.
+// Tekst je podeljen na delove; kljucne reci svetle kao neon. Opis je skracen sa hzs.fonis.rs.
 const TEXT_PARTS: { text: string; keyword?: boolean }[] = [
-  { text: 'Hakaton je intenzivno ' },
-  { text: '24-časovno', keyword: true },
   {
     text:
-      ' timsko takmičenje u kom učesnici razvijaju inovativna softverska rešenja na zadatu temu. ' +
-      'Cilj je da timovi prođu kroz ceo proces – od početne ideje i dizajna, preko kodiranja, pa sve do ' +
-      'finalne prezentacije projekta pred stručnim žirijem. Takmičarima su tokom celog trajanja događaja obezbeđeni ',
+      'FONIS organizuje Hakaton za srednjoškolce na Fakultetu organizacionih nauka – jedinstveno takmičenje za ' +
+      'sve srednjoškolce iz Srbije koji žele da se oprobaju u programiranju i timskom radu. Timovi od tri do ' +
+      'četiri člana imaju ',
+  },
+  { text: '24 sata', keyword: true },
+  {
+    text:
+      ' da osmisle i izrade softversko rešenje na temu koju saznaju na početku takmičenja. Tehnologije biraju ' +
+      'sami, a tokom celog hakatona tu su im ',
   },
   { text: 'mentori', keyword: true },
-  { text: ', ' },
-  { text: 'hrana, osveženje i prostor za rad', keyword: true },
-  { text: '. Prijavi se sa svojim timom i osvoji ' },
+  {
+    text:
+      ' koji pomažu i odgovaraju na pitanja. Na kraju stručni žiri ocenjuje projekte i bira tri najbolja tima, ' +
+      'čiji članovi osvajaju ',
+  },
   { text: 'vredne nagrade', keyword: true },
-  { text: '!' },
+  { text: '. Dve nedelje pred hakaton održavaju se ' },
+  { text: 'pripremne radionice', keyword: true },
+  {
+    text:
+      ' iz front-end i back-end razvoja, Git-a i prezentacionih veština, koje su ujedno i deo selekcije. ' +
+      'Detaljnije informacije nalaze se u pravilniku.',
+  },
 ];
 const FULL_TEXT = TEXT_PARTS.map((part) => part.text).join('');
 // Indeks prvog slova svakog dela u celom tekstu.
 const PART_STARTS = TEXT_PARTS.map((_, index) => TEXT_PARTS.slice(0, index).reduce((sum, part) => sum + part.text.length, 0));
-// Kucanje: na svakih TYPE_MS ms se dodaje TYPE_CHARS slova (~165 slova u sekundi, ceo tekst za ~3 s).
+// Kucanje: na svakih TYPE_MS ms se dodaje TYPE_CHARS slova (~110 slova u sekundi; u browseru je ceo
+// tekst otkucan za ~7-9 s, jer se kratki tajmeri malo razvuku).
 const TYPE_MS = 18;
-const TYPE_CHARS = 3;
+const TYPE_CHARS = 2;
 
 // Kapljice sluzi ispod slova naslova. Mreza naslova: pixel je 18.6 px slike (1650 x 912),
 // pocetak mreze je (55, 337); kapljica se otkida iz reda 12, ispod donjeg reda slova.

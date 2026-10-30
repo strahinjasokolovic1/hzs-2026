@@ -71,6 +71,43 @@
   height: auto;
 }
 
+// Logo pokrovitelja: krug (22 piksela tanka) na sredini tecnosti, lagano pluta gore-dole i
+// naginje se, u pikselskim koracima. Logo je uspravan pravougaonik sa punom pozadinom, pa je
+// ceo unutar kruga iste boje (nista se ne sece).
+.partneri-sponsor-logo {
+  position: absolute;
+  left: calc(var(--partneri-tank-art-px) * 29);
+  top: calc(var(--partneri-tank-art-px) * 16);
+  width: calc(var(--partneri-tank-art-px) * 22);
+  height: calc(var(--partneri-tank-art-px) * 22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  // Boja pozadine samog logoa (#e7482a u pokrovitelj-logo.svg).
+  background: #e7482a;
+  box-shadow: 0 0 0 var(--partneri-tank-art-px) $color-black;
+  overflow: hidden;
+  pointer-events: none;
+  animation: partneri-sponsor-float 3.4s steps(8, end) infinite alternate;
+}
+
+.partneri-sponsor-logo-img {
+  display: block;
+  width: auto;
+  height: 82%;
+  image-rendering: auto;
+}
+
+@keyframes partneri-sponsor-float {
+  from {
+    transform: translateY(calc(var(--partneri-tank-art-px) * -2)) rotate(-4deg);
+  }
+  to {
+    transform: translateY(calc(var(--partneri-tank-art-px) * 2)) rotate(4deg);
+  }
+}
+
 // Tecnost u tanku (kolone 33-51, redovi 10-46 mreze tanka), mehurici izlaze na vrhu.
 .partneri-bubbles {
   position: absolute;
@@ -327,7 +364,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partneri-bubble {
+  .partneri-bubble,
+  .partneri-sponsor-logo {
     animation: none;
   }
 }

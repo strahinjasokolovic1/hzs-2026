@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import dusa1Img from '@/assets/pravilnik/dusa-1.png';
 import dusa2Img from '@/assets/pravilnik/dusa-2.png';
 import dusa3Img from '@/assets/pravilnik/dusa-3.png';
@@ -8,6 +8,7 @@ import spomenikImg from '@/assets/pravilnik/spomenik.png';
 import strelicaDesnaImg from '@/assets/pravilnik/strelica-desna.png';
 import strelicaLevaImg from '@/assets/pravilnik/strelica-leva.png';
 import './Pravilnik.scss';
+import PravilnikPauk from './PravilnikPauk';
 import { RULE_PAGES } from './pravilnikData';
 import { useSoulDrag } from './useSoulDrag';
 
@@ -26,6 +27,9 @@ const TITLE_DROPS = [
 // Duse (zelene mrlje) iz Figme; pozicija i velicina su u Pravilnik.scss (.pravilnik-dusa--<n>).
 // Na telefonu se vide samo duse 4 i 5.
 const SOULS = [dusa1Img, dusa2Img, dusa2Img, dusa1Img, dusa3Img];
+
+// Strane duze od ovoliko znakova imaju malo sitniji tekst (vidi .pravilnik-text-body--long).
+const LONG_PAGE_CHARS = 450;
 
 // Raspadanje teksta pri promeni strane: tekst prekriju kamene "kocke" (mreza 11 x 15),
 // pa se otkriju nasumicnim redom. Tekst se zameni kad su sve kocke na mestu.
@@ -49,6 +53,7 @@ const DUST_CELLS = Array.from({ length: DUST_COLUMNS * DUST_ROWS }, () => ({
 }));
 
 const Pravilnik = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   // Duse mogu da se prevuku bilo gde unutar platna (i dalje lebde).
   const souls = useSoulDrag(SOULS.length, canvasRef);
@@ -78,7 +83,7 @@ const Pravilnik = () => {
   const page = RULE_PAGES[shownPageIndex];
 
   return (
-    <section id="pravilnik" className="pravilnik">
+    <section id="pravilnik" className="pravilnik" ref={sectionRef}>
       <span className="pravilnik-fog pravilnik-fog--back" aria-hidden="true" />
 
       <div className="pravilnik-canvas" ref={canvasRef}>
@@ -92,6 +97,9 @@ const Pravilnik = () => {
             />
           ))}
         </span>
+
+        {/* Pauk visi sa naslova i nudi pravilnik (PDF) u oblacicu. */}
+        <PravilnikPauk sectionRef={sectionRef} />
 
         {SOULS.map((soul, index) => (
           <span
@@ -118,9 +126,16 @@ const Pravilnik = () => {
         >
           <img className="pravilnik-stone-img" src={spomenikImg} alt="" draggable={false} />
 
-          <div className="pravilnik-text" aria-live="polite">
-            <h3 className="pravilnik-text-title">{page.title}</h3>
-            <p className="pravilnik-text-body">{page.text}</p>
+          <div className={`pravilnik-text ${page.length > 1 ? 'pravilnik-text--multi' : ''}`} aria-live="polite">
+            {/* Na jednoj strani moze biti vise kratkih clanova, jedan ispod drugog. */}
+            {page.map((article, index) => (
+              <Fragment key={article.title}>
+                <h3 className={`pravilnik-text-title ${index > 0 ? 'pravilnik-text-title--next' : ''}`}>{article.title}</h3>
+                <p className={`pravilnik-text-body ${article.text.length > LONG_PAGE_CHARS ? 'pravilnik-text-body--long' : ''}`}>
+                  {article.text}
+                </p>
+              </Fragment>
+            ))}
             {isDusting && (
               <div className="pravilnik-dust" aria-hidden="true">
                 {DUST_CELLS.map((cell, index) => (

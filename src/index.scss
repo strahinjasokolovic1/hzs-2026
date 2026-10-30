@@ -38,6 +38,13 @@ html {
   background-color: $color-black;
 }
 
+/* Bez "odskakanja" stranice na kraju skrola (touchpad, telefon): inace se ispod footera (ili iznad
+   heroja) na trenutak vidi fiksna pozadina sare, kao prazna ljubicasta traka. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   overflow-x: clip;
   font-family: $font-body;

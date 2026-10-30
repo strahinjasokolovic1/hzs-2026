@@ -1,19 +1,484 @@
+// Visina ekrana: --app-svh (stabilna), ne --app-dvh: dvh se na telefonu menja dok traka za adresu
+// nestaje/pojavljuje se, pa bi sekcije menjale visinu i stranica bi "skakala" pri skrolovanju.
 // Skaliranje: vidi README -> "Skaliranje sekcija".
-// Desktop vrednost iz Figme (frame 1440): calc(var(--nagrade-design-width) * PX / 1440)
-// Mobile vrednost iz Figme (frame 390): calc(var(--nagrade-mobile-design-width) * PX / 390)
+// Sekcija je "platno" dizajna (desktop 1440 x 994, mobile 390 x 500) i elementi su na pozicijama iz Figme.
+// --nagrade-px je 1px iz Figme: desktop frame 1440, mobile frame 390.
+// Ostrvo sa grobovima ("scena") je na telefonu ista kao na desktopu, samo umanjena, pa ima svoju
+// jedinicu --nagrade-stage-px i sve pozicije u njoj su px iz desktop Figme.
 .nagrade {
-  --nagrade-design-width: min(100vw, calc(140.625 * var(--app-dvh)));
+  --nagrade-design-width: min(100vw, calc(140.625 * var(--app-svh)));
+  --nagrade-px: calc(var(--nagrade-design-width) / 1440);
+  --nagrade-stage-px: var(--nagrade-px);
+
+  width: 100%;
+  // Visina sekcije je visina platna (ne ceo ekran), da ne ostaje prazan prostor.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  image-rendering: pixelated;
 }
 
+.nagrade-canvas {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--nagrade-px) * 1440);
+  height: calc(var(--nagrade-px) * 994);
+
+  img {
+    position: absolute;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+// Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
+// Naslov je mreza 48 x 11 piksela (slova 8 redova, curke 3), pa je jedan piksel 12.5 px dizajna.
+.nagrade-title-wrap {
+  position: absolute;
+  left: calc(var(--nagrade-px) * 420);
+  top: calc(var(--nagrade-px) * 53);
+  width: calc(var(--nagrade-px) * 600);
+  aspect-ratio: 48 / 11;
+}
+
+.nagrade-canvas .nagrade-title {
+  position: static;
+  width: 100%;
+  height: auto;
+}
+
+// ---------- Scena: ostrvo, grobovi, svece (px iz desktop Figme) ----------
+// Scena je 30 px iznad Figme, da razmak od naslova do iznosa ne bude prevelik.
+.nagrade-stage {
+  position: absolute;
+  left: 0;
+  top: calc(var(--nagrade-px) * -30);
+  width: calc(var(--nagrade-stage-px) * 1440);
+  height: calc(var(--nagrade-stage-px) * 1024);
+  pointer-events: none;
+}
+
+.nagrade-canvas .nagrade-island {
+  left: calc(var(--nagrade-stage-px) * 346);
+  top: calc(var(--nagrade-stage-px) * 665);
+  width: calc(var(--nagrade-stage-px) * 752);
+}
+
+// Grob je dugme velicine vidljivog dela neaktivne slike (spomenik + postolje). Aktivna slika (sa
+// svetlom) je iste sirine i poravnata po dnu, pa svetlo izlazi iznad dugmeta.
+.nagrade-grave {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+
+  .nagrade-grave-img,
+  .nagrade-grave-light {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  &:focus-visible {
+    outline: calc(var(--nagrade-stage-px) * 4) dashed $color-green;
+    outline-offset: calc(var(--nagrade-stage-px) * 6);
+  }
+}
+
+// ---------- Da se vidi da su grobovi klikabilni ----------
+// Neupaljen grob blago svetli i pulsira (1 zeleno, 2 i 3 ljubicasto), kao kapsule u Radionicama,
+// i povremeno se trzne po jedan piksel. Svaki grob svojim ritmom.
+.nagrade-grave {
+  --nagrade-glow: #{$color-light-purple};
+  // Jedan piksel groba (grobovi su nacrtani u mrezi siroko 72 piksela).
+  --nagrade-grave-px: calc(var(--nagrade-stage-px) * 3.6);
+
+  transform-origin: 50% 100%;
+}
+
+.nagrade-grave:not(.nagrade-grave--active) {
+  animation: nagrade-grave-nudge var(--nagrade-nudge-duration) steps(1, end) var(--nagrade-nudge-delay) infinite;
+}
+
+.nagrade-canvas .nagrade-grave-img {
+  animation: nagrade-grave-glow var(--nagrade-glow-duration) steps(5, end) infinite alternate;
+}
+
+@keyframes nagrade-grave-glow {
+  from {
+    filter: drop-shadow(0 0 calc(var(--nagrade-stage-px) * 4) var(--nagrade-glow));
+  }
+  to {
+    filter: drop-shadow(0 0 calc(var(--nagrade-stage-px) * 20) var(--nagrade-glow));
+  }
+}
+
+// Vecinu ciklusa grob miruje, pa se na kraju kratko trzne (levo, desno, gore) uz mali nagib.
+@keyframes nagrade-grave-nudge {
+  0%,
+  95%,
+  100% {
+    translate: none;
+    rotate: none;
+  }
+  96% {
+    translate: var(--nagrade-grave-px) 0;
+    rotate: 1.5deg;
+  }
+  97% {
+    translate: calc(var(--nagrade-grave-px) * -1) 0;
+    rotate: -1.5deg;
+  }
+  98% {
+    translate: 0 calc(var(--nagrade-grave-px) * -1);
+    rotate: none;
+  }
+  99% {
+    translate: var(--nagrade-grave-px) 0;
+  }
+}
+
+// Mis preko groba: sjaj je najjaci i ne pulsira.
+@media (hover: hover) and (pointer: fine) {
+  .nagrade-grave:hover .nagrade-grave-img {
+    animation: none;
+    filter: drop-shadow(0 0 calc(var(--nagrade-stage-px) * 24) var(--nagrade-glow)) brightness(1.15);
+  }
+}
+
+// Spomenik 1 je ispred 2 i 3 (postolja se preklapaju).
+.nagrade-grave--1 {
+  --nagrade-light-idle: 7.3s;
+  --nagrade-amount-gap: 113;
+  --nagrade-glow: #{$color-green};
+  --nagrade-glow-duration: 2.6s;
+  --nagrade-nudge-duration: 7s;
+  --nagrade-nudge-delay: 1.5s;
+
+  z-index: 2;
+  left: calc(var(--nagrade-stage-px) * 573);
+  top: calc(var(--nagrade-stage-px) * 448.7);
+  width: calc(var(--nagrade-stage-px) * 290);
+  height: calc(var(--nagrade-stage-px) * 359.3);
+
+  .nagrade-amount {
+    font-size: calc(var(--nagrade-stage-px) * 66);
+  }
+}
+
+// Slike groba 2 imaju providan rub (neaktivna 9 px levo, aktivna 12 px desno), pa su malo sire od dugmeta.
+.nagrade-grave--2 {
+  --nagrade-light-idle: 9.1s;
+  --nagrade-amount-gap: 101;
+  --nagrade-glow-duration: 3.1s;
+  --nagrade-nudge-duration: 8.5s;
+  --nagrade-nudge-delay: 4s;
+
+  z-index: 1;
+  left: calc(var(--nagrade-stage-px) * 364);
+  top: calc(var(--nagrade-stage-px) * 452.3);
+  width: calc(var(--nagrade-stage-px) * 238.6);
+  height: calc(var(--nagrade-stage-px) * 293.7);
+
+  .nagrade-grave-img {
+    left: -1.148%;
+    width: 101.148%;
+  }
+
+  .nagrade-grave-light {
+    width: 101.423%;
+  }
+}
+
+.nagrade-grave--3 {
+  --nagrade-light-idle: 8.2s;
+  --nagrade-amount-gap: 96;
+  --nagrade-glow-duration: 2.8s;
+  --nagrade-nudge-duration: 9.5s;
+  --nagrade-nudge-delay: 6.5s;
+
+  z-index: 1;
+  left: calc(var(--nagrade-stage-px) * 845);
+  top: calc(var(--nagrade-stage-px) * 470.8);
+  width: calc(var(--nagrade-stage-px) * 224);
+  height: calc(var(--nagrade-stage-px) * 275.2);
+}
+
+.nagrade-grave--2,
+.nagrade-grave--3 {
+  .nagrade-amount {
+    // Iznosi ("70.000 din") su duzi od teksta iz Figme, pa su manji, da se ne preklapaju.
+    font-size: calc(var(--nagrade-stage-px) * 48);
+  }
+}
+
+// ---------- Svetlo i iznos (klik na grob) ----------
+// Svetlo se upali kao neonka: par trzaja, pa ostane upaljeno i povremeno kratko zatreperi.
+.nagrade-canvas .nagrade-grave-light {
+  opacity: 0;
+}
+
+.nagrade-grave--active .nagrade-grave-light {
+  opacity: 1;
+  animation:
+    nagrade-light-on 0.5s step-end,
+    nagrade-light-idle var(--nagrade-light-idle) step-end 0.5s infinite;
+}
+
+@keyframes nagrade-light-on {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes nagrade-light-idle {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.55;
+  }
+  95% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.55;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+// Iznos stoji malo iznad magle na vrhu svetla (odvojen od nje) i "otkuca" se kad se svetlo upali.
+.nagrade-amount {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--nagrade-stage-px) * var(--nagrade-amount-gap));
+  translate: -50% 0;
+  font-family: $font-accent;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: $color-green;
+  text-shadow: 0 0 calc(var(--nagrade-stage-px) * 12) rgba($color-green, 0.6);
+  visibility: hidden;
+}
+
+.nagrade-amount-unit {
+  font-size: 0.75em;
+}
+
+.nagrade-grave--active .nagrade-amount {
+  visibility: visible;
+  animation: nagrade-amount-type 0.36s steps(6, end) 0.3s backwards;
+}
+
+@keyframes nagrade-amount-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.nagrade-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// ---------- Svece (pored spomenika 1) ----------
+// Sveca je nacrtana u mrezi 32 x 32 piksela; plamen je redovi 6-17, telo 18-25 (od 56.25% visine).
+.nagrade-candle {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--nagrade-stage-px) * 609.5);
+  width: calc(var(--nagrade-stage-px) * 120);
+  aspect-ratio: 1;
+
+  img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.nagrade-candle--left {
+  left: calc(var(--nagrade-stage-px) * 539);
+}
+
+.nagrade-candle--right {
+  left: calc(var(--nagrade-stage-px) * 773);
+}
+
+.nagrade-candle .nagrade-candle-body,
+.nagrade-candle .nagrade-candle-flame,
+.nagrade-candle--lit .nagrade-candle-off {
+  visibility: hidden;
+}
+
+.nagrade-candle--lit .nagrade-candle-body,
+.nagrade-candle--lit .nagrade-candle-flame {
+  visibility: visible;
+}
+
+.nagrade-candle .nagrade-candle-body {
+  clip-path: inset(56.25% 0 0 0);
+}
+
+// Plamen treperi u pikselskim koracima: ogleda se oko fitilja (kolona 16) i malo izduzi.
+.nagrade-candle .nagrade-candle-flame {
+  clip-path: inset(0 0 43.75% 0);
+  transform-origin: 51.5625% 56.25%;
+}
+
+.nagrade-candle--lit .nagrade-candle-flame {
+  animation: nagrade-candle-flicker 0.8s step-end infinite;
+}
+
+.nagrade-candle--right.nagrade-candle--lit .nagrade-candle-flame {
+  animation-duration: 0.95s;
+  animation-delay: -0.4s;
+}
+
+@keyframes nagrade-candle-flicker {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scaleX(-1);
+  }
+  50% {
+    transform: scaleY(1.09);
+  }
+  75% {
+    transform: scale(-1, 1.04);
+  }
+}
+
+// ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844) ----------
+// Platno je krace od Figme (sadrzaj se zavrsava na ~550), da ne ostaje prazan prostor.
+// Scena je desktop scena umanjena na 51.4%, centrirana kao u mobilnoj Figmi.
 @media #{$mobile-layout} {
+  .nagrade {
+    --nagrade-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --nagrade-px: calc(var(--nagrade-mobile-design-width) / 390);
+    --nagrade-stage-px: calc(var(--nagrade-px) * 0.514);
+  }
+
+  // Naslov i scena su iznad mesta iz Figme (naslov je manji nego u Figmi, slova 36 px), da razmaci
+  // do O takmicenju, do iznosa i do Agende budu ~35-50 px, kao u ostalim sekcijama.
+  .nagrade-canvas {
+    width: calc(var(--nagrade-px) * 390);
+    height: calc(var(--nagrade-px) * 500);
+  }
+
+  .nagrade-title-wrap {
+    left: calc(var(--nagrade-px) * 87);
+    top: calc(var(--nagrade-px) * 35);
+    width: calc(var(--nagrade-px) * 216);
+  }
+
+  .nagrade-stage {
+    left: calc(var(--nagrade-px) * -175.1);
+    top: calc(var(--nagrade-px) * -28.6);
+  }
+}
+
+// Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama. Ogranicenje visinom ostaje
+// samo za uspravan tablet.
+@media #{$mobile} {
   .nagrade {
     --nagrade-mobile-design-width: 100vw;
   }
 }
 
-// Uspravan tablet: isti mobilni raspored, ogranicen visinom ekrana kao u ostalim sekcijama.
-@media #{$tablet-portrait} {
-  .nagrade {
-    --nagrade-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+// ---------- Kapljice sluzi ispod slova naslova (kao u ostalim sekcijama) ----------
+// Sloj lezi tacno preko slike naslova. Kapljice vecinu ciklusa nema, pa se pojavi ispod curke,
+// izduzi, otkine i padne nekoliko pixela (velicina kapljice = jedan pixel naslova).
+.nagrade-title-drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nagrade-title-drop {
+  position: absolute;
+  width: 2.083%;
+  height: 9.091%;
+  background: $color-dark-green;
+  opacity: 0;
+  transform-origin: top;
+  animation: nagrade-title-drop var(--nagrade-drop-duration) step-end var(--nagrade-drop-delay) infinite;
+}
+
+@keyframes nagrade-title-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  72% {
+    transform: scaleY(2);
+  }
+  78% {
+    transform: translateY(100%);
+  }
+  83% {
+    transform: translateY(200%);
+  }
+  88% {
+    transform: translateY(350%);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(500%);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(500%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nagrade-grave:not(.nagrade-grave--active),
+  .nagrade-canvas .nagrade-grave-img,
+  .nagrade-title-drop,
+  .nagrade-grave--active .nagrade-grave-light,
+  .nagrade-grave--active .nagrade-amount,
+  .nagrade-candle--lit .nagrade-candle-flame {
+    animation: none;
   }
 }

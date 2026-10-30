@@ -54,8 +54,14 @@ const Naslovna = () => {
           <img src={zombiOciImg} alt="" className="naslovna__zombi-sloj naslovna__zombi-sloj--oci" draggable={false} />
         </span>
 
+        {/* Dugme zatreperi belo zajedno sa naslovom (isti key, pa i na tap naslova krece ispocetka). */}
         <Link to="/prijava" className="naslovna__prijava">
-          <img src={dugmeImg} alt="Prijava" className="naslovna__prijava-img" />
+          <img
+            src={dugmeImg}
+            alt="Prijava"
+            className={`naslovna__prijava-img ${isTitleTapped ? 'naslovna__prijava-img--tap' : ''}`}
+            key={titleTaps}
+          />
         </Link>
       </div>
 

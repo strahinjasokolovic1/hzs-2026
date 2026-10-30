@@ -30,24 +30,27 @@
   }
 }
 
-// Traka: pozadina (1440 x 95) se ponavlja vodoravno kad je ekran siri od platna.
+// Header je uvek vidljiv, pa skrol do sekcije (linkovi u meniju) ostavlja mesto za traku.
+html {
+  scroll-padding-top: calc(min(100vw, calc(140.625 * var(--app-svh))) * 112 / 1440);
+}
+
+// Traka: crna pozadina sa izreckanim dnom (kao da se preliva), ponavlja se vodoravno preko celog
+// ekrana. "navbar pozadina-crna.png" je originalna pozadina bez ljubicastih tackica.
 .navbar-bar {
+  position: relative;
   width: 100%;
   // Uvecan header (Figma 95): traka 112, logo i linkovi ~35% veci, dugme ~20%.
   height: calc(var(--navbar-design-width) * 112 / 1440);
-  background: url('@/assets/navbar/navbar pozadina.png') left top / auto 100% repeat-x;
-  transition: transform 0.3s ease;
+  background: url('@/assets/navbar/navbar pozadina-crna.png') left top / auto 100% repeat-x;
 }
 
-.navbar--hidden .navbar-bar {
-  transform: translateY(-100%);
-}
-
+// Sadrzaj trake ide od ivice do ivice ekrana: logo je uz levu, Prijava uz desnu ivicu, a linkovi
+// su rasporedjeni izmedju. Velicine se skaliraju kao u sekcijama (--navbar-design-width).
 .navbar-content {
   position: relative;
-  width: var(--navbar-design-width);
+  width: 100%;
   height: 100%;
-  margin-inline: auto;
 }
 
 .navbar-logo {
@@ -57,10 +60,11 @@
   width: calc(var(--navbar-design-width) * 104 / 1440);
 }
 
+// Linkovi popunjavaju prostor od loga do dugmeta Prijava (razmak do dugmeta ~48 px dizajna).
 .navbar-links {
   position: absolute;
-  left: calc(var(--navbar-design-width) * 156 / 1440);
-  right: calc(var(--navbar-design-width) * 170 / 1440);
+  left: calc(var(--navbar-design-width) * 160 / 1440);
+  right: calc(var(--navbar-design-width) * 198 / 1440);
   top: 0;
   height: calc(var(--navbar-design-width) * 66 / 1440);
   display: flex;
@@ -88,13 +92,15 @@
   }
 }
 
+// Font prati sirinu ekrana (traka ide od ivice do ivice), da na sirokim ekranima linkovi ne budu
+// sitni i daleko jedan od drugog. Najvise 40 px dizajna, da i dalje stane u traku.
 .navbar-link {
-  font-size: calc(var(--navbar-design-width) * 30 / 1440);
+  font-size: min(calc(100vw * 30 / 1440), calc(var(--navbar-design-width) * 40 / 1440));
 }
 
 .navbar-prijava {
   position: absolute;
-  left: calc(var(--navbar-design-width) * 1290 / 1440);
+  right: calc(var(--navbar-design-width) * 26 / 1440);
   top: calc(var(--navbar-design-width) * 5 / 1440);
   width: calc(var(--navbar-design-width) * 124 / 1440);
   line-height: 0;
@@ -130,15 +136,24 @@
 }
 
 @media #{$mobile-layout} {
-  // Zatvoren meni je samo burger dugme preko heroja, bez trake.
+  html {
+    scroll-padding-top: 0;
+  }
+
+  // Zatvoren meni je samo burger dugme (uvek vidljivo), bez trake.
   .navbar-bar {
     height: calc(var(--navbar-mobile-design-width) * 72 / 390);
     background: none;
     pointer-events: none;
   }
 
+  .navbar-drops {
+    display: none;
+  }
+
   .navbar-content {
     width: var(--navbar-mobile-design-width);
+    margin-inline: auto;
   }
 
   .navbar-logo,
@@ -287,13 +302,66 @@
   }
 }
 
+// ---------- Kapljice koje se otkidaju sa donje ivice trake (desktop) ----------
+// Kapljica je jedan piksel pozadine (16 od 380 px slike, po visini trake). Vecinu ciklusa je nema,
+// pa se pojavi na dnu trake, izduzi, otkine i padne nekoliko piksela, kao kapljice naslova.
+.navbar-drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.navbar-drop {
+  position: absolute;
+  top: calc(100% - var(--navbar-design-width) * 112 / 1440 * 32 / 380);
+  width: calc(var(--navbar-design-width) * 112 / 1440 * 16 / 380);
+  height: calc(var(--navbar-design-width) * 112 / 1440 * 16 / 380);
+  background: $color-black;
+  opacity: 0;
+  transform-origin: top;
+  animation: navbar-drop var(--navbar-drop-duration) step-end var(--navbar-drop-delay) infinite;
+}
+
+@keyframes navbar-drop {
+  0%,
+  62% {
+    opacity: 0;
+    transform: none;
+  }
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(2);
+  }
+  76% {
+    transform: scaleY(3);
+  }
+  80% {
+    transform: translateY(200%);
+  }
+  85% {
+    transform: translateY(350%);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(550%);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(550%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .navbar-bar,
   .navbar-menu {
     transition: none;
   }
 
-  .navbar-burger-znak {
+  .navbar-burger-znak,
+  .navbar-drop {
     animation: none;
   }
 }

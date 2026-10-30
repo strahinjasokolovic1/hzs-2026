@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SECTION_ROUTES } from '@/routes/sectionRoutes';
 import './Navbar.scss';
@@ -22,13 +22,27 @@ const LABEL_OVERRIDES: Partial<Record<string, string>> = {
   tim: 'Organizacioni tim',
 };
 
-// Ispod ovoliko px od vrha header je uvek vidljiv.
-const SHOW_ALWAYS_SCROLL_Y = 10;
+// Kapljice koje se otkidaju sa donje ivice trake (desktop), u % sirine ekrana, svaka svojim ritmom.
+const BAR_DROPS = [
+  { left: 3.5, duration: 5.4, delay: 1.1 },
+  { left: 10.2, duration: 6.8, delay: 3.9 },
+  { left: 18.7, duration: 4.9, delay: 0.3 },
+  { left: 25.1, duration: 7.2, delay: 5.2 },
+  { left: 33.6, duration: 5.9, delay: 2.4 },
+  { left: 41.3, duration: 6.3, delay: 4.6 },
+  { left: 48.9, duration: 5.1, delay: 1.8 },
+  { left: 56.4, duration: 7.5, delay: 0.7 },
+  { left: 63.8, duration: 5.6, delay: 3.3 },
+  { left: 71.2, duration: 6.6, delay: 5.8 },
+  { left: 78.5, duration: 4.7, delay: 2.9 },
+  { left: 85.9, duration: 6.1, delay: 0.1 },
+  { left: 92.4, duration: 5.3, delay: 4.2 },
+  { left: 97.6, duration: 7, delay: 2 },
+];
 
 const Navbar = () => {
   const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   // Burger prvo zatreperi invertovanim bojama, kao upozorenje, pa se meni otvori (meni bi ga inace odmah prekrio).
   const [isBurgerBlinking, setIsBurgerBlinking] = useState(false);
 
@@ -40,26 +54,6 @@ const Navbar = () => {
     }
     setIsBurgerBlinking(true);
   };
-
-  // Skrol na dole sakriva header, skrol na gore ga vraca.
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-
-      if (scrollY < SHOW_ALWAYS_SCROLL_Y) {
-        setIsHidden(false);
-      } else if (scrollY !== lastScrollY) {
-        setIsHidden(scrollY > lastScrollY);
-      }
-
-      lastScrollY = scrollY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Dok je meni otvoren stranica ispod se ne skroluje, a Escape ga zatvara.
   useEffect(() => {
@@ -95,17 +89,19 @@ const Navbar = () => {
     }
   };
 
-  const navbarClassName = [
-    'navbar',
-    isHidden && !isMenuOpen && 'navbar--hidden',
-    isMenuOpen && 'navbar--open',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <nav id="navbar" className={navbarClassName}>
+    <nav id="navbar" className={`navbar ${isMenuOpen ? 'navbar--open' : ''}`}>
       <div className="navbar-bar">
+        <span className="navbar-drops" aria-hidden="true">
+          {BAR_DROPS.map((drop, index) => (
+            <span
+              className="navbar-drop"
+              key={index}
+              style={{ left: `${drop.left}%`, '--navbar-drop-duration': `${drop.duration}s`, '--navbar-drop-delay': `${drop.delay}s` } as CSSProperties}
+            />
+          ))}
+        </span>
+
         <div className="navbar-content">
           <Link
             to="/"

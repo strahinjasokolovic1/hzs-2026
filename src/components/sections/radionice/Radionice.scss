@@ -21,9 +21,9 @@
   position: relative;
   flex-shrink: 0;
   width: calc(var(--radionice-px) * 1440);
-  // Zatvoreno: platno se zavrsava ispod plocica (dno 680). Prozor (top 240, visina 781) treba
+  // Zatvoreno: platno se zavrsava ispod plocica (dno 570). Prozor (top 240, visina 781) treba
   // celu visinu frame-a, pa se platno produzi tek kad se radionica otvori.
-  height: calc(var(--radionice-px) * 698);
+  height: calc(var(--radionice-px) * 588);
   // Produzavanje/skracivanje platna je glatko, da se sekcije ispod (Pitanja) ne pomere naglo.
   // Pri otvaranju krece odmah na klik (dok kapsula puca), pri zatvaranju kad se prozor uvuce.
   transition: height 0.41s ease-in-out;
@@ -61,11 +61,12 @@
 // Cela radionica (kapsula + plocica) je jedno dugme; kapsula je gore, plocica ispod.
 // Radionice su uvecane u odnosu na Figmu (20% na desktopu, 12% na telefonu): sve unutar radionice
 // je u --radionice-item-px, a pozicije na platnu su u --radionice-px.
+// Mreza je 110 px iznad Figme (380), jer je razmak od naslova do kapsula bio ~230 px (sada ~55).
 .radionice-item {
   --radionice-item-px: calc(var(--radionice-px) * 1.2);
 
   position: absolute;
-  top: calc(var(--radionice-px) * 380);
+  top: calc(var(--radionice-px) * 270);
   width: calc(var(--radionice-item-px) * 232);
   height: calc(var(--radionice-item-px) * 250);
 }
@@ -735,11 +736,12 @@
     font-size: calc(var(--radionice-item-px) * 19.5);
   }
 
-  // Na telefonu je prozor uvecan (370 umesto 311 px iz dizajna), zajedno sa celim sadrzajem.
+  // Na telefonu je prozor uvecan (362 umesto 311 px iz dizajna, ~14 px do ivica), zajedno sa
+  // celim sadrzajem, i centriran po sirini platna. Ako je visi od ekrana, stranica se skroluje.
   .radionice-modal {
-    --radionice-modal-px: calc(var(--radionice-px) * 370 / 311);
+    --radionice-modal-px: calc(var(--radionice-px) * 362 / 311);
 
-    left: calc(var(--radionice-px) * 10);
+    left: calc((var(--radionice-px) * 390 - var(--radionice-modal-px) * 311) / 2);
     top: calc(var(--radionice-px) * 128);
     width: calc(var(--radionice-modal-px) * 311);
     height: calc(var(--radionice-modal-px) * 467);

@@ -170,6 +170,22 @@
   pointer-events: none;
 }
 
+// Strelica se posvetli kad je mis preko nje (ili fokus sa tastature) i potamni dok je pritisnuta.
+// Sjaj oko strelice se ne bi video (clip-path dugmeta sece sve van strelice), pa je samo svetlija.
+@media (hover: hover) and (pointer: fine) {
+  .tim-arrow:hover .tim-arrow-img {
+    filter: brightness(1.6) saturate(1.2);
+  }
+}
+
+.tim-arrow:focus-visible .tim-arrow-img {
+  filter: brightness(1.6) saturate(1.2);
+}
+
+.tim-arrow:active .tim-arrow-img {
+  filter: brightness(0.8);
+}
+
 // TV "sneg" pri promeni tima: pixel sum (4 px dizajna po tacki) preko ekrana TV-a i rama.
 // Sum skace po nasumicnim pozicijama (steps), a preko njega prolazi svetla linija kao na starom TV-u.
 .tim-static {
@@ -307,7 +323,7 @@
 
   .tim-canvas {
     width: calc(var(--tim-px) * 390);
-    height: calc(var(--tim-px) * 809);
+    height: calc(var(--tim-px) * 783);
     margin-top: 0;
   }
 
@@ -322,8 +338,9 @@
     width: calc(var(--tim-px) * 390);
   }
 
+  // Naziv tima je ~17 px ispod vidljivog dna rama (u Figmi 782, pa je razmak bio preveliki).
   .tim-team-name {
-    top: calc(var(--tim-px) * 782);
+    top: calc(var(--tim-px) * 756);
     font-size: calc(var(--tim-px) * 23.7);
   }
 

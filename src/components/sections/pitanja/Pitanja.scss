@@ -57,7 +57,9 @@
 .pitanja-marquee-container {
   width: 100%;
   // Dole bez razmaka: kutija boce je vec ~47 px visa od crteza (mesto za razbijenu bocu).
-  padding-top: calc(var(--pitanja-design-width) * 45 / 1440);
+  // Gore je traka podignuta, jer i slika boce ima providan vrh (razmak od naslova je bio ~185 px).
+  // Uvecana (razbijena) boca i dalje staje u traku.
+  margin-top: calc(var(--pitanja-design-width) * -40 / 1440);
   overflow: hidden;
   display: flex;
   // Traka se prevlaci misem/prstom; vertikalni skrol stranice i dalje radi.
@@ -88,6 +90,17 @@
   flex-shrink: 0;
 }
 
+// Boce u traci se ne tresu istovremeno: svaka treca ima isti ritam (vidi PitanjeBoca.scss).
+.pitanja-marquee-item:nth-child(3n + 2) .pitanje-boca {
+  --pitanje-boca-nudge-duration: 8.3s;
+  --pitanje-boca-nudge-delay: -3s;
+}
+
+.pitanja-marquee-item:nth-child(3n) .pitanje-boca {
+  --pitanje-boca-nudge-duration: 9.4s;
+  --pitanje-boca-nudge-delay: -5.5s;
+}
+
 .pitanja-mobile-slider {
   display: none;
 }
@@ -99,7 +112,8 @@
     padding-top: calc(var(--pitanja-mobile-design-width) * 40 / 390);
     // Dole bez razmaka: strelice imaju providan rub, a naslov Tima prazan prostor iznad slova.
     padding-bottom: 0;
-    gap: calc(var(--pitanja-mobile-design-width) * 28 / 390);
+    // Mali razmak: slika boce ima providan vrh, pa je razmak od naslova do boce i ovako ~40 px.
+    gap: calc(var(--pitanja-mobile-design-width) * 8 / 390);
   }
 
   .pitanja-title-container {
@@ -194,6 +208,27 @@
       calc(var(--pitanja-mobile-design-width) * 4 / 390),
       calc(var(--pitanja-mobile-design-width) * 5 / 390)
     );
+  }
+
+  // Isto kao strelice u Timu: strelica se posvetli kad je mis preko nje (ili fokus sa tastature)
+  // i potamni dok je pritisnuta.
+  .pitanja-arrow-btn:focus-visible .pitanja-arrow-img {
+    filter: brightness(1.6) saturate(1.2);
+  }
+
+  .pitanja-arrow-btn:active .pitanja-arrow-img {
+    filter: brightness(0.8);
+  }
+}
+
+// Strelice postoje samo u mobilnom rasporedu (telefon, uspravan tablet), pa je ovde dovoljan uslov za mis.
+@media (hover: hover) and (pointer: fine) {
+  .pitanja-arrow-btn:hover .pitanja-arrow-img {
+    filter: brightness(1.6) saturate(1.2);
+  }
+
+  .pitanja-arrow-btn:hover:active .pitanja-arrow-img {
+    filter: brightness(0.8);
   }
 }
 
