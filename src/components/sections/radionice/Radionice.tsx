@@ -179,17 +179,13 @@ const Radionice = () => {
   const active = activeIndex !== null ? WORKSHOPS[activeIndex] : null;
   const isModalShown = phase === 'open' || phase === 'closing';
 
-  // Dok je prozor otvoren stranica se ne skroluje. Bez scrollbar-gutter: on menja 100vw,
-  // pa bi se cela stranica (platna u vw) smanjila i prozor ne bi ostao na sredini.
+  // Dok je prozor otvoren stranica se i dalje skroluje (prozor je deo stranice, ne fiksan sloj).
   useEffect(() => {
     if (!isModalShown) return;
     const root = document.documentElement;
-    const { overflow } = root.style;
-    root.style.overflow = 'hidden';
     // Navbar sakriva burger dugme dok je prozor otvoren (vidi Navbar.scss).
     root.dataset.radioniceModal = 'open';
     return () => {
-      root.style.overflow = overflow;
       delete root.dataset.radioniceModal;
     };
   }, [isModalShown]);
