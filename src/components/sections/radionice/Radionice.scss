@@ -613,6 +613,11 @@
   }
 }
 
+// Silueta "nepoznat predavac" je pixel art (48 x 43), pa se uvecava bez zamucivanja.
+.radionice-modal-photo--unknown img {
+  image-rendering: pixelated;
+}
+
 // Ime i tema: VT323 kao ostali tekst na sajtu; blok je levo od dugmeta X (ne ide ispod njega).
 .radionice-modal-lecturer {
   position: absolute;

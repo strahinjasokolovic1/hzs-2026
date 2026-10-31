@@ -92,7 +92,7 @@ export const submitApplication = async (
   let response: Response;
 
   try {
-    response = await fetch(`${supabaseUrl}/functions/v1/submit-application`, {
+    response = await fetch(`${supabaseUrl}/functions/v1/hzs-submit-application`, {
       method: 'POST',
       headers: {
         apikey: supabasePublishableKey,
@@ -163,6 +163,6 @@ export const submitApplication = async (
     return { ok: false, field: body.field, message: '' };
   }
 
-  console.error('submit-application failed', response.status, body.error);
+  console.error('hzs-submit-application failed', response.status, body.error);
   return { ok: false, field: null, message: GENERIC_ERROR };
 };

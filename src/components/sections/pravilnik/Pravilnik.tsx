@@ -1,15 +1,13 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useRef, useState, type CSSProperties } from 'react';
 import dusa1Img from '@/assets/pravilnik/dusa-1.png';
 import dusa2Img from '@/assets/pravilnik/dusa-2.png';
 import dusa3Img from '@/assets/pravilnik/dusa-3.png';
+import logoGravuraImg from '@/assets/pravilnik/logo-gravura.png';
 import naslovImg from '@/assets/pravilnik/naslov.png';
 import rukaImg from '@/assets/pravilnik/ruka.png';
 import spomenikImg from '@/assets/pravilnik/spomenik.png';
-import strelicaDesnaImg from '@/assets/pravilnik/strelica-desna.png';
-import strelicaLevaImg from '@/assets/pravilnik/strelica-leva.png';
 import './Pravilnik.scss';
 import PravilnikPauk from './PravilnikPauk';
-import { RULE_PAGES } from './pravilnikData';
 import { useSoulDrag } from './useSoulDrag';
 
 // Kapljice ispod slova naslova (u % slike naslova 651 x 152), svaka svojim ritmom.
@@ -28,59 +26,31 @@ const TITLE_DROPS = [
 // Na telefonu se vide samo duse 4 i 5.
 const SOULS = [dusa1Img, dusa2Img, dusa2Img, dusa1Img, dusa3Img];
 
-// Strane duze od ovoliko znakova imaju malo sitniji tekst (vidi .pravilnik-text-body--long).
-const LONG_PAGE_CHARS = 450;
+// Ceo pravilnik je PDF u public/; dugme na spomeniku ga otvara u pregledu na sajtu.
+// Novi pravilnik jos nije gotov: dok je null, na spomeniku pise "Pravilnik uskoro" (bez linka).
+// Kad stigne: PDF u public/pravilnik.pdf i ovde '/pravilnik.pdf'.
+const PRAVILNIK_PDF_URL: string | null = null;
 
-// Raspadanje teksta pri promeni strane: tekst prekriju kamene "kocke" (mreza 11 x 15),
-// pa se otkriju nasumicnim redom. Tekst se zameni kad su sve kocke na mestu.
-const DUST_COLUMNS = 11;
-const DUST_ROWS = 15;
-const DUST_SWAP_MS = 200;
-// Posle ovoliko ms su sve kocke nestale, pa se mreza uklanja iz DOM-a.
-const DUST_DONE_MS = 420;
-
-const createRandom = (seed: number) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return (seed - 1) / 2147483646;
+// Pregled (react-pdf + pdf.js) se ucitava tek kad zatreba, da ne uvecava pocetno ucitavanje sajta.
+// Kad se mis/prst priblizi dugmetu, kod i PDF krenu da se ucitavaju unapred, pa se pregled otvori brze.
+// Dok PDF-a nema (null), pregled se uopste ne pakuje u build (nema pdf.js ni workera u dist/).
+const loadPravilnikPdf = () => (PRAVILNIK_PDF_URL ? import('./PravilnikPdf') : Promise.reject(new Error('Nema pravilnika')));
+const PravilnikPdf = lazy(loadPravilnikPdf);
+let isPdfPrefetched = false;
+const prefetchPdf = (url: string) => {
+  if (isPdfPrefetched) return;
+  isPdfPrefetched = true;
+  void loadPravilnikPdf();
+  void fetch(url).catch(() => {});
 };
-
-const random = createRandom(404);
-const DUST_CELLS = Array.from({ length: DUST_COLUMNS * DUST_ROWS }, () => ({
-  // Kocka se pojavi u prvih 180 ms, a nestane izmedju 220 i 380 ms.
-  cover: Math.round(20 + random() * 160),
-  uncover: Math.round(220 + random() * 160),
-  dark: random() < 0.3,
-}));
 
 const Pravilnik = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   // Duse mogu da se prevuku bilo gde unutar platna (i dalje lebde).
   const souls = useSoulDrag(SOULS.length, canvasRef);
-  const [pageIndex, setPageIndex] = useState<number>(0);
-  const [shownPageIndex, setShownPageIndex] = useState<number>(0);
-  // Broj promena strane: menja key, pa se tresenje i raspadanje pokrenu iznova.
-  const [changeCount, setChangeCount] = useState<number>(0);
   const [grabCount, setGrabCount] = useState<number>(0);
-  const [isDusting, setIsDusting] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (changeCount === 0) return;
-    const swapId = window.setTimeout(() => setShownPageIndex(pageIndex), DUST_SWAP_MS);
-    const doneId = window.setTimeout(() => setIsDusting(false), DUST_DONE_MS);
-    return () => {
-      window.clearTimeout(swapId);
-      window.clearTimeout(doneId);
-    };
-  }, [pageIndex, changeCount]);
-
-  const showPage = (step: number) => {
-    setPageIndex((prev) => (prev + step + RULE_PAGES.length) % RULE_PAGES.length);
-    setChangeCount((prev) => prev + 1);
-    setIsDusting(true);
-  };
-
-  const page = RULE_PAGES[shownPageIndex];
+  const [isPdfOpen, setIsPdfOpen] = useState<boolean>(false);
 
   return (
     <section id="pravilnik" className="pravilnik" ref={sectionRef}>
@@ -98,7 +68,7 @@ const Pravilnik = () => {
           ))}
         </span>
 
-        {/* Pauk visi sa naslova i nudi pravilnik (PDF) u oblacicu. */}
+        {/* Pauk visi sa naslova; klik na njega je Spider-Man easter egg (pusti temu). */}
         <PravilnikPauk sectionRef={sectionRef} />
 
         {SOULS.map((soul, index) => (
@@ -120,51 +90,32 @@ const Pravilnik = () => {
           </span>
         ))}
 
-        <div
-          className={`pravilnik-stone ${changeCount > 0 ? 'pravilnik-stone--shake' : ''}`}
-          key={`stone-${changeCount}`}
-        >
+        <div className="pravilnik-stone">
           <img className="pravilnik-stone-img" src={spomenikImg} alt="" draggable={false} />
-
-          <div className={`pravilnik-text ${page.length > 1 ? 'pravilnik-text--multi' : ''}`} aria-live="polite">
-            {/* Na jednoj strani moze biti vise kratkih clanova, jedan ispod drugog. */}
-            {page.map((article, index) => (
-              <Fragment key={article.title}>
-                <h3 className={`pravilnik-text-title ${index > 0 ? 'pravilnik-text-title--next' : ''}`}>{article.title}</h3>
-                <p className={`pravilnik-text-body ${article.text.length > LONG_PAGE_CHARS ? 'pravilnik-text-body--long' : ''}`}>
-                  {article.text}
-                </p>
-              </Fragment>
-            ))}
-            {isDusting && (
-              <div className="pravilnik-dust" aria-hidden="true">
-                {DUST_CELLS.map((cell, index) => (
-                  <span
-                    className={`pravilnik-dust-cell ${cell.dark ? 'pravilnik-dust-cell--dark' : ''}`}
-                    style={
-                      {
-                        '--pravilnik-dust-cover': `${cell.cover}ms`,
-                        '--pravilnik-dust-uncover': `${cell.uncover}ms`,
-                      } as CSSProperties
-                    }
-                    key={index}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-
-          <p className="pravilnik-page-number">
-            {pageIndex + 1} / {RULE_PAGES.length}
-          </p>
+          {/* Logo uklesan u sredinu kamena (u sivoj boji kamena), ispod njega dugme za PDF. */}
+          <img className="pravilnik-stone-logo" src={logoGravuraImg} alt="" draggable={false} />
+          {PRAVILNIK_PDF_URL ? (
+            // Link ostaje pravi (otvara PDF u novom tabu na srednji klik / bez JS), a obican klik otvara pregled.
+            <a
+              className="pravilnik-stone-link"
+              href={PRAVILNIK_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onPointerEnter={() => prefetchPdf(PRAVILNIK_PDF_URL)}
+              onFocus={() => prefetchPdf(PRAVILNIK_PDF_URL)}
+              onTouchStart={() => prefetchPdf(PRAVILNIK_PDF_URL)}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                setIsPdfOpen(true);
+              }}
+            >
+              Pravilnik (PDF)
+            </a>
+          ) : (
+            <span className="pravilnik-stone-link pravilnik-stone-link--soon">Pravilnik uskoro</span>
+          )}
         </div>
-
-        <button type="button" className="pravilnik-arrow pravilnik-arrow--left" onClick={() => showPage(-1)} aria-label="Prethodna strana">
-          <img className="pravilnik-arrow-img" src={strelicaLevaImg} alt="" draggable={false} />
-        </button>
-        <button type="button" className="pravilnik-arrow pravilnik-arrow--right" onClick={() => showPage(1)} aria-label="Sledeća strana">
-          <img className="pravilnik-arrow-img" src={strelicaDesnaImg} alt="" draggable={false} />
-        </button>
 
         <button
           type="button"
@@ -182,6 +133,12 @@ const Pravilnik = () => {
       </div>
 
       <span className="pravilnik-fog pravilnik-fog--front" aria-hidden="true" />
+
+      {isPdfOpen && PRAVILNIK_PDF_URL && (
+        <Suspense fallback={null}>
+          <PravilnikPdf url={PRAVILNIK_PDF_URL} onClose={() => setIsPdfOpen(false)} />
+        </Suspense>
+      )}
     </section>
   );
 };

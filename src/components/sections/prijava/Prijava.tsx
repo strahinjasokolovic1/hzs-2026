@@ -1243,7 +1243,6 @@ const Prijava = () => {
         {page === 'done' && (
           <div className="prijava-done" role="status">
             <h2 className="prijava-done-title">Prijava je poslata!</h2>
-            <p className="prijava-done-text">Potvrda je poslata na email adrese iz prijave.</p>
             <a className="prijava-button" href="#/">
               Nazad na početnu
             </a>

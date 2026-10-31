@@ -12,6 +12,7 @@ import kapsula4Img from '@/assets/radionice/kapsula-4-osnova.png';
 import kapsula4MrljeImg from '@/assets/radionice/kapsula-4-mrlje.png';
 import kapsula4NapuklaImg from '@/assets/radionice/kapsula-4-napukla.png';
 import naslovImg from '@/assets/radionice/naslov.png';
+import predavacNepoznatImg from '@/assets/radionice/predavac-nepoznat.png';
 import plocica1Img from '@/assets/radionice/plocica-1.png';
 import plocica2Img from '@/assets/radionice/plocica-2.png';
 import plocica3Img from '@/assets/radionice/plocica-3.png';
@@ -178,12 +179,17 @@ const Radionice = () => {
   const active = activeIndex !== null ? WORKSHOPS[activeIndex] : null;
   const isModalShown = phase === 'open' || phase === 'closing';
 
-  // Navbar sakriva burger dugme dok je prozor otvoren (vidi Navbar.scss).
+  // Dok je prozor otvoren stranica se ne skroluje. Bez scrollbar-gutter: on menja 100vw,
+  // pa bi se cela stranica (platna u vw) smanjila i prozor ne bi ostao na sredini.
   useEffect(() => {
     if (!isModalShown) return;
     const root = document.documentElement;
+    const { overflow } = root.style;
+    root.style.overflow = 'hidden';
+    // Navbar sakriva burger dugme dok je prozor otvoren (vidi Navbar.scss).
     root.dataset.radioniceModal = 'open';
     return () => {
+      root.style.overflow = overflow;
       delete root.dataset.radioniceModal;
     };
   }, [isModalShown]);
@@ -274,8 +280,8 @@ const Radionice = () => {
               <h3 className="radionice-modal-title" id="radionice-modal-title">
                 {active.title}
               </h3>
-              <span className="radionice-modal-photo">
-                <img src={active.photo} alt={active.lecturer} draggable={false} />
+              <span className={`radionice-modal-photo ${active.photo ? '' : 'radionice-modal-photo--unknown'}`}>
+                <img src={active.photo ?? predavacNepoznatImg} alt={active.photo ? active.lecturer : 'Predavač još nije objavljen'} draggable={false} />
               </span>
               <p className="radionice-modal-lecturer">
                 <span>{active.lecturer}</span>

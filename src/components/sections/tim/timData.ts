@@ -1,13 +1,17 @@
-import koordinatorTimaKoordinatoraImg from '@/assets/tim/koordinator-tim-koordinatora.jpg';
-import timKoordinatoraImg from '@/assets/tim/tim-koordinatora.jpg';
-import koordinatorInformacioneTehnologijeImg from '@/assets/tim/koordinator-informacione-tehnologije.jpg';
-import timInformacioneTehnologijeImg from '@/assets/tim/tim-informacione-tehnologije.jpg';
-import koordinatorLjudskiResursiImg from '@/assets/tim/koordinator-ljudski-resursi.jpg';
-import timLjudskiResursiImg from '@/assets/tim/tim-ljudski-resursi.jpg';
-import koordinatorDizajnImg from '@/assets/tim/koordinator-dizajn.jpg';
-import timDizajnImg from '@/assets/tim/tim-dizajn.jpg';
-import koordinatorOdnosiSaKompanijamaImg from '@/assets/tim/koordinator-odnosi-sa-kompanijama.jpg';
-import timOdnosiSaKompanijamaImg from '@/assets/tim/tim-odnosi-sa-kompanijama.jpg';
+import koordinatorTimaKoordinatoraImg from '@/assets/tim/koordinator-tim-koordinatora.webp';
+import timKoordinatoraImg from '@/assets/tim/tim-koordinatora.webp';
+import koordinatorInformacioneTehnologijeImg from '@/assets/tim/koordinator-informacione-tehnologije.webp';
+import timInformacioneTehnologijeImg from '@/assets/tim/tim-informacione-tehnologije.webp';
+import koordinatorLjudskiResursiImg from '@/assets/tim/koordinator-ljudski-resursi.webp';
+import timLjudskiResursiImg from '@/assets/tim/tim-ljudski-resursi.webp';
+import koordinatorDizajnImg from '@/assets/tim/koordinator-dizajn.webp';
+import timDizajnImg from '@/assets/tim/tim-dizajn.webp';
+import koordinatorOdnosiSaKompanijamaImg from '@/assets/tim/koordinator-odnosi-sa-kompanijama.webp';
+import timOdnosiSaKompanijamaImg from '@/assets/tim/tim-odnosi-sa-kompanijama.webp';
+import koordinatorLogistikaImg from '@/assets/tim/koordinator-logistika.webp';
+import timLogistikaImg from '@/assets/tim/tim-logistika.webp';
+import koordinatorOdnosiSaJavnoscuImg from '@/assets/tim/koordinator-odnosi-sa-javnoscu.webp';
+import timOdnosiSaJavnoscuImg from '@/assets/tim/tim-odnosi-sa-javnoscu.webp';
 
 export interface OrgTeam {
   name: string;
@@ -46,6 +50,8 @@ export const ORG_TEAMS: OrgTeam[] = [
   {
     name: 'Tim za logistiku',
     coordinator: 'Nikola Milenković',
+    coordinatorPhoto: koordinatorLogistikaImg,
+    teamPhoto: timLogistikaImg,
   },
   {
     name: 'Tim za ljudske resurse',
@@ -56,5 +62,7 @@ export const ORG_TEAMS: OrgTeam[] = [
   {
     name: 'Tim za odnose sa javnošću',
     coordinator: 'Miloš Marić',
+    coordinatorPhoto: koordinatorOdnosiSaJavnoscuImg,
+    teamPhoto: timOdnosiSaJavnoscuImg,
   },
 ];

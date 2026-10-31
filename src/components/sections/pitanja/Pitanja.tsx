@@ -4,6 +4,7 @@ import levaStrelicaImg from "@/assets/pitanja/leva_strelica.png";
 import naslovMaliImg from "@/assets/pitanja/naslov_mali.png";
 import naslovVelikiImg from "@/assets/pitanja/naslov_veliki.png";
 import "./Pitanja.scss";
+import { observeVisibility } from "@/utils/observeVisibility";
 import PitanjeBoca from "./PitanjeBoca";
 
 // Kapljice ispod slova naslova (u % slike naslova), svaka svojim ritmom.
@@ -106,12 +107,26 @@ const Pitanja = () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frameId = 0;
     let lastTime = performance.now();
+    // Traka sadrzi pitanja dva puta, pa je pola trake jedan pun krug. Sirina se cita samo kad se
+    // promeni (ResizeObserver), ne u svakom frejmu.
+    let loopWidth = 0;
+    // Dok traka nije na ekranu (ili je sakrivena, na telefonu), petlja ne radi nista.
+    let isVisible = true;
+    const measure = () => {
+      loopWidth = trackRef.current ? trackRef.current.scrollWidth / 2 : 0;
+    };
+    measure();
+    const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(measure) : null;
+    if (trackRef.current) resizeObserver?.observe(trackRef.current);
+    const stopObserving = trackRef.current
+      ? observeVisibility(trackRef.current, (visible) => {
+          isVisible = visible;
+        })
+      : () => {};
 
     const tick = (now: number) => {
       const track = trackRef.current;
-      if (track) {
-        // Traka sadrzi pitanja dva puta, pa je pola trake jedan pun krug.
-        const loopWidth = track.scrollWidth / 2;
+      if (track && isVisible) {
         const isAutoScrolling = !reduceMotion && !dragRef.current && !isPausedRef.current;
         if (isAutoScrolling && loopWidth > 0) {
           offsetRef.current -= (loopWidth / MARQUEE_LOOP_SECONDS) * ((now - lastTime) / 1000);
@@ -126,7 +141,11 @@ const Pitanja = () => {
     };
 
     frameId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frameId);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
+      stopObserving();
+    };
   }, []);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {

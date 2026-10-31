@@ -35,14 +35,14 @@ html {
   scroll-padding-top: calc(min(100vw, calc(140.625 * var(--app-svh))) * 112 / 1440);
 }
 
-// Traka: crna pozadina sa izreckanim dnom (kao da se preliva), ponavlja se vodoravno preko celog
-// ekrana. "navbar pozadina-crna.png" je originalna pozadina bez ljubicastih tackica.
+// Traka: crna pozadina koja se pri dnu raspada u ljubicaste pixele (prelaz u nebo), ponavlja se
+// vodoravno preko celog ekrana. Prethodna verzija: "navbar pozadina-crna.png".
 .navbar-bar {
   position: relative;
   width: 100%;
   // Uvecan header (Figma 95): traka 112, logo i linkovi ~35% veci, dugme ~20%.
   height: calc(var(--navbar-design-width) * 112 / 1440);
-  background: url('@/assets/navbar/navbar pozadina-crna.png') left top / auto 100% repeat-x;
+  background: url('@/assets/navbar/navbar pozadina-2.png') left top / auto 100% repeat-x;
 }
 
 // Sadrzaj trake ide od ivice do ivice ekrana: logo je uz levu, Prijava uz desnu ivicu, a linkovi
@@ -151,9 +151,9 @@ html {
     display: none;
   }
 
+  // Cela sirina ekrana, da burger uvek stoji u levom uglu (i na sirem, uspravnom tabletu).
   .navbar-content {
-    width: var(--navbar-mobile-design-width);
-    margin-inline: auto;
+    width: 100%;
   }
 
   .navbar-logo,
@@ -366,8 +366,9 @@ html {
   }
 }
 
-// Dok je otvoren prozor sa predavacem u Radionicama, burger dugme se ne vidi
-// (atribut postavlja Radionice.tsx).
-html[data-radionice-modal='open'] .navbar-burger {
+// Dok je otvoren prozor sa predavacem u Radionicama ili pregled pravilnika, burger dugme se ne vidi
+// (atribute postavljaju Radionice.tsx i PravilnikPdf.tsx).
+html[data-radionice-modal='open'] .navbar-burger,
+html[data-pravilnik-pdf='open'] .navbar-burger {
   visibility: hidden;
 }
