@@ -866,6 +866,8 @@ const Prijava = () => {
 
   const [members, setMembers] = useState<Member[]>(emptyMembers);
   const [hasFourthMember, setHasFourthMember] = useState(false);
+  // "Fali mi član": tim od 2 (fali treći) ili od 3 člana (fali četvrti).
+  const [hasThirdMember, setHasThirdMember] = useState(false);
   const [missingRoles, setMissingRoles] = useState<Role[]>([]);
   const [teamName, setTeamName] = useState('');
   const [teamAnswers, setTeamAnswers] = useState(emptyTeamAnswers);
@@ -887,10 +889,15 @@ const Prijava = () => {
   const [focusRequest, setFocusRequest] = useState(0);
 
   const isTeam = type === 'full_team' || type === 'missing_member';
-  const memberCount = type === 'full_team' && hasFourthMember ? 4 : 3;
+  const memberCount =
+    type === 'full_team'
+      ? hasFourthMember ? 4 : 3
+      : type === 'missing_member'
+        ? hasThirdMember ? 3 : 2
+        : 3;
 
   // Timska prijava: jedna stranica po clanu (kao u Figmi), a kod "fali mi clan"
-  // posle clanova ide stranica za tip cetvrtog clana.
+  // posle clanova ide stranica za tip clana koji fali (treci ili cetvrti).
   const [memberStep, setMemberStep] = useState(0);
   const stepCount = memberCount + (type === 'missing_member' ? 1 : 0);
   const isRolesStep = type === 'missing_member' && memberStep === memberCount;
@@ -1097,6 +1104,7 @@ const Prijava = () => {
     setType(null);
     setMembers(emptyMembers());
     setHasFourthMember(false);
+    setHasThirdMember(false);
     setMissingRoles([]);
     setTeamName('');
     setTeamAnswers(emptyTeamAnswers());
@@ -1294,10 +1302,31 @@ const Prijava = () => {
                   </Choice>
                 )}
 
+                {/* "Fali mi član", stranica drugog clana: da li tim ima i treceg (onda fali cetvrti). */}
+                {type === 'missing_member' && memberStep === 1 && (
+                  <Choice
+                    type="checkbox"
+                    name="has_third_member"
+                    checked={hasThirdMember}
+                    className="prijava-choice--fourth"
+                    onChange={(checked) => {
+                      setHasThirdMember(checked);
+                      if (!checked) {
+                        for (const { key } of MEMBER_FIELDS) {
+                          clearError(`members.2.${key}`);
+                        }
+                      }
+                    }}
+                  >
+                    Imamo i trećeg člana
+                  </Choice>
+                )}
+
                 {isRolesStep && (
                   <RoleFields
-                    legend="Tip četvrtog člana koji vam fali"
-                    titleImg={naslovTipCetvrtogImg}
+                    legend={`Tip ${memberCount === 2 ? 'trećeg' : 'četvrtog'} člana koji vam fali`}
+                    // Za "tip treceg" jos nema pixel naslova, pa ide obican tekst.
+                    titleImg={memberCount === 3 ? naslovTipCetvrtogImg : undefined}
                     single
                     path="team.missing_roles"
                     value={missingRoles}

@@ -1,14 +1,80 @@
+# Zavisnosti i build
 node_modules
 dist
-*.local
+dist-ssr
+*.tsbuildinfo
+.vite
+.eslintcache
+.cache
+coverage
 
-# Editor and operating system files
+# Kljucevi i lokalna podesavanja (Supabase URL/kljucevi su u .env.local)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*credentials*.json
+secrets.*
+
+# Supabase CLI (lokalni stek i privremeni fajlovi; backend se vodi u Supabase-u)
+supabase/.temp
+supabase/.branches
+.supabase
+
+# Claude Code: deli se samo launch.json, ostalo je licno
+.claude/*
+!.claude/launch.json
+
+# Logovi
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Privremeni fajlovi
+*.tmp
+*.temp
+*.bak
+*.orig
+*~
+
+# Editor i operativni sistem
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Izvorni fajlovi dizajna (u repo idu samo izvezene slike)
+*.ase
+*.aseprite
+*.psd
+*.fig
+
+# Stare slike koje vise nigde nisu u kodu (zamenjene slojevima / novim verzijama).
+# Ostaju lokalno; ako ponovo zatrebaju, obrisi red ovde.
+src/assets/navbar/navbar pozadina.png
+src/assets/o-takmicenju/otakm-naslov.png
+src/assets/pravilnik/magla.png
+src/assets/radionice/kapsula-1.png
+src/assets/radionice/kapsula-2.png
+src/assets/radionice/kapsula-3.png
+src/assets/radionice/kapsula-4.png
+src/assets/tim/koordinator-placeholder.png
+src/assets/tim/koordinator-tima.svg
+src/assets/tim/ram.png
+src/assets/tim/tim-placeholder.png
