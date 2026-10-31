@@ -69,6 +69,7 @@ const Nagrade = () => {
                 key={prize.place}
               >
                 <img className="nagrade-grave-img" src={prize.image} alt="" draggable={false} />
+                <img className="nagrade-grave-img nagrade-grave-plate" src={prize.plateImage} alt="" draggable={false} />
                 <img className="nagrade-grave-light" src={prize.activeImage} alt="" draggable={false} />
                 <span className="nagrade-sr-only">{prize.place}. mesto</span>
                 <span className="nagrade-amount">

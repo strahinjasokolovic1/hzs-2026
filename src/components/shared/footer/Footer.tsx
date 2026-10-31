@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './Footer.scss';
 
 import grobljeDesktopImg from '@/assets/footer/groblje-desktop.png';
@@ -6,6 +7,7 @@ import lokacijaImg from '@/assets/footer/lokacija.svg';
 import adresaDesktopImg from '@/assets/footer/adresa-desktop.svg';
 import adresaMobilniImg from '@/assets/footer/adresa-mobilni.svg';
 import fonisLogoImg from '@/assets/footer/fonis-logo.png';
+import rukaImg from '@/assets/footer/ruka.png';
 import instagramImg from '@/assets/footer/instagram.svg';
 import facebookImg from '@/assets/footer/facebook.svg';
 import tiktokImg from '@/assets/footer/tiktok.svg';
@@ -24,9 +26,18 @@ const SOCIALS = [
 ];
 
 const Footer = () => {
+  const [grabCount, setGrabCount] = useState<number>(0);
+
   return (
     <footer id="footer" className="footer">
       <div className="footer-canvas">
+        {/* Ruka zombija je pre slike groblja: izlazi iz zemlje, a magla i zemlja je prekrivaju. Klik: zgrabi. */}
+        <button type="button" className="footer-hand" onClick={() => setGrabCount((prev) => prev + 1)} aria-label="Ruka zombija">
+          <span className={`footer-hand-grab ${grabCount > 0 ? 'footer-hand-grab--active' : ''}`} key={`grab-${grabCount}`}>
+            <img className="footer-hand-img" src={rukaImg} alt="" draggable={false} />
+          </span>
+        </button>
+
         {/* Groblje (brda, krst, spomenici) i tamna zemlja na kojoj stoje adresa, logo i mreze */}
         <img className="footer-art footer-art--desktop" src={grobljeDesktopImg} alt="" draggable={false} />
         <img className="footer-art footer-art--mobile" src={grobljeMobilniImg} alt="" draggable={false} />

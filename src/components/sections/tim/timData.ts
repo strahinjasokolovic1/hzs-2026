@@ -16,6 +16,8 @@ import timOdnosiSaJavnoscuImg from '@/assets/tim/tim-odnosi-sa-javnoscu.webp';
 export interface OrgTeam {
   name: string;
   coordinator: string;
+  // Natpis ispod imena koordinatora.
+  coordinatorTitle: string;
   // Dok slika ne stigne (undefined), na TV-u / ramu je "nema signala" (sneg), bez placeholdera.
   coordinatorPhoto?: string;
   teamPhoto?: string;
@@ -26,42 +28,49 @@ export const ORG_TEAMS: OrgTeam[] = [
   {
     name: 'Tim koordinatora',
     coordinator: 'Nikola Kostić',
+    coordinatorTitle: 'Koordinator projekta',
     coordinatorPhoto: koordinatorTimaKoordinatoraImg,
     teamPhoto: timKoordinatoraImg,
   },
   {
     name: 'Tim za informacione tehnologije',
     coordinator: 'Strahinja Sokolović',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorInformacioneTehnologijeImg,
     teamPhoto: timInformacioneTehnologijeImg,
   },
   {
     name: 'Tim za odnose sa kompanijama',
     coordinator: 'Laura Ljutaj',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorOdnosiSaKompanijamaImg,
     teamPhoto: timOdnosiSaKompanijamaImg,
   },
   {
     name: 'Tim za dizajn',
     coordinator: 'Pavle Momčilović',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorDizajnImg,
     teamPhoto: timDizajnImg,
   },
   {
     name: 'Tim za logistiku',
     coordinator: 'Nikola Milenković',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorLogistikaImg,
     teamPhoto: timLogistikaImg,
   },
   {
     name: 'Tim za ljudske resurse',
     coordinator: 'Lazar Jocić',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorLjudskiResursiImg,
     teamPhoto: timLjudskiResursiImg,
   },
   {
     name: 'Tim za odnose sa javnošću',
     coordinator: 'Miloš Marić',
+    coordinatorTitle: 'Koordinator tima',
     coordinatorPhoto: koordinatorOdnosiSaJavnoscuImg,
     teamPhoto: timOdnosiSaJavnoscuImg,
   },

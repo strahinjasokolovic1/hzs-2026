@@ -280,14 +280,10 @@ const Radionice = () => {
               <h3 className="radionice-modal-title" id="radionice-modal-title">
                 {active.title}
               </h3>
-              <span className={`radionice-modal-photo ${active.photo ? '' : 'radionice-modal-photo--unknown'}`}>
-                <img src={active.photo ?? predavacNepoznatImg} alt={active.photo ? active.lecturer : 'Predavač još nije objavljen'} draggable={false} />
+              <span className="radionice-modal-photo">
+                <img src={predavacNepoznatImg} alt="Predavač još nije objavljen" draggable={false} />
               </span>
-              <p className="radionice-modal-lecturer">
-                <span>{active.lecturer}</span>
-                <span>{active.topic}</span>
-              </p>
-              <p className="radionice-modal-description">{active.description}</p>
+              <p className="radionice-modal-description">Uskoro</p>
 
               <button type="button" className="radionice-modal-close" ref={closeRef} onClick={closeWorkshop} aria-label="Zatvori">
                 <img src={zatvoriImg} alt="" draggable={false} />

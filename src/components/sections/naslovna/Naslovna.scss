@@ -110,7 +110,7 @@
 .naslovna__zombi {
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1129 / 1440);
-  top: calc(var(--naslovna-design-width) * 331 / 1440);
+  top: calc(var(--naslovna-design-width) * 309.1 / 1440);
   display: block;
   width: calc(var(--naslovna-design-width) * 136 / 1440);
   pointer-events: none;
@@ -156,7 +156,8 @@
 
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1089 / 1440);
-  top: calc(var(--naslovna-design-width) * 465 / 1440);
+  // Donja ivica dugmeta (443.1 + 103) je u visini donjeg ruba natpisa "9.0" (248 + 1193 / 4 = 546.1).
+  top: calc(var(--naslovna-design-width) * 443.1 / 1440);
   width: calc(var(--naslovna-design-width) * 207 / 1440);
   display: block;
   line-height: 0;

@@ -1151,6 +1151,12 @@
     display: none;
   }
 
+  // Zombi pored napomene: 20% manji od zombija u hero sekciji (100 od 390).
+  .prijava-zombie {
+    width: calc(100vw * 80 / 390);
+    flex-shrink: 0;
+  }
+
   // U uzanoj boci opcije "kako ste saznali" zauzimaju skoro celu tecnost.
   .prijava-flask--izliva .prijava-heard-list {
     top: 10%;
@@ -1180,6 +1186,8 @@
   }
 
   .prijava-note-text {
+    // Razmak od desne ivice ekrana.
+    margin-right: calc(100vw * 16 / 390);
     font-size: calc(var(--prijava-u) * 29);
   }
 

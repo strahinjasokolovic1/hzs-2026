@@ -17,7 +17,7 @@
   overflow: hidden;
   // Pozadina je globalna (src/index.scss). Slike u sekciji nasleđuju pixelated.
   image-rendering: pixelated;
-  // Footer (ispod) se podvuce preko dna sekcije, da se magla nastavi u maglu groblja bez praznog
+  // Footer (ispod) se podvuce preko dna sekcije, da se pozadina nastavi u groblje bez praznog
   // pojasa izmedju. Vrh footera je skoro providan, a klikovi prolaze kroz njega (vidi Footer.scss).
   margin-bottom: calc(var(--pravilnik-px) * -90);
 }
@@ -264,101 +264,6 @@
   user-select: none;
 }
 
-// ---------- Ruka zombija ----------
-// Ruka stoji na dnu (ne podize se, da ne bi "lebdela"); na ~6 s mrda (rotacija u koracima oko zgloba).
-// Klik: kratko se stisne ("zgrabi").
-.pravilnik-hand {
-  position: absolute;
-  left: calc(var(--pravilnik-px) * 1098);
-  top: calc(var(--pravilnik-px) * 668);
-  width: calc(var(--pravilnik-px) * 235);
-  height: calc(var(--pravilnik-px) * 356);
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  // Dno ruke (rukav) se u koracima gubi u magli, umesto da bude odseceno ivicom sekcije.
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0 74%,
-    rgba(0, 0, 0, 0.7) 74% 82%,
-    rgba(0, 0, 0, 0.4) 82% 90%,
-    rgba(0, 0, 0, 0.15) 90% 96%,
-    transparent 96%
-  );
-}
-
-.pravilnik-hand-grab {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 100%;
-}
-
-.pravilnik-hand-grab--active {
-  animation: pravilnik-hand-grab 0.35s steps(1, end);
-}
-
-.pravilnik-hand-img {
-  width: 100%;
-  height: 100%;
-}
-
-@keyframes pravilnik-hand-grab {
-  0% {
-    transform: scaleY(0.88) scaleX(1.06);
-  }
-  35% {
-    transform: scaleY(1.08) scaleX(0.96);
-  }
-  70% {
-    transform: scaleY(0.96);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-// ---------- Magla pri dnu (preko cele sirine ekrana) ----------
-// Plocica magle je 160 x 30 piksela, a svaki piksel je 4 px dizajna; klizi po 1 piksel (steps).
-// Sloj je siri za jednu plocicu (levo van ekrana) i klizi transform-om za jednu plocicu: isto kao
-// klizanje pozadine, ali animaciju radi GPU.
-.pravilnik-fog {
-  position: absolute;
-  left: calc(var(--pravilnik-px) * -640);
-  bottom: 0;
-  width: calc(100% + var(--pravilnik-px) * 640);
-  height: calc(var(--pravilnik-px) * 120);
-  pointer-events: none;
-  background-image: url("@/assets/pravilnik/magla.png");
-  background-size: calc(var(--pravilnik-px) * 640) calc(var(--pravilnik-px) * 120);
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  image-rendering: pixelated;
-}
-
-.pravilnik-fog--back {
-  z-index: 0;
-  animation: pravilnik-fog-drift 40s steps(160, end) infinite;
-}
-
-// Prednji sloj je nizi, providniji i klizi u suprotnom smeru (paralaksa).
-.pravilnik-fog--front {
-  z-index: 2;
-  height: calc(var(--pravilnik-px) * 80);
-  opacity: 0.55;
-  animation: pravilnik-fog-drift 28s steps(160, end) infinite reverse;
-}
-
-@keyframes pravilnik-fog-drift {
-  from {
-    transform: none;
-  }
-  to {
-    transform: translateX(calc(var(--pravilnik-px) * 640));
-  }
-}
-
 // ---------- Telefon i uspravni tablet: mobilni raspored iz Figme (390 x 844), ogranicen visinom ----------
 @media #{$mobile-layout} {
   .pravilnik {
@@ -410,15 +315,6 @@
   .pravilnik {
     margin-bottom: calc(var(--pravilnik-px) * -28);
   }
-
-  // Ruka je ~20% manja nego u Figmi (126 x 190), da ne zaklanja dugme; dno je isto, a desna ivica
-  // je na ivici platna (390), da se ruka ne sece.
-  .pravilnik-hand {
-    left: calc(var(--pravilnik-px) * 290);
-    top: calc(var(--pravilnik-px) * 694);
-    width: calc(var(--pravilnik-px) * 100);
-    height: calc(var(--pravilnik-px) * 151);
-  }
 }
 
 // Telefon: platno je cela sirina ekrana, kao u ostalim sekcijama (O takmicenju, Partneri, Naslovna),
@@ -431,9 +327,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pravilnik-dusa-float,
-  .pravilnik-dusa-img,
-  .pravilnik-hand-grab--active,
-  .pravilnik-fog {
+  .pravilnik-dusa-img {
     animation: none;
   }
 }

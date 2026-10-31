@@ -6,7 +6,6 @@ import dusa3Img from '@/assets/pravilnik/dusa-3.png';
 import dugmeImg from '@/assets/pravilnik/dugme-siroko.png';
 import logoGravuraImg from '@/assets/pravilnik/logo-gravura.png';
 import naslovImg from '@/assets/pravilnik/naslov.png';
-import rukaImg from '@/assets/pravilnik/ruka.png';
 import spomenikImg from '@/assets/pravilnik/spomenik.png';
 import './Pravilnik.scss';
 import PravilnikPauk from './PravilnikPauk';
@@ -50,13 +49,10 @@ const Pravilnik = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
   // Duse mogu da se prevuku bilo gde unutar platna (i dalje lebde).
   const souls = useSoulDrag(SOULS.length, canvasRef);
-  const [grabCount, setGrabCount] = useState<number>(0);
   const [isPdfOpen, setIsPdfOpen] = useState<boolean>(false);
 
   return (
     <section id="pravilnik" className="pravilnik" ref={sectionRef}>
-      <span className="pravilnik-fog pravilnik-fog--back" aria-hidden="true" />
-
       <div className="pravilnik-canvas" ref={canvasRef}>
         <img className="pravilnik-title" src={naslovImg} alt="Pravilnik" draggable={false} />
         <span className="pravilnik-title pravilnik-title-drops" aria-hidden="true">
@@ -118,23 +114,7 @@ const Pravilnik = () => {
             <span className="pravilnik-stone-link pravilnik-stone-link--soon">Pravilnik uskoro</span>
           )}
         </div>
-
-        <button
-          type="button"
-          className="pravilnik-hand"
-          onClick={() => setGrabCount((prev) => prev + 1)}
-          aria-label="Ruka zombija"
-        >
-          <span
-            className={`pravilnik-hand-grab ${grabCount > 0 ? 'pravilnik-hand-grab--active' : ''}`}
-            key={`grab-${grabCount}`}
-          >
-            <img className="pravilnik-hand-img" src={rukaImg} alt="" draggable={false} />
-          </span>
-        </button>
       </div>
-
-      <span className="pravilnik-fog pravilnik-fog--front" aria-hidden="true" />
 
       {isPdfOpen && PRAVILNIK_PDF_URL && (
         <Suspense fallback={null}>

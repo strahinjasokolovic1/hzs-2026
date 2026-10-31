@@ -460,7 +460,6 @@
 
   .radionice-modal-title,
   .radionice-modal-photo,
-  .radionice-modal-lecturer,
   .radionice-modal-description,
   .radionice-modal-close {
     animation: radionice-modal-hide 0.1s steps(2, end) forwards;
@@ -500,10 +499,6 @@
 
 .radionice-modal-photo {
   animation: radionice-modal-flicker 0.28s steps(1, end) 0.4s backwards;
-}
-
-.radionice-modal-lecturer {
-  animation: radionice-modal-type 0.28s steps(8, end) 0.48s backwards;
 }
 
 .radionice-modal-description {
@@ -613,33 +608,15 @@
   }
 }
 
-// Silueta "nepoznat predavac" je pixel art (48 x 43), pa se uvecava bez zamucivanja.
-.radionice-modal-photo--unknown img {
+// Silueta "nepoznat predavac" je pixel art (320 x 320), pa se uvecava bez zamucivanja.
+.radionice-modal-photo img {
   image-rendering: pixelated;
 }
 
-// Ime i tema: VT323 kao ostali tekst na sajtu; blok je levo od dugmeta X (ne ide ispod njega).
-.radionice-modal-lecturer {
-  position: absolute;
-  left: calc(var(--radionice-modal-px) * 840);
-  top: calc(var(--radionice-modal-px) * 70);
-  width: calc(var(--radionice-modal-px) * 210);
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--radionice-modal-px) * 6);
-  font-family: $font-accent;
-  font-size: calc(var(--radionice-modal-px) * 30);
-  line-height: 1;
-  text-align: center;
-
-  span:last-child {
-    color: $color-light-green;
-  }
-}
-
+// Veliko "Uskoro" umesto opisa radionice.
 .radionice-modal-description {
+  text-transform: uppercase;
+  color: $color-white;
   position: absolute;
   left: calc(var(--radionice-modal-px) * 168);
   top: calc(var(--radionice-modal-px) * 283);
@@ -650,8 +627,8 @@
   align-items: center;
   justify-content: center;
   font-family: $font-accent;
-  font-size: calc(var(--radionice-modal-px) * 40);
-  line-height: 1.15;
+  font-size: calc(var(--radionice-modal-px) * 160);
+  line-height: 1;
   text-align: center;
 }
 
@@ -775,21 +752,13 @@
     height: calc(var(--radionice-modal-px) * 76);
   }
 
-  .radionice-modal-lecturer {
-    left: calc(var(--radionice-modal-px) * 108);
-    top: calc(var(--radionice-modal-px) * 90);
-    width: calc(var(--radionice-modal-px) * 144);
-    gap: calc(var(--radionice-modal-px) * 3);
-    font-size: calc(var(--radionice-modal-px) * 19.5);
-  }
-
   .radionice-modal-description {
     left: calc(var(--radionice-modal-px) * 18);
     top: calc(var(--radionice-modal-px) * 178);
     width: calc(var(--radionice-modal-px) * 266);
     height: calc(var(--radionice-modal-px) * 240);
-    font-size: calc(var(--radionice-modal-px) * 19.5);
-    line-height: 1.15;
+    font-size: calc(var(--radionice-modal-px) * 64);
+    line-height: 1;
   }
 
   .radionice-modal-close {
@@ -824,7 +793,6 @@
   .radionice-modal--closing *,
   .radionice-modal-title,
   .radionice-modal-photo,
-  .radionice-modal-lecturer,
   .radionice-modal-description,
   .radionice-modal-close {
     animation: none;

@@ -56,8 +56,8 @@ html {
 
 .navbar-logo {
   position: absolute;
-  // Slika loga ima providan rub: vidljivi avion je od ~89 px dizajna od leve ivice.
-  left: calc(var(--navbar-design-width) * 61 / 1440);
+  // Slika loga ima providan rub: vidljivi avion je od ~73 px dizajna od leve ivice.
+  left: calc(var(--navbar-design-width) * 45 / 1440);
   top: 0;
   width: calc(var(--navbar-design-width) * 104 / 1440);
 }

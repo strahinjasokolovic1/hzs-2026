@@ -16,33 +16,6 @@
   transition: transform 0.3s ease;
 }
 
-// ---------- Da se vidi da su boce klikabilne ----------
-// Cela boca (slika, mehurici i tekst) se povremeno zatrese; ritam i kasnjenje postavlja Pitanja.scss.
-.pitanje-boca:not(.pitanje-boca--broken) {
-  animation: pitanja-boca-nudge var(--pitanje-boca-nudge-duration, 7s) steps(1, end)
-    var(--pitanje-boca-nudge-delay, 0s) infinite;
-}
-
-@keyframes pitanja-boca-nudge {
-  0%,
-  95%,
-  100% {
-    rotate: none;
-  }
-  96% {
-    rotate: -3deg;
-  }
-  97% {
-    rotate: 3deg;
-  }
-  98% {
-    rotate: -2deg;
-  }
-  99% {
-    rotate: 1deg;
-  }
-}
-
 .pitanje-boca--broken {
   transform: scale(1.12);
 }
@@ -341,7 +314,6 @@
     transition: none;
   }
 
-  .pitanje-boca:not(.pitanje-boca--broken),
   .pitanje-boca-image,
   .pitanje-boca--broken .pitanje-boca-image,
   .pitanje-boca-bubble,
