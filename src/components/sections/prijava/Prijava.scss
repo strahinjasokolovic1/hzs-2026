@@ -696,7 +696,8 @@
   font-family: $font-accent;
   font-size: calc(var(--prijava-u) * 32);
   line-height: 1.05;
-  text-align: left;
+  // Tekst je centriran kao natpisi i polja iznad (i kad ide u dva reda).
+  text-align: center;
 
   &::before {
     content: '!';

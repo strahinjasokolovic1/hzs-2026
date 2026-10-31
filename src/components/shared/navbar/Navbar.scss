@@ -45,8 +45,9 @@ html {
   background: url('@/assets/navbar/navbar pozadina-2.png') left top / auto 100% repeat-x;
 }
 
-// Sadrzaj trake ide od ivice do ivice ekrana: logo je uz levu, Prijava uz desnu ivicu, a linkovi
-// su rasporedjeni izmedju. Velicine se skaliraju kao u sekcijama (--navbar-design-width).
+// Sadrzaj trake ide preko cele sirine ekrana, sa marginom sa strane: logo je levo, Prijava desno, a
+// linkovi su rasporedjeni izmedju. Sve je vertikalno centrirano na ~46 px dizajna od vrha (u crnom
+// delu trake). Velicine se skaliraju kao u sekcijama (--navbar-design-width).
 .navbar-content {
   position: relative;
   width: 100%;
@@ -55,18 +56,19 @@ html {
 
 .navbar-logo {
   position: absolute;
-  left: calc(var(--navbar-design-width) * 36 / 1440);
-  top: calc(var(--navbar-design-width) * -6 / 1440);
+  // Slika loga ima providan rub: vidljivi avion je od ~89 px dizajna od leve ivice.
+  left: calc(var(--navbar-design-width) * 61 / 1440);
+  top: 0;
   width: calc(var(--navbar-design-width) * 104 / 1440);
 }
 
-// Linkovi popunjavaju prostor od loga do dugmeta Prijava (razmak do dugmeta ~48 px dizajna).
+// Linkovi popunjavaju prostor od loga do dugmeta Prijava (razmak do dugmeta ~46 px dizajna).
 .navbar-links {
   position: absolute;
-  left: calc(var(--navbar-design-width) * 160 / 1440);
-  right: calc(var(--navbar-design-width) * 198 / 1440);
+  left: calc(var(--navbar-design-width) * 165 / 1440);
+  right: calc(var(--navbar-design-width) * 234 / 1440);
   top: 0;
-  height: calc(var(--navbar-design-width) * 66 / 1440);
+  height: calc(var(--navbar-design-width) * 92 / 1440);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,17 +94,18 @@ html {
   }
 }
 
-// Font prati sirinu ekrana (traka ide od ivice do ivice), da na sirokim ekranima linkovi ne budu
-// sitni i daleko jedan od drugog. Najvise 40 px dizajna, da i dalje stane u traku.
+// Font prati sirinu ekrana (traka ide preko cele sirine), da na sirokim ekranima linkovi ne budu
+// daleko jedan od drugog. Najvise 32 px dizajna.
 .navbar-link {
-  font-size: min(calc(100vw * 30 / 1440), calc(var(--navbar-design-width) * 40 / 1440));
+  font-size: min(calc(100vw * 25 / 1440), calc(var(--navbar-design-width) * 32 / 1440));
 }
 
+// Dugme je 128 x ~64 px dizajna, centrirano na istu visinu kao linkovi (46).
 .navbar-prijava {
   position: absolute;
-  right: calc(var(--navbar-design-width) * 26 / 1440);
-  top: calc(var(--navbar-design-width) * 5 / 1440);
-  width: calc(var(--navbar-design-width) * 124 / 1440);
+  right: calc(var(--navbar-design-width) * 60 / 1440);
+  top: calc(var(--navbar-design-width) * 14 / 1440);
+  width: calc(var(--navbar-design-width) * 128 / 1440);
   line-height: 0;
 }
 

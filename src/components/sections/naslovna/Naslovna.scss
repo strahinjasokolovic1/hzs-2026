@@ -59,13 +59,6 @@
   animation: naslovna-blink 15s step-end infinite;
 }
 
-// Samo za mis: na telefonu tap ostavlja :hover "zalepljen", pa bi naslov ostao upaljen.
-@media (hover: hover) and (pointer: fine) {
-  .naslovna__title:hover .naslovna__title-img--glow {
-    animation: none;
-    opacity: 1;
-  }
-}
 
 // Tap (klik) na naslov: isti dvostruki bljesak kao u petlji, odmah. Posle njega se petlja vraca.
 .naslovna__title-img--tap {
@@ -320,12 +313,13 @@ $naslovna-prijava-glow:
 
 // Uspravan tablet koristi mobile raspored (desktop platno bi bilo nisko, sa praznim nebom iznad).
 // Platno je ograniceno visinom (390 x 844 frame), da ne bude ogromno.
-// Hero uvek staje u jedan ekran: sadrzaj (do dugmeta + razmak) je 542 jedinice, a vidljivi deo zgrada
-// (slika 390 x 260 bez talasastog dna od 38) je 222 jedinice sirine ekrana. Na niskim ekranima se
-// sadrzaj smanji koliko treba (--naslovna-fit-width), a zgrade ostaju preko cele sirine.
+// Hero uvek staje u jedan ekran: sadrzaj (do dugmeta + razmak) je 513 jedinica, a vidljivi deo zgrada
+// (slika 390 x 260 bez talasastog dna od 38) je 222 jedinice sirine ekrana; gornjih 25 je u sredini
+// prazno nebo (iznad slepih miseva), pa dugme sme da zadje u njega (racuna se 197). Na niskim/sirim
+// ekranima se sadrzaj smanji koliko treba (--naslovna-fit-width), a zgrade ostaju preko cele sirine.
 @media #{$mobile-layout} {
   .naslovna {
-    --naslovna-fit-width: calc((100 * var(--app-svh) - 100vw * 222 / 390) * 390 / 542);
+    --naslovna-fit-width: calc((100 * var(--app-svh) - 100vw * 197 / 390) * 390 / 513);
   }
 }
 
@@ -359,7 +353,7 @@ $naslovna-prijava-glow:
     align-items: center;
     width: var(--naslovna-mobile-design-width);
     height: auto;
-    padding-top: calc(var(--naslovna-mobile-design-width) * 149 / 390);
+    padding-top: calc(var(--naslovna-mobile-design-width) * 110 / 390);
   }
 
   .naslovna__title,
@@ -370,19 +364,20 @@ $naslovna-prijava-glow:
     top: auto;
   }
 
+  // Naslov, zombi i dugme su veci nego u Figmi (344, 78, 137), da hero ne deluje prazno.
   .naslovna__title {
-    width: calc(var(--naslovna-mobile-design-width) * 344 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 370 / 390);
   }
 
   .naslovna__zombi {
-    width: calc(var(--naslovna-mobile-design-width) * 78 / 390);
-    margin-top: calc(var(--naslovna-mobile-design-width) * 75 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 100 / 390);
+    margin-top: calc(var(--naslovna-mobile-design-width) * 45 / 390);
   }
 
   .naslovna__prijava {
-    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.05 / 390);
+    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.25 / 390);
 
-    width: calc(var(--naslovna-mobile-design-width) * 137 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 150 / 390);
     margin-top: calc(var(--naslovna-mobile-design-width) * 2 / 390);
   }
 
