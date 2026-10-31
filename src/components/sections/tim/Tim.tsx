@@ -1,7 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import desnaStrelicaImg from '@/assets/tim/desna_strelica.png';
 import imePozadinaImg from '@/assets/tim/ime_pozadina.png';
-import koordinatorTimaImg from '@/assets/tim/koordinator-tima.svg';
 import levaStrelicaImg from '@/assets/tim/leva_strelica.png';
 import naslovMaliImg from '@/assets/tim/naslov_mali-bez-kapljica.png';
 import naslovVelikiImg from '@/assets/tim/naslov_veliki-bez-kapljica.png';
@@ -31,7 +30,7 @@ const TITLE_DROPS_MOBILE = [
   { left: 21.44, top: 40.65, duration: 6.4, delay: 0.1 },
   { left: 37.23, top: 40.65, duration: 4.6, delay: 1.7 },
   { left: 48.09, top: 43.9, duration: 7, delay: 3.4 },
-  { left: 61.91, top: 43.9, duration: 5.8, delay: 2.2 },
+  { left: 61.91, top: 44.72, duration: 5.8, delay: 2.2 },
   { left: 77.71, top: 40.65, duration: 4.9, delay: 0.4 },
   { left: 93.5, top: 37.4, duration: 6.7, delay: 4.1 },
   { left: 42.17, top: 93.5, duration: 5.5, delay: 1.2 },
@@ -95,7 +94,7 @@ const Tim = () => {
         <p className={`tim-coordinator-name ${flickerClass}`} key={`coordinator-name-${changeCount}`}>
           {team.coordinator}
         </p>
-        <img className="tim-coordinator-label" src={koordinatorTimaImg} alt="Koordinator tima" draggable={false} />
+        <p className="tim-coordinator-label">{team.coordinatorTitle}</p>
 
         {team.teamPhoto ? (
           <img className="tim-team-photo" src={team.teamPhoto} alt={team.name} draggable={false} />

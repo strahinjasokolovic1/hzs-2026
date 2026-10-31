@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { observeVisibility } from '@/utils/observeVisibility';
 
 // Koliko piksela mis/prst mora da se pomeri da bi se racunalo kao prevlacenje.
 const DRAG_THRESHOLD = 5;
@@ -29,11 +30,34 @@ export const useConveyorDrag = (loopSeconds: number) => {
     let frameId = 0;
     let lastTime = performance.now();
     let previousOffset = offsetRef.current;
+    let previousAngle = '';
+    // Mere trake i srafova se citaju samo kad se promene (ResizeObserver), ne u svakom frejmu:
+    // citanje velicine posle pomeranja trake bi teralo browser da racuna raspored svaki frejm.
+    let loopWidth = 0;
+    let radius = 0;
+    // Dok traka nije na ekranu, petlja ne radi nista (ne pomera traku i ne racuna).
+    let isVisible = true;
+
+    const measure = () => {
+      const track = trackRef.current;
+      loopWidth = track ? track.scrollWidth / 2 : 0;
+      const first = screwsRef.current?.firstElementChild as HTMLElement | null;
+      const second = first?.nextElementSibling as HTMLElement | null;
+      radius = first && second ? (second.offsetLeft - first.offsetLeft) / 2 : 0;
+    };
+    measure();
+    const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+    if (trackRef.current) resizeObserver?.observe(trackRef.current);
+    if (screwsRef.current) resizeObserver?.observe(screwsRef.current);
+    const stopObserving = trackRef.current
+      ? observeVisibility(trackRef.current, (visible) => {
+          isVisible = visible;
+        })
+      : () => {};
 
     const tick = (now: number) => {
       const track = trackRef.current;
-      if (track) {
-        const loopWidth = track.scrollWidth / 2;
+      if (track && isVisible) {
         if (!reduceMotion && !dragRef.current && loopWidth > 0) {
           offsetRef.current -= (loopWidth / loopSeconds) * ((now - lastTime) / 1000);
         }
@@ -45,12 +69,14 @@ export const useConveyorDrag = (loopSeconds: number) => {
         track.style.transform = `translateX(${offsetRef.current}px)`;
 
         const screws = screwsRef.current;
-        const first = screws?.firstElementChild as HTMLElement | null;
-        const second = first?.nextElementSibling as HTMLElement | null;
-        const radius = first && second ? (second.offsetLeft - first.offsetLeft) / 2 : 0;
         if (screws && radius > 0) {
           const angle = ((travelRef.current / radius) * 180) / Math.PI;
-          screws.style.setProperty('--partneri-screw-angle', `${Math.round(angle / 45) * 45}deg`);
+          const value = `${Math.round(angle / 45) * 45}deg`;
+          // Ugao se menja samo na svakih 45°, pa se stil srafova menja samo tada.
+          if (value !== previousAngle) {
+            screws.style.setProperty('--partneri-screw-angle', value);
+            previousAngle = value;
+          }
         }
       }
       lastTime = now;
@@ -58,7 +84,11 @@ export const useConveyorDrag = (loopSeconds: number) => {
     };
 
     frameId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frameId);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
+      stopObserving();
+    };
   }, [loopSeconds]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {

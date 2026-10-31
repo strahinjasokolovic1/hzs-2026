@@ -405,10 +405,15 @@
   pointer-events: none;
 }
 
+// Sloj je dvostruke sirine (dve iste plocice) i pomera se transform-om za jednu sirinu tecnosti:
+// isto kao klizanje pozadine, ali animaciju radi GPU (bez preracunavanja stila u svakom frejmu).
 .agenda-flow {
   position: absolute;
-  inset: 0;
-  background-size: 100% 100%;
+  top: 0;
+  bottom: 0;
+  left: -100%;
+  width: 200%;
+  background-size: 50% 100%;
   background-repeat: repeat-x;
   animation: agenda-flow 16s steps(94, end) calc(var(--agenda-delay) * -3) infinite;
 }
@@ -441,10 +446,10 @@
 
 @keyframes agenda-flow {
   from {
-    background-position-x: 0;
+    transform: none;
   }
   to {
-    background-position-x: calc(var(--agenda-card-px) * 353.5);
+    transform: translateX(50%);
   }
 }
 

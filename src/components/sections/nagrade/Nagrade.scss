@@ -92,21 +92,14 @@
 }
 
 // ---------- Da se vidi da su grobovi klikabilni ----------
-// Neupaljen grob blago svetli i pulsira (1 zeleno, 2 i 3 ljubicasto), kao kapsule u Radionicama,
-// i povremeno se trzne po jedan piksel. Svaki grob svojim ritmom.
+// Neupaljen grob blago svetli i pulsira (1 zeleno, 2 i 3 ljubicasto), kao kapsule u Radionicama.
+// Svaki grob svojim ritmom.
 .nagrade-grave {
   --nagrade-glow: #{$color-light-purple};
-  // Jedan piksel groba (grobovi su nacrtani u mrezi siroko 72 piksela).
-  --nagrade-grave-px: calc(var(--nagrade-stage-px) * 3.6);
-
-  transform-origin: 50% 100%;
 }
 
-.nagrade-grave:not(.nagrade-grave--active) {
-  animation: nagrade-grave-nudge var(--nagrade-nudge-duration) steps(1, end) var(--nagrade-nudge-delay) infinite;
-}
-
-.nagrade-canvas .nagrade-grave-img {
+// Svetli samo gornja ploca (sa brojem); postolje na zemlji ne svetli.
+.nagrade-canvas .nagrade-grave-plate {
   animation: nagrade-grave-glow var(--nagrade-glow-duration) steps(5, end) infinite alternate;
 }
 
@@ -119,34 +112,9 @@
   }
 }
 
-// Vecinu ciklusa grob miruje, pa se na kraju kratko trzne (levo, desno, gore) uz mali nagib.
-@keyframes nagrade-grave-nudge {
-  0%,
-  95%,
-  100% {
-    translate: none;
-    rotate: none;
-  }
-  96% {
-    translate: var(--nagrade-grave-px) 0;
-    rotate: 1.5deg;
-  }
-  97% {
-    translate: calc(var(--nagrade-grave-px) * -1) 0;
-    rotate: -1.5deg;
-  }
-  98% {
-    translate: 0 calc(var(--nagrade-grave-px) * -1);
-    rotate: none;
-  }
-  99% {
-    translate: var(--nagrade-grave-px) 0;
-  }
-}
-
 // Mis preko groba: sjaj je najjaci i ne pulsira.
 @media (hover: hover) and (pointer: fine) {
-  .nagrade-grave:hover .nagrade-grave-img {
+  .nagrade-grave:hover .nagrade-grave-plate {
     animation: none;
     filter: drop-shadow(0 0 calc(var(--nagrade-stage-px) * 24) var(--nagrade-glow)) brightness(1.15);
   }
@@ -158,8 +126,6 @@
   --nagrade-amount-gap: 113;
   --nagrade-glow: #{$color-green};
   --nagrade-glow-duration: 2.6s;
-  --nagrade-nudge-duration: 7s;
-  --nagrade-nudge-delay: 1.5s;
 
   z-index: 2;
   left: calc(var(--nagrade-stage-px) * 573);
@@ -177,8 +143,6 @@
   --nagrade-light-idle: 9.1s;
   --nagrade-amount-gap: 101;
   --nagrade-glow-duration: 3.1s;
-  --nagrade-nudge-duration: 8.5s;
-  --nagrade-nudge-delay: 4s;
 
   z-index: 1;
   left: calc(var(--nagrade-stage-px) * 364);
@@ -200,8 +164,6 @@
   --nagrade-light-idle: 8.2s;
   --nagrade-amount-gap: 96;
   --nagrade-glow-duration: 2.8s;
-  --nagrade-nudge-duration: 9.5s;
-  --nagrade-nudge-delay: 6.5s;
 
   z-index: 1;
   left: calc(var(--nagrade-stage-px) * 845);
@@ -473,8 +435,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nagrade-grave:not(.nagrade-grave--active),
-  .nagrade-canvas .nagrade-grave-img,
+  .nagrade-canvas .nagrade-grave-plate,
   .nagrade-title-drop,
   .nagrade-grave--active .nagrade-grave-light,
   .nagrade-grave--active .nagrade-amount,

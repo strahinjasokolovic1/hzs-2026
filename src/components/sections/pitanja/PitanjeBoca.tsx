@@ -41,6 +41,9 @@ const createBubbles = (seedText: string) => {
 
 // Kucanje krece tek kad boca "pukne" (isto kasnjenje kao fade-in odgovora u SCSS-u).
 const TYPEWRITER_START_DELAY = 250;
+// Ista brzina kao tekst u O takmicenju: TYPE_CHARS slova na svakih TYPE_MS ms (~143 u sekundi).
+const TYPE_MS = 21;
+const TYPE_CHARS = 3;
 
 const TypewriterAnswer = ({ text, active }: { text: string; active: boolean }) => {
   const [visibleCount, setVisibleCount] = useState(0);
@@ -58,9 +61,9 @@ const TypewriterAnswer = ({ text, active }: { text: string; active: boolean }) =
             window.clearInterval(intervalId);
             return prev;
           }
-          return prev + 1;
+          return Math.min(prev + TYPE_CHARS, text.length);
         });
-      }, 22);
+      }, TYPE_MS);
     }, TYPEWRITER_START_DELAY);
 
     return () => {

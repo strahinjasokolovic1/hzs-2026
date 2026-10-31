@@ -59,13 +59,6 @@
   animation: naslovna-blink 15s step-end infinite;
 }
 
-// Samo za mis: na telefonu tap ostavlja :hover "zalepljen", pa bi naslov ostao upaljen.
-@media (hover: hover) and (pointer: fine) {
-  .naslovna__title:hover .naslovna__title-img--glow {
-    animation: none;
-    opacity: 1;
-  }
-}
 
 // Tap (klik) na naslov: isti dvostruki bljesak kao u petlji, odmah. Posle njega se petlja vraca.
 .naslovna__title-img--tap {
@@ -117,7 +110,7 @@
 .naslovna__zombi {
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1129 / 1440);
-  top: calc(var(--naslovna-design-width) * 331 / 1440);
+  top: calc(var(--naslovna-design-width) * 309.1 / 1440);
   display: block;
   width: calc(var(--naslovna-design-width) * 136 / 1440);
   pointer-events: none;
@@ -163,7 +156,8 @@
 
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1089 / 1440);
-  top: calc(var(--naslovna-design-width) * 465 / 1440);
+  // Donja ivica dugmeta (443.1 + 103) je u visini donjeg ruba natpisa "9.0" (248 + 1193 / 4 = 546.1).
+  top: calc(var(--naslovna-design-width) * 443.1 / 1440);
   width: calc(var(--naslovna-design-width) * 207 / 1440);
   display: block;
   line-height: 0;
@@ -179,7 +173,6 @@
   width: 100%;
   height: auto;
   -webkit-user-drag: none;
-  animation: naslovna-prijava-blink 5s step-end infinite;
 }
 
 // Upaljeno dugme: beli obod od jednog piksela i sivi oko njega, kao bela podloga naslova (tekst.png).
@@ -194,40 +187,15 @@ $naslovna-prijava-glow:
   drop-shadow(0 calc(var(--naslovna-prijava-px) * -1) 0 $color-gray)
   brightness(1.12);
 
-// Samo za mis (kao naslov): dugme ostaje upaljeno dok je mis preko njega.
+// Dugme samo od sebe ne treperi; upali se tek kad je mis preko njega (samo za mis, kao naslov).
 @media (hover: hover) and (pointer: fine) {
   .naslovna__prijava:hover .naslovna__prijava-img {
-    animation: none;
     filter: $naslovna-prijava-glow;
   }
 }
 
 .naslovna__prijava-img--tap {
   animation: naslovna-prijava-blink-tap 0.4s step-end;
-}
-
-// Isti dvostruki bljesak kao naslov (0,1 s i 0,2 s), ali svakih 5 s: trenuci su 4,3-4,4 s i
-// 4,5-4,7 s ciklusa, pa je svaki treci bljesak tacno zajedno sa naslovom (14,3 s od 15).
-@keyframes naslovna-prijava-blink {
-  0% {
-    filter: none;
-  }
-
-  86% {
-    filter: $naslovna-prijava-glow;
-  }
-
-  88% {
-    filter: none;
-  }
-
-  90% {
-    filter: $naslovna-prijava-glow;
-  }
-
-  94% {
-    filter: none;
-  }
 }
 
 @keyframes naslovna-prijava-blink-tap {
@@ -253,7 +221,6 @@ $naslovna-prijava-glow:
 .naslovna__zgrade {
   position: absolute;
   left: 0;
-  bottom: 0;
   width: 100%;
   line-height: 0;
   pointer-events: none;
@@ -261,6 +228,9 @@ $naslovna-prijava-glow:
   // odsecena odozdo (max-height), pa ono sto visi ispod se ne vidi.
   container-type: inline-size;
   overflow: hidden;
+  // Donja ivica zgrada (talasasta, providna: donjih 140 od 1300 px slike sirine 3600) visi ispod
+  // sekcije, preko globalne pozadine, da se kroz nju ne vidi ljubicasto nebo.
+  bottom: calc(100vw * -140 / 3600);
 }
 
 // Sloj prozora tacno preko slike zgrada (pocinje od vrha slike, iste sirine).
@@ -344,28 +314,38 @@ $naslovna-prijava-glow:
 
 // Uspravan tablet koristi mobile raspored (desktop platno bi bilo nisko, sa praznim nebom iznad).
 // Platno je ograniceno visinom (390 x 844 frame), da ne bude ogromno.
+// Hero uvek staje u jedan ekran: sadrzaj (do dugmeta + razmak) je 513 jedinica, a vidljivi deo zgrada
+// (slika 390 x 260 bez talasastog dna od 38) je 222 jedinice sirine ekrana; gornjih 25 je u sredini
+// prazno nebo (iznad slepih miseva), pa dugme sme da zadje u njega (racuna se 197). Na niskim/sirim
+// ekranima se sadrzaj smanji koliko treba (--naslovna-fit-width), a zgrade ostaju preko cele sirine.
+@media #{$mobile-layout} {
+  .naslovna {
+    --naslovna-fit-width: calc((100 * var(--app-svh) - 100vw * 197 / 390) * 390 / 513);
+  }
+}
+
 @media #{$tablet-portrait} {
   .naslovna {
-    --naslovna-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)));
+    --naslovna-mobile-design-width: min(100vw, calc(46.21 * var(--app-svh)), var(--naslovna-fit-width));
   }
 }
 
 @media #{$mobile} {
   .naslovna {
-    --naslovna-mobile-design-width: 100vw;
+    --naslovna-mobile-design-width: min(100vw, var(--naslovna-fit-width));
   }
 }
 
 // Mobile raspored: naslov, zombi i dugme jedno ispod drugog, zgrade dole preko cele sirine.
 @media #{$mobile-layout} {
   .naslovna {
-    // Najmanje koliko treba sadrzaju (600) + vidljivom delu zgrada (242), da se ne preklapaju.
-    min-height: max(
-      calc(100 * var(--app-svh)),
-      calc(var(--naslovna-mobile-design-width) * 600 / 390 + 100vw * 242 / 390)
-    );
+    // Tacno jedan ekran; sadrzaj i zgrade staju u njega (vidi --naslovna-fit-width).
+    height: calc(100 * var(--app-svh));
+    min-height: 0;
     justify-content: flex-start;
-    background-position: 72% top;
+    // Posebna pozadina za telefon (uspravna, sa mesecom gore desno).
+    background-image: url('@/assets/naslovna/naslovna_pozadina_telefon.png');
+    background-position: center top;
   }
 
   .naslovna__content {
@@ -374,7 +354,7 @@ $naslovna-prijava-glow:
     align-items: center;
     width: var(--naslovna-mobile-design-width);
     height: auto;
-    padding-top: calc(var(--naslovna-mobile-design-width) * 149 / 390);
+    padding-top: calc(var(--naslovna-mobile-design-width) * 110 / 390);
   }
 
   .naslovna__title,
@@ -385,26 +365,28 @@ $naslovna-prijava-glow:
     top: auto;
   }
 
+  // Naslov, zombi i dugme su veci nego u Figmi (344, 78, 137), da hero ne deluje prazno.
   .naslovna__title {
-    width: calc(var(--naslovna-mobile-design-width) * 344 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 370 / 390);
   }
 
   .naslovna__zombi {
-    width: calc(var(--naslovna-mobile-design-width) * 78 / 390);
-    margin-top: calc(var(--naslovna-mobile-design-width) * 75 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 100 / 390);
+    margin-top: calc(var(--naslovna-mobile-design-width) * 45 / 390);
   }
 
   .naslovna__prijava {
-    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.05 / 390);
+    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.25 / 390);
 
-    width: calc(var(--naslovna-mobile-design-width) * 137 / 390);
+    width: calc(var(--naslovna-mobile-design-width) * 150 / 390);
     margin-top: calc(var(--naslovna-mobile-design-width) * 2 / 390);
   }
 
   // Donja ivica zgrada (talasasta, providna) visi ispod sekcije, preko globalne pozadine,
   // da se kroz nju ne vidi ljubicasto nebo.
+  // Talasasti deo je donjih 190 od 1300 px slike (1950 sirine), tj. 38 na 390.
   .naslovna__zgrade {
-    bottom: calc(100vw * -18 / 390);
+    bottom: calc(100vw * -38 / 390);
   }
 
   .naslovna__zgrade-img {

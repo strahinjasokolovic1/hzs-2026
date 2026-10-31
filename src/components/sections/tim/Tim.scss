@@ -116,11 +116,25 @@
   transform: rotate(3.47deg) skewX(-10deg);
 }
 
+// Natpis je tekst (VT323, isto kao ranija slika natpisa); centriran na sredinu natpisa iz Figme (x 263),
+// jer je "Koordinator projekta" duzi od "Koordinator tima". Vrh slova je na y 847 (VT323: vrh velikih
+// slova je 0.2375 velicine fonta ispod gornje ivice reda).
 .tim-coordinator-label {
-  left: calc(var(--tim-px) * 136);
-  top: calc(var(--tim-px) * 847);
-  width: calc(var(--tim-px) * 254);
+  position: absolute;
+  left: calc(var(--tim-px) * 63);
+  top: calc(var(--tim-px) * 837.6);
+  width: calc(var(--tim-px) * 400);
+  margin: 0;
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--tim-px) * 39.7);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
   pointer-events: none;
+  user-select: none;
 }
 
 // Slika tima je iza rama, centrirana na ekranu rama.
@@ -373,9 +387,10 @@
   }
 
   .tim-coordinator-label {
-    left: calc(var(--tim-px) * 129);
-    top: calc(var(--tim-px) * 447);
-    width: calc(var(--tim-px) * 151);
+    left: calc(var(--tim-px) * 84.5);
+    top: calc(var(--tim-px) * 441.4);
+    width: calc(var(--tim-px) * 240);
+    font-size: calc(var(--tim-px) * 23.6);
   }
 
   .tim-team-photo {
@@ -405,18 +420,20 @@
     width: calc(var(--tim-px) * 291.2);
   }
 
+  // Strelice su malo manje nego u Figmi (80) i odmaknute od ivica ekrana: vidljivi deo strelice je
+  // ~15 px od ivice, a i dalje ne ulazi u ram (slika strelice ima providan rub, 28-75% sirine).
   .tim-arrow {
-    top: calc(var(--tim-px) * 581);
-    width: calc(var(--tim-px) * 80);
-    height: calc(var(--tim-px) * 80);
+    top: calc(var(--tim-px) * 586);
+    width: calc(var(--tim-px) * 70);
+    height: calc(var(--tim-px) * 70);
   }
 
   .tim-arrow--left {
-    left: calc(var(--tim-px) * -14.5);
+    left: calc(var(--tim-px) * -4.6);
   }
 
   .tim-arrow--right {
-    left: calc(var(--tim-px) * 322);
+    left: calc(var(--tim-px) * 321.8);
   }
 }
 

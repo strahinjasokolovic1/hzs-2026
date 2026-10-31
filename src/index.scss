@@ -67,3 +67,10 @@ body::before {
   background-repeat: repeat;
   image-rendering: pixelated;
 }
+
+/* Sekcija van ekrana (data-offscreen postavlja Home.tsx): animacije stoje dok se ponovo ne vidi. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}

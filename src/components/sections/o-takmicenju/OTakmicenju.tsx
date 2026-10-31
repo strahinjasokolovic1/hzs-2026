@@ -46,10 +46,10 @@ const TEXT_PARTS: { text: string; keyword?: boolean }[] = [
 const FULL_TEXT = TEXT_PARTS.map((part) => part.text).join('');
 // Indeks prvog slova svakog dela u celom tekstu.
 const PART_STARTS = TEXT_PARTS.map((_, index) => TEXT_PARTS.slice(0, index).reduce((sum, part) => sum + part.text.length, 0));
-// Kucanje: na svakih TYPE_MS ms se dodaje TYPE_CHARS slova (~110 slova u sekundi; u browseru je ceo
-// tekst otkucan za ~7-9 s, jer se kratki tajmeri malo razvuku).
-const TYPE_MS = 18;
-const TYPE_CHARS = 2;
+// Kucanje: na svakih TYPE_MS ms se dodaje TYPE_CHARS slova (~143 slova u sekundi). Ista brzina je i
+// za odgovore u Pitanjima (PitanjeBoca.tsx).
+const TYPE_MS = 21;
+const TYPE_CHARS = 3;
 
 // Kapljice sluzi ispod slova naslova. Mreza naslova: pixel je 18.6 px slike (1650 x 912),
 // pocetak mreze je (55, 337); kapljica se otkida iz reda 12, ispod donjeg reda slova.

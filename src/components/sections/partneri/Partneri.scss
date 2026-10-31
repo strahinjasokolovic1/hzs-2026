@@ -71,15 +71,15 @@
   height: auto;
 }
 
-// Logo pokrovitelja: krug (22 piksela tanka) na sredini tecnosti, lagano pluta gore-dole i
+// Logo pokrovitelja: krug (19 piksela tanka) na sredini tecnosti, lagano pluta gore-dole i
 // naginje se, u pikselskim koracima. Logo je uspravan pravougaonik sa punom pozadinom, pa je
 // ceo unutar kruga iste boje (nista se ne sece).
 .partneri-sponsor-logo {
   position: absolute;
-  left: calc(var(--partneri-tank-art-px) * 29);
-  top: calc(var(--partneri-tank-art-px) * 16);
-  width: calc(var(--partneri-tank-art-px) * 22);
-  height: calc(var(--partneri-tank-art-px) * 22);
+  left: calc(var(--partneri-tank-art-px) * 30.5);
+  top: calc(var(--partneri-tank-art-px) * 17.5);
+  width: calc(var(--partneri-tank-art-px) * 19);
+  height: calc(var(--partneri-tank-art-px) * 19);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,22 +108,58 @@
   }
 }
 
-// Tecnost u tanku (kolone 33-51, redovi 10-46 mreze tanka), mehurici izlaze na vrhu.
+// Tecnost u tanku (kolone 28-51, redovi 10-46 mreze tanka), mehurici izlaze na vrhu.
 .partneri-bubbles {
   position: absolute;
-  left: calc(var(--partneri-tank-art-px) * 33);
+  left: calc(var(--partneri-tank-art-px) * 28);
   top: calc(var(--partneri-tank-art-px) * 10);
-  width: calc(var(--partneri-tank-art-px) * 19);
+  width: calc(var(--partneri-tank-art-px) * 24);
   height: calc(var(--partneri-tank-art-px) * 37);
   overflow: hidden;
   pointer-events: none;
+}
+
+// Spoljni sloj mehurica: stoji u svojoj koloni, a dok mehuric prolazi pored loga skrene u stranu
+// u luku (--partneri-bubble-shift piksela kod sredine loga) i vrati se. Isto trajanje, kasnjenje i
+// koraci kao dizanje, pa je skretanje tacno kad je mehuric u visini loga (28-85% puta).
+.partneri-bubble-path {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-column));
+  animation: partneri-bubble-around var(--partneri-bubble-duration) steps(39, end)
+    var(--partneri-bubble-delay) infinite;
+}
+
+// Profil kruga: koliki deo skretanja treba na kojoj visini (0 ispod i iznad loga, 1 kod sredine).
+@keyframes partneri-bubble-around {
+  0%,
+  28%,
+  85%,
+  100% {
+    translate: 0 0;
+  }
+  35%,
+  78% {
+    translate: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-shift) * 0.63) 0;
+  }
+  42%,
+  70% {
+    translate: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-shift) * 0.87) 0;
+  }
+  50%,
+  63% {
+    translate: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-shift) * 0.97) 0;
+  }
+  56% {
+    translate: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-shift)) 0;
+  }
 }
 
 // Mehuric je 1 piksel tanka (ili 1 x 2) i penje se piksel po piksel.
 .partneri-bubble {
   position: absolute;
   bottom: 0;
-  left: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-column));
+  left: 0;
   width: var(--partneri-tank-art-px);
   height: calc(var(--partneri-tank-art-px) * var(--partneri-bubble-height));
   background-color: $color-light-green;
@@ -152,11 +188,12 @@
   height: auto;
 }
 
-// Razmaci natpisa i trake razlikuju se po kategoriji (izmereno iz Figme).
+// Razmaci natpisa i trake razlikuju se po kategoriji (izmereno iz Figme). Godisnji je prvi
+// ispod pokrovitelja, pa ima razmak koji je u Figmi imao prvi natpis; Robni ima isti razmak kao Medijski.
 .partneri-category--robni {
   .partneri-category-label {
     width: calc(var(--partneri-px) * 234);
-    margin-top: calc(var(--partneri-px) * 24);
+    margin-top: calc(var(--partneri-px) * 52);
   }
 
   .partneri-conveyor {
@@ -167,7 +204,7 @@
 .partneri-category--godisnji {
   .partneri-category-label {
     width: calc(var(--partneri-px) * 384);
-    margin-top: calc(var(--partneri-px) * -4);
+    margin-top: calc(var(--partneri-px) * 24);
   }
 
   .partneri-conveyor {
@@ -280,6 +317,7 @@
   max-width: 90%;
   max-height: 85%;
   object-fit: contain;
+  image-rendering: auto;
   user-select: none;
 }
 
@@ -325,7 +363,7 @@
   .partneri-category--robni {
     .partneri-category-label {
       width: calc(var(--partneri-px) * 75);
-      margin-top: calc(var(--partneri-px) * 14);
+      margin-top: calc(var(--partneri-px) * 20);
     }
 
     .partneri-conveyor {
@@ -336,7 +374,7 @@
   .partneri-category--godisnji {
     .partneri-category-label {
       width: calc(var(--partneri-px) * 123);
-      margin-top: 0;
+      margin-top: calc(var(--partneri-px) * 14);
     }
 
     .partneri-conveyor {
@@ -365,6 +403,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .partneri-bubble,
+  .partneri-bubble-path,
   .partneri-sponsor-logo {
     animation: none;
   }

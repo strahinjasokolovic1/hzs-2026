@@ -1,6 +1,6 @@
 // Tekstovi i opcije po Excelu "Koncept prijave - HZS 9.0".
 // Vrednosti (role, heard_from) moraju da se poklapaju sa edge funkcijom
-// submit-application u HZS Supabase projektu.
+// hzs-submit-application (Supabase projekat je zajednicki sa S2S-om).
 
 export type ApplicationType = 'full_team' | 'missing_member' | 'individual';
 export type Role = 'frontend' | 'backend' | 'full_stack' | 'dizajn';

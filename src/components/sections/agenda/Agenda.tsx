@@ -262,6 +262,8 @@ const Agenda = () => {
     // Prvi put signal krene tek kad se linije iscrtaju.
     const startAt = performance.now() + (signalDelayDoneRef.current ? 0 : SIGNAL_START_DELAY_MS);
     signalDelayDoneRef.current = true;
+    // Signal se pomera u koracima, pa se stil menja samo kad predje na sledeci korak.
+    const lastStep: Partial<Record<Layout, string>> = {};
 
     const tick = (now: number) => {
       const elapsed = Math.max(0, now - startAt) / 1000;
@@ -270,6 +272,9 @@ const Agenda = () => {
         if (!element) return;
         const step = LINE_STYLE[layout].thickness;
         const distance = Math.floor(((elapsed * SIGNAL_SPEED[layout]) % SIGNAL_LENGTH[layout]) / step) * step;
+        const key = `${distance}:${now < startAt}`;
+        if (lastStep[layout] === key) return;
+        lastStep[layout] = key;
         const [x, y] = signalPointAt(layout, distance);
         element.style.setProperty('--agenda-x', String(x));
         element.style.setProperty('--agenda-y', String(y));

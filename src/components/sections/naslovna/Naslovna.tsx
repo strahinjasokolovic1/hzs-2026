@@ -28,7 +28,7 @@ const Naslovna = () => {
   return (
     <section id="naslovna" className="naslovna">
       <div className="naslovna__content">
-        {/* tekst.png je isti naslov sa belom pozadinom iza slova: kratko blinka, ostaje na hover,
+        {/* tekst.png je isti naslov sa belom pozadinom iza slova: povremeno kratko blinka (bez hovera),
             a na tap (klik) trepne odmah. */}
         <h1 className="naslovna__title" onClick={handleTitleTap}>
           <img

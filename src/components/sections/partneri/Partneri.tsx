@@ -30,10 +30,13 @@ const SECONDS_PER_TANK = 5;
 // Srafovi na traci su na svakih 110 px dizajna, dovoljno da pokriju sirok ekran.
 const SCREW_COUNT = 30;
 
-// Mehurici u velikom tanku: tank je nacrtan u mrezi od 80 x 70 piksela, a tecnost
-// (desno od pukotine, levo od odsjaja) je kolone 33-51, redovi 10-46.
-const BUBBLE_AREA_COLUMNS = 19;
-const BUBBLE_COUNT = 18;
+// Mehurici u velikom tanku: tank je nacrtan u mrezi od 80 x 70 piksela, a mehurici se dizu kroz
+// kolone 28-51, redove 10-46 tecnosti. Logo pokrovitelja je krug sa sredistem u koloni 12 tog
+// prostora (40 u tanku); mehurici ga zaobilaze u luku (BUBBLE_LOGO_RADIUS = poluprecnik loga sa
+// ivicom i malo vazduha), pa se vrate na svoju kolonu.
+const BUBBLE_COLUMNS = [0, 2, 5, 8, 11, 13, 16, 19, 21, 23];
+const BUBBLE_LOGO_CENTER = 12;
+const BUBBLE_LOGO_RADIUS = 11.5;
 
 // Uvek isti "slucajni" raspored (seed), da se mehurici ne menjaju pri svakom renderu.
 const createRandom = (seed: number) => () => {
@@ -42,10 +45,15 @@ const createRandom = (seed: number) => () => {
 };
 
 const random = createRandom(2026);
-const BUBBLES = Array.from({ length: BUBBLE_COUNT }, () => {
+const BUBBLES = BUBBLE_COLUMNS.map((column) => {
   const duration = 3 + random() * 4;
+  // Koliko piksela mehuric skrene u stranu kod sredine loga (na stranu bliziju svojoj koloni).
+  const offset = column - BUBBLE_LOGO_CENTER;
+  const side = offset === 0 ? (random() < 0.5 ? -1 : 1) : Math.sign(offset);
+  const shift = Math.max(0, BUBBLE_LOGO_RADIUS - Math.abs(offset)) * side;
   return {
-    column: Math.floor(random() * BUBBLE_AREA_COLUMNS),
+    column,
+    shift,
     height: random() < 0.6 ? 1 : 2,
     duration,
     // Negativno kasnjenje: mehurici su odmah rasporedjeni po celom tanku.
@@ -141,19 +149,23 @@ const Partneri = () => {
             <img className="partneri-sponsor-logo-img" src={pokroviteljLogo} alt="Nordeus" draggable={false} />
           </span>
           <div className="partneri-bubbles" aria-hidden="true">
+            {/* Spoljni sloj skrece mehuric oko loga, unutrasnji ga dize (isto trajanje i kasnjenje). */}
             {BUBBLES.map((bubble, index) => (
               <span
-                className="partneri-bubble"
+                className="partneri-bubble-path"
                 style={
                   {
                     '--partneri-bubble-column': bubble.column,
+                    '--partneri-bubble-shift': bubble.shift,
                     '--partneri-bubble-height': bubble.height,
                     '--partneri-bubble-duration': `${bubble.duration.toFixed(2)}s`,
                     '--partneri-bubble-delay': `${bubble.delay.toFixed(2)}s`,
                   } as CSSProperties
                 }
                 key={index}
-              />
+              >
+                <span className="partneri-bubble" />
+              </span>
             ))}
           </div>
         </div>

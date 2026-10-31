@@ -309,19 +309,24 @@
   border-radius: 0;
   outline: none;
   background: transparent;
-  color: $color-light-purple;
+  // Tamnoljubicasta slova sa svetlozelenim obodom od jednog piksela: citljiva i preko sara u tecnosti.
+  color: $color-dark-purple;
   font-family: $font-accent;
   font-size: calc(var(--prijava-u) * 30);
   text-align: center;
   text-align-last: center;
+  text-shadow:
+    1px 0 0 $color-light-green,
+    -1px 0 0 $color-light-green,
+    0 1px 0 $color-light-green,
+    0 -1px 0 $color-light-green;
   appearance: none;
   cursor: text;
 
-  // Primer u praznom polju: tamnija ljubicasta (dobro se vidi na zelenom), malo providna,
-  // da se razlikuje od unetog teksta.
+  // Primer u praznom polju: ljubicasta (svetlija od unetog teksta), da se razlikuje od njega.
   &::placeholder {
     color: $color-purple;
-    opacity: 0.85;
+    opacity: 1;
   }
 }
 
@@ -348,7 +353,7 @@
 }
 
 .prijava-grade-button--empty {
-  color: rgba($color-purple, 0.85);
+  color: $color-purple;
 }
 
 // Strelica je pixel art (5 x 3 piksela, piksel kao u epruveti ~7.3 px dizajna),
@@ -672,15 +677,40 @@
 }
 
 // ---------- Greske i dugmad ----------
+// Svetla plocica sa pikselskim okvirom (odseceni uglovi) i znakom "!", da se vidi na tamnoj pozadini.
 .prijava-error {
+  --prijava-error-px: calc(var(--prijava-u) * 4);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--prijava-u) * 12);
   max-width: calc(var(--prijava-u) * 620);
-  margin: calc(var(--prijava-u) * 10) 0 0;
-  padding: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 14);
-  background: $color-light-purple;
-  color: $color-white;
-  font-size: calc(var(--prijava-u) * 27);
-  line-height: 1.15;
+  margin: calc(var(--prijava-u) * 14) 0 0;
+  padding: calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 16) calc(var(--prijava-u) * 6) calc(var(--prijava-u) * 8);
+  background: $color-white;
+  box-shadow:
+    var(--prijava-error-px) 0 0 $color-light-purple,
+    calc(var(--prijava-error-px) * -1) 0 0 $color-light-purple,
+    0 var(--prijava-error-px) 0 $color-light-purple,
+    0 calc(var(--prijava-error-px) * -1) 0 $color-light-purple;
+  color: $color-dark-purple;
+  font-family: $font-accent;
+  font-size: calc(var(--prijava-u) * 32);
+  line-height: 1.05;
+  // Tekst je centriran kao natpisi i polja iznad (i kad ide u dva reda).
   text-align: center;
+
+  &::before {
+    content: '!';
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--prijava-u) * 30);
+    height: calc(var(--prijava-u) * 30);
+    background: $color-light-purple;
+    color: $color-white;
+    font-size: calc(var(--prijava-u) * 30);
+    line-height: 1;
+  }
 }
 
 .prijava-actions {
@@ -743,11 +773,6 @@
   font-family: $font-accent;
   font-size: calc(var(--prijava-u) * 64);
   font-weight: 400;
-}
-
-.prijava-done-text {
-  margin: 0;
-  font-size: calc(var(--prijava-u) * 34);
 }
 
 // ---------- Desktop raspored (siri od telefona) ----------
@@ -947,7 +972,7 @@
 
     .prijava-error {
       max-width: calc(var(--prijava-qu) * 480);
-      font-size: calc(var(--prijava-qu) * 27);
+      font-size: calc(var(--prijava-qu) * 32);
     }
   }
 
@@ -1126,6 +1151,12 @@
     display: none;
   }
 
+  // Zombi pored napomene: 20% manji od zombija u hero sekciji (100 od 390).
+  .prijava-zombie {
+    width: calc(100vw * 80 / 390);
+    flex-shrink: 0;
+  }
+
   // U uzanoj boci opcije "kako ste saznali" zauzimaju skoro celu tecnost.
   .prijava-flask--izliva .prijava-heard-list {
     top: 10%;
@@ -1140,10 +1171,23 @@
 
   .prijava-label,
   .prijava-question-label {
-    font-size: calc(var(--prijava-u) * 40);
+    font-size: calc(var(--prijava-u) * 44);
+  }
+
+  // Epruvete sa poljima za unos su na telefonu vece od ostatka strane (~0.71 umesto 0.6 velicine
+  // desktopa), da se lakse kuca i cita: sve unutar epruvete (tekst, strelica, lista razreda) raste s njom.
+  // Najsira (srednja skola) i dalje staje u ekran od 390.
+  .prijava-tube {
+    --prijava-u: calc(100vw / 390 * 0.7057);
+  }
+
+  .prijava-field {
+    gap: calc(var(--prijava-u) * 12);
   }
 
   .prijava-note-text {
+    // Razmak od desne ivice ekrana.
+    margin-right: calc(100vw * 16 / 390);
     font-size: calc(var(--prijava-u) * 29);
   }
 
