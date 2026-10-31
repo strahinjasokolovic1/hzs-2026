@@ -182,23 +182,21 @@
   transform: translateX(-50%);
 }
 
-// Dugme u istom stilu kao ostala na sajtu (ljubicasto, zelena slova i ivica).
+// Dugme isto kao Prijava na heroju: dugme-siroko.png su uglovi i okvir iz dugme-hero.png (bez
+// natpisa), sire i nize (5 : 1), a zelena slova idu preko. Dugme je ~121 piksel siroko; jedan
+// njegov piksel je --pravilnik-button-px.
 .pravilnik-stone-link {
+  --pravilnik-button-px: calc(var(--pravilnik-stone-px) * 320 / 121);
+
   position: absolute;
   left: 50%;
-  top: calc(var(--pravilnik-stone-px) * 610);
+  top: calc(var(--pravilnik-stone-px) * 611);
+  display: block;
+  width: calc(var(--pravilnik-stone-px) * 320);
   transform: translateX(-50%);
-  padding: calc(var(--pravilnik-stone-px) * 8) calc(var(--pravilnik-stone-px) * 20);
-  border: calc(var(--pravilnik-stone-px) * 4) solid $color-green;
-  background: $color-purple;
-  color: $color-green;
-  font-family: $font-accent;
-  font-weight: $font-regular;
-  font-size: calc(var(--pravilnik-stone-px) * 34);
-  line-height: 1;
+  line-height: 0;
   text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 
   &:focus-visible {
     outline: 2px solid $color-green;
@@ -206,21 +204,64 @@
   }
 
   &:active {
-    background: $color-dark-purple;
+    translate: 0 var(--pravilnik-button-px);
   }
 }
 
-// Dok pravilnik ne stigne: isti izgled, ali nije link (ne reaguje na mis ni klik).
-.pravilnik-stone-link--soon {
-  cursor: default;
-  user-select: none;
+.pravilnik-canvas .pravilnik-stone-link-img {
+  width: 100%;
+  height: auto;
 }
 
+// Natpis: zelena slova sa tamnozelenom senkom piksel ispod, kao "PRIJAVA" na slici dugmeta.
+.pravilnik-stone-link-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: var(--pravilnik-button-px);
+  color: $color-green;
+  font-family: $font-accent;
+  font-weight: $font-regular;
+  font-size: calc(var(--pravilnik-stone-px) * 34);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 var(--pravilnik-button-px) 0 $color-dark-green;
+  white-space: nowrap;
+}
+
+// Hover kao na Prijavi u heroju: beli obod od jednog piksela i sivi oko njega.
 @media (hover: hover) and (pointer: fine) {
   .pravilnik-stone-link:not(.pravilnik-stone-link--soon):hover {
-    background: $color-light-purple;
-    color: $color-light-green;
+    filter: drop-shadow(var(--pravilnik-button-px) 0 0 $color-white)
+      drop-shadow(calc(var(--pravilnik-button-px) * -1) 0 0 $color-white)
+      drop-shadow(0 var(--pravilnik-button-px) 0 $color-white)
+      drop-shadow(0 calc(var(--pravilnik-button-px) * -1) 0 $color-white)
+      drop-shadow(var(--pravilnik-button-px) 0 0 $color-gray)
+      drop-shadow(calc(var(--pravilnik-button-px) * -1) 0 0 $color-gray)
+      drop-shadow(0 var(--pravilnik-button-px) 0 $color-gray)
+      drop-shadow(0 calc(var(--pravilnik-button-px) * -1) 0 $color-gray)
+      brightness(1.12);
   }
+}
+
+// Dok pravilnik nije postavljen (PRAVILNIK_PDF_URL je null): obican natpis, nije link.
+.pravilnik-stone-link--soon {
+  top: calc(var(--pravilnik-stone-px) * 610);
+  width: auto;
+  padding: calc(var(--pravilnik-stone-px) * 8) calc(var(--pravilnik-stone-px) * 20);
+  border: calc(var(--pravilnik-stone-px) * 4) solid $color-green;
+  background: $color-purple;
+  color: $color-green;
+  font-family: $font-accent;
+  font-size: calc(var(--pravilnik-stone-px) * 34);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
 }
 
 // ---------- Ruka zombija ----------
@@ -370,11 +411,13 @@
     margin-bottom: calc(var(--pravilnik-px) * -28);
   }
 
+  // Ruka je ~20% manja nego u Figmi (126 x 190), da ne zaklanja dugme; dno je isto, a desna ivica
+  // je na ivici platna (390), da se ruka ne sece.
   .pravilnik-hand {
-    left: calc(var(--pravilnik-px) * 276);
-    top: calc(var(--pravilnik-px) * 655);
-    width: calc(var(--pravilnik-px) * 126);
-    height: calc(var(--pravilnik-px) * 190);
+    left: calc(var(--pravilnik-px) * 290);
+    top: calc(var(--pravilnik-px) * 694);
+    width: calc(var(--pravilnik-px) * 100);
+    height: calc(var(--pravilnik-px) * 151);
   }
 }
 

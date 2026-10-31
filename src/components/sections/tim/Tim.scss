@@ -405,18 +405,20 @@
     width: calc(var(--tim-px) * 291.2);
   }
 
+  // Strelice su malo manje nego u Figmi (80) i odmaknute od ivica ekrana: vidljivi deo strelice je
+  // ~15 px od ivice, a i dalje ne ulazi u ram (slika strelice ima providan rub, 28-75% sirine).
   .tim-arrow {
-    top: calc(var(--tim-px) * 581);
-    width: calc(var(--tim-px) * 80);
-    height: calc(var(--tim-px) * 80);
+    top: calc(var(--tim-px) * 586);
+    width: calc(var(--tim-px) * 70);
+    height: calc(var(--tim-px) * 70);
   }
 
   .tim-arrow--left {
-    left: calc(var(--tim-px) * -14.5);
+    left: calc(var(--tim-px) * -4.6);
   }
 
   .tim-arrow--right {
-    left: calc(var(--tim-px) * 322);
+    left: calc(var(--tim-px) * 321.8);
   }
 }
 

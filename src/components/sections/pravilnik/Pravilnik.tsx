@@ -2,6 +2,8 @@ import { lazy, Suspense, useRef, useState, type CSSProperties } from 'react';
 import dusa1Img from '@/assets/pravilnik/dusa-1.png';
 import dusa2Img from '@/assets/pravilnik/dusa-2.png';
 import dusa3Img from '@/assets/pravilnik/dusa-3.png';
+// Dugme kao Prijava na heroju (uglovi iz dugme-hero.png, bez natpisa), sire i nize; tekst ide preko.
+import dugmeImg from '@/assets/pravilnik/dugme-siroko.png';
 import logoGravuraImg from '@/assets/pravilnik/logo-gravura.png';
 import naslovImg from '@/assets/pravilnik/naslov.png';
 import rukaImg from '@/assets/pravilnik/ruka.png';
@@ -27,9 +29,8 @@ const TITLE_DROPS = [
 const SOULS = [dusa1Img, dusa2Img, dusa2Img, dusa1Img, dusa3Img];
 
 // Ceo pravilnik je PDF u public/; dugme na spomeniku ga otvara u pregledu na sajtu.
-// Novi pravilnik jos nije gotov: dok je null, na spomeniku pise "Pravilnik uskoro" (bez linka).
-// Kad stigne: PDF u public/pravilnik.pdf i ovde '/pravilnik.pdf'.
-const PRAVILNIK_PDF_URL: string | null = null;
+// Bez PDF-a (null) na spomeniku pise "Pravilnik uskoro" (bez linka).
+const PRAVILNIK_PDF_URL: string | null = '/pravilnik.pdf';
 
 // Pregled (react-pdf + pdf.js) se ucitava tek kad zatreba, da ne uvecava pocetno ucitavanje sajta.
 // Kad se mis/prst priblizi dugmetu, kod i PDF krenu da se ucitavaju unapred, pa se pregled otvori brze.
@@ -110,7 +111,8 @@ const Pravilnik = () => {
                 setIsPdfOpen(true);
               }}
             >
-              Pravilnik (PDF)
+              <img className="pravilnik-stone-link-img" src={dugmeImg} alt="" draggable={false} />
+              <span className="pravilnik-stone-link-text">Preuzmi pravilnik</span>
             </a>
           ) : (
             <span className="pravilnik-stone-link pravilnik-stone-link--soon">Pravilnik uskoro</span>
