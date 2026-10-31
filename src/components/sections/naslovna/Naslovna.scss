@@ -247,6 +247,14 @@ $naslovna-prijava-glow:
   display: none;
 }
 
+// Slika zgrada se na sirokim ekranima sece odozgo (vidi .naslovna__zgrade-img), pa se i sloj prozora
+// veze za donju ivicu: visina mu je visina cele slike (720 x 260), a visak ide iznad i ostaje odsecen.
+.naslovna__prozori--desktop {
+  top: auto;
+  bottom: 0;
+  height: calc(100cqw * 260 / 720);
+}
+
 // Ugasen prozor: isecak iz iste slike zgrada, ali sa ugasenim prozorima, malo veci od prozora
 // (piksel zida oko njega), pa se ivice poklope i kad se slika skalira. Vecinu vremena je
 // providan (prozor svetli), pa se polako pojavi i nestane (vidi keyframes ispod).
@@ -295,11 +303,12 @@ $naslovna-prijava-glow:
   display: block;
   width: 100%;
   height: auto;
-  // Dovoljno da se na ekranima do 16:9 vidi cela slika, sa zemljom na dnu; sece se tek na
-  // sirim ekranima (21:9), da zgrade ne pokriju naslov.
+  // Dovoljno da se na ekranima do ~16:9 vidi cela slika; sece se na sirim ekranima (Edge/Chrome sa
+  // alatnim trakama su vec ~2:1), da zgrade ne pokriju naslov. Sece se ODOZGO (vrhovi krovova), a ne
+  // odozdo: donja talasasta ivica mora da ostane cela, jer ispod nje pocinje "O takmicenju".
   max-height: calc(var(--naslovna-design-width) * 670 / 1440);
   object-fit: cover;
-  object-position: center top;
+  object-position: center bottom;
   user-select: none;
 }
 
