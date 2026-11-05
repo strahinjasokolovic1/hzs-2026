@@ -477,8 +477,9 @@ Kratak opis onoga što svaka sekcija treba da radi pored samog izgleda iz Figme.
 
 9. **Partneri**
    - Glavni kontejner: logo glavnog partnera **konstantno osciluje** (lagano se njiše).
+   - Pokrovitelj je **Nordeus fondacija**: u velikom tanku pluta u tečnosti njihov zvanični vertikalni logo u boji (`nordeus-fondacija-vertikalni.png`, ceo i bez izmena oblika), a na kartici je horizontalni logo (`nordeus-fondacija-horizontalni.png`), link https://nordeusfondacija.org. Partner ima opciono polje `previewLogo` za logo na kartici kad treba da bude drugačiji nego u tanku.
    - Pokretna traka: ostali partneri su na pokretnoj traci na kojoj se **šrafovi okreću**.
-   - Kartica na prelazak mišem (`PartnerPreview`, `usePartnerPreview.ts`): preko tanka se otvara kartica sa logom, vrstom partnera, imenom, domenom i "Otvori ↗". Dok je kartica otvorena traka stoji, a kartica čeka 2 s ako miš krene ka njoj. Ceo tank je link na sajt partnera (novi tab); posle prevlačenja trake (`useConveyorDrag.ts`) klik ne otvara link. Na telefonu nema kartice, tap otvara sajt; Tab sa tastature takođe otvara karticu. Isto važi i za tank pokrovitelja.
+   - Kartica na prelazak mišem (`PartnerPreview`, `usePartnerPreview.ts`): preko tanka se otvara kartica sa logom, vrstom partnera, imenom, domenom i "Otvori ↗". Dok je kartica otvorena traka stoji, a kartica čeka 2 s ako miš krene ka njoj. Ceo tank je link na sajt partnera (novi tab); posle prevlačenja trake (`useConveyorDrag.ts`) klik ne otvara link. Na telefonu nema kartice, tap otvara sajt; Tab sa tastature takođe otvara karticu. Isto važi i za tank pokrovitelja (`SPONSOR` u `Partneri.tsx`).
    - Linkovi su u `partneriData.ts` (polje `url`), za nove partnere obavezno dodati `url`.
 
 10. **Pravilnik**

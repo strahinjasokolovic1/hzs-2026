@@ -71,23 +71,15 @@
   height: auto;
 }
 
-// Logo pokrovitelja: krug (19 piksela tanka) na sredini tecnosti, lagano pluta gore-dole i
-// naginje se, u pikselskim koracima. Logo je uspravan pravougaonik sa punom pozadinom, pa je
-// ceo unutar kruga iste boje (nista se ne sece).
+// Logo pokrovitelja: zvanican vertikalni logo Nordeus fondacije u boji (plavi pravougaonik sa belim
+// znakom i imenom), ceo i bez izmena oblika. Stoji na sredini tecnosti (sirok 19 piksela tanka) i
+// lagano pluta gore-dole i naginje se, u pikselskim koracima.
 .partneri-sponsor-logo {
   position: absolute;
   left: calc(var(--partneri-tank-art-px) * 30.5);
-  top: calc(var(--partneri-tank-art-px) * 17.5);
+  top: calc(var(--partneri-tank-art-px) * 14.3);
   width: calc(var(--partneri-tank-art-px) * 19);
-  height: calc(var(--partneri-tank-art-px) * 19);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  // Boja pozadine samog logoa (#e7482a u pokrovitelj-logo.svg).
-  background: #e7482a;
-  box-shadow: 0 0 0 var(--partneri-tank-art-px) $color-black;
-  overflow: hidden;
+  aspect-ratio: 1081 / 1618;
   pointer-events: none;
   animation: partneri-sponsor-float 3.4s steps(8, end) infinite alternate;
 }
@@ -105,8 +97,8 @@
 
 .partneri-sponsor-logo-img {
   display: block;
-  width: auto;
-  height: 82%;
+  width: 100%;
+  height: 100%;
   image-rendering: auto;
 }
 

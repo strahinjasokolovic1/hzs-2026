@@ -1,7 +1,8 @@
 import { useEffect, type CSSProperties, type FocusEvent, type PointerEvent } from 'react';
 import naslovImg from '@/assets/partneri/naslov.png';
 import pokroviteljLabel from '@/assets/partneri/pokrovitelj.svg';
-import pokroviteljLogo from '@/assets/partneri/pokrovitelj-logo.svg';
+import pokroviteljKarticaLogo from '@/assets/partneri/nordeus-fondacija-horizontalni.png';
+import pokroviteljLogo from '@/assets/partneri/nordeus-fondacija-vertikalni.png';
 import srafImg from '@/assets/partneri/sraf.png';
 import tankImg from '@/assets/partneri/tank.png';
 import tenkPokroviteljImg from '@/assets/partneri/tenk-pokrovitelj.png';
@@ -65,7 +66,13 @@ const BUBBLES = BUBBLE_COLUMNS.map((column) => {
 
 type TankSlot = Partner | null;
 
-const SPONSOR: Partner = { name: 'Nordeus', logo: pokroviteljLogo, url: 'https://nordeus.com' };
+// Zvanicni logoi u boji: u tanku vertikalni, u kartici horizontalni (oba beli na plavom).
+const SPONSOR: Partner = {
+  name: 'Nordeus fondacija',
+  logo: pokroviteljLogo,
+  previewLogo: pokroviteljKarticaLogo,
+  url: 'https://nordeusfondacija.org',
+};
 
 type PreviewControls = ReturnType<typeof usePartnerPreview>;
 

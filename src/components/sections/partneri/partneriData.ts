@@ -10,6 +10,8 @@ export interface Partner {
   logo: string;
   // Sajt partnera: tank vodi na njega, a pri prelasku misem pokaze se kartica sa linkom.
   url?: string;
+  // Logo za karticu, ako se razlikuje od loga u tanku.
+  previewLogo?: string;
 }
 
 export interface PartnerCategory {

@@ -41,7 +41,7 @@ const PartnerPreview = ({ preview, onPointerEnter, onPointerLeave, onOpen }: Par
       onPointerLeave={onPointerLeave}
     >
       <div className="partner-preview-logo">
-        <img className="partner-preview-logo-img" src={partner.logo} alt="" draggable={false} />
+        <img className="partner-preview-logo-img" src={partner.previewLogo ?? partner.logo} alt="" draggable={false} />
       </div>
 
       <div className="partner-preview-body">
