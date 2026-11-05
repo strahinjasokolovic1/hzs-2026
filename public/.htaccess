@@ -1,0 +1,10 @@
+# Kesiranje na serveru (LiteSpeed/Apache cita ovaj fajl iz korena sajta).
+# Bez ovoga server ne salje Cache-Control, pa browser sam proceni koliko dugo da cuva fajl
+# i posetioci mogu danima da vide staru verziju sajta.
+# Fajlovi u assets/ (hes u imenu) imaju svoja pravila u assets/.htaccess.
+<IfModule mod_headers.c>
+  # index.html i ostalo bez hesa u imenu: browser uvek proveri da li ima novija verzija.
+  <FilesMatch "\.(html|ico|png|svg|mp3|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -1,8 +1,7 @@
 import { useState, type CSSProperties } from 'react';
-import naslovImg from '@/assets/nagrade/nagrade naslov.png';
-import ostrvoImg from '@/assets/nagrade/ostrvo nagrade.png';
-import svecaImg from '@/assets/nagrade/sveca animacija - Copy1 2.png';
-import ugasenaSvecaImg from '@/assets/nagrade/ugasena sveca.png';
+import naslovImg from '@/assets/nagrade/naslov.png';
+import ostrvoImg from '@/assets/nagrade/ostrvo.png';
+import ugasenaSvecaImg from '@/assets/nagrade/sveca-ugasena.png';
 import './Nagrade.scss';
 import { PRIZES } from './nagradeData';
 
@@ -89,8 +88,8 @@ const Nagrade = () => {
                 key={candle.side}
               >
                 <img className="nagrade-candle-off" src={ugasenaSvecaImg} alt="" draggable={false} />
-                <img className="nagrade-candle-body" src={svecaImg} alt="" draggable={false} />
-                <img className="nagrade-candle-flame" src={svecaImg} alt="" draggable={false} />
+                {/* Upaljena sveca: 4 kadra plamena jedan pored drugog (sveca-plamen.png), menjaju se u koracima. */}
+                <span className="nagrade-candle-lit" />
               </span>
             );
           })}

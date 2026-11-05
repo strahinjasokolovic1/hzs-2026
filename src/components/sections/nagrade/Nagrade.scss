@@ -34,12 +34,12 @@
 }
 
 // Slova svih naslova sekcija su iste visine: 100 px dizajna na desktopu, 36 na telefonu.
-// Naslov je mreza 48 x 11 piksela (slova 8 redova, curke 3), pa je jedan piksel 12.5 px dizajna.
+// Naslov je mreza 48 x 11 piksela (slova 8 redova, curke 3); mere su iz Figme (611 x 140).
 .nagrade-title-wrap {
   position: absolute;
-  left: calc(var(--nagrade-px) * 420);
-  top: calc(var(--nagrade-px) * 53);
-  width: calc(var(--nagrade-px) * 600);
+  left: calc(var(--nagrade-px) * 414);
+  top: calc(var(--nagrade-px) * 68);
+  width: calc(var(--nagrade-px) * 611);
   aspect-ratio: 48 / 11;
 }
 
@@ -49,25 +49,26 @@
   height: auto;
 }
 
-// ---------- Scena: ostrvo, grobovi, svece (px iz desktop Figme) ----------
-// Scena je 30 px iznad Figme, da razmak od naslova do iznosa ne bude prevelik.
+// ---------- Scena: ostrvo, grobovi, svece (px iz desktop Figme, frame "Nagrade - Ognjen") ----------
+// Slike su pikselski crtezi u pravoj velicini (1 px slike = 1 piksel crteza), uvecani bez zamucivanja.
 .nagrade-stage {
   position: absolute;
   left: 0;
-  top: calc(var(--nagrade-px) * -30);
+  top: 0;
   width: calc(var(--nagrade-stage-px) * 1440);
   height: calc(var(--nagrade-stage-px) * 1024);
   pointer-events: none;
 }
 
 .nagrade-canvas .nagrade-island {
-  left: calc(var(--nagrade-stage-px) * 346);
-  top: calc(var(--nagrade-stage-px) * 665);
-  width: calc(var(--nagrade-stage-px) * 752);
+  left: calc(var(--nagrade-stage-px) * 337);
+  top: calc(var(--nagrade-stage-px) * 585.15);
+  width: calc(var(--nagrade-stage-px) * 766.39);
 }
 
-// Grob je dugme velicine vidljivog dela neaktivne slike (spomenik + postolje). Aktivna slika (sa
-// svetlom) je iste sirine i poravnata po dnu, pa svetlo izlazi iznad dugmeta.
+// Grob je dugme velicine neaktivne slike (spomenik + postolje). Aktivna slika (sa svetlom) je
+// poravnata po dnu, pa svetlo izlazi iznad dugmeta; siroka je 71 piksel crteza, a vodoravni pomak
+// prema neaktivnoj slici je za svaki grob ispod (--nagrade-light-left).
 .nagrade-grave {
   position: absolute;
   padding: 0;
@@ -77,11 +78,17 @@
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
 
-  .nagrade-grave-img,
-  .nagrade-grave-light {
+  .nagrade-grave-img {
     left: 0;
     bottom: 0;
     width: 100%;
+    height: auto;
+  }
+
+  .nagrade-grave-light {
+    left: var(--nagrade-light-left, 0%);
+    bottom: 0;
+    width: var(--nagrade-light-width, 100%);
     height: auto;
   }
 
@@ -123,53 +130,51 @@
 // Spomenik 1 je ispred 2 i 3 (postolja se preklapaju).
 .nagrade-grave--1 {
   --nagrade-light-idle: 7.3s;
-  --nagrade-amount-gap: 113;
+  // Iznos je ~5 px iznad vrha svetla (svetlo je 26 piksela crteza iznad groba).
+  --nagrade-amount-gap: 106;
   --nagrade-glow: #{$color-green};
   --nagrade-glow-duration: 2.6s;
+  // Grob je 70 piksela crteza, svetlo 71 i pocinje piksel levije.
+  --nagrade-light-left: -1.4286%;
+  --nagrade-light-width: 101.4286%;
 
   z-index: 2;
-  left: calc(var(--nagrade-stage-px) * 573);
-  top: calc(var(--nagrade-stage-px) * 448.7);
-  width: calc(var(--nagrade-stage-px) * 290);
-  height: calc(var(--nagrade-stage-px) * 359.3);
+  left: calc(var(--nagrade-stage-px) * 582.05);
+  top: calc(var(--nagrade-stage-px) * 374);
+  width: calc(var(--nagrade-stage-px) * 272.82);
+  height: calc(var(--nagrade-stage-px) * 338.22);
 
   .nagrade-amount {
     font-size: calc(var(--nagrade-stage-px) * 66);
   }
 }
 
-// Slike groba 2 imaju providan rub (neaktivna 9 px levo, aktivna 12 px desno), pa su malo sire od dugmeta.
 .nagrade-grave--2 {
   --nagrade-light-idle: 9.1s;
-  --nagrade-amount-gap: 101;
+  --nagrade-amount-gap: 80;
   --nagrade-glow-duration: 3.1s;
+  // Grob i svetlo su po 71 piksel crteza; svetlo pocinje piksel desnije.
+  --nagrade-light-left: 1.4085%;
 
   z-index: 1;
-  left: calc(var(--nagrade-stage-px) * 364);
-  top: calc(var(--nagrade-stage-px) * 452.3);
-  width: calc(var(--nagrade-stage-px) * 238.6);
-  height: calc(var(--nagrade-stage-px) * 293.7);
-
-  .nagrade-grave-img {
-    left: -1.148%;
-    width: 101.148%;
-  }
-
-  .nagrade-grave-light {
-    width: 101.423%;
-  }
+  left: calc(var(--nagrade-stage-px) * 383.98);
+  top: calc(var(--nagrade-stage-px) * 422.58);
+  width: calc(var(--nagrade-stage-px) * 198.07);
+  height: calc(var(--nagrade-stage-px) * 241.05);
 }
 
 .nagrade-grave--3 {
   --nagrade-light-idle: 8.2s;
-  --nagrade-amount-gap: 96;
+  --nagrade-amount-gap: 77;
   --nagrade-glow-duration: 2.8s;
+  --nagrade-light-left: -1.4286%;
+  --nagrade-light-width: 101.4286%;
 
   z-index: 1;
-  left: calc(var(--nagrade-stage-px) * 845);
-  top: calc(var(--nagrade-stage-px) * 470.8);
-  width: calc(var(--nagrade-stage-px) * 224);
-  height: calc(var(--nagrade-stage-px) * 275.2);
+  left: calc(var(--nagrade-stage-px) * 858.61);
+  top: calc(var(--nagrade-stage-px) * 422.58);
+  width: calc(var(--nagrade-stage-px) * 179.39);
+  height: calc(var(--nagrade-stage-px) * 220.5);
 }
 
 .nagrade-grave--2,
@@ -277,12 +282,12 @@
 }
 
 // ---------- Svece (pored spomenika 1) ----------
-// Sveca je nacrtana u mrezi 32 x 32 piksela; plamen je redovi 6-17, telo 18-25 (od 56.25% visine).
+// Sveca je nacrtana u mrezi 32 x 32 piksela. Leva je u Figmi okrenuta kao u ogledalu.
 .nagrade-candle {
   position: absolute;
   z-index: 3;
-  top: calc(var(--nagrade-stage-px) * 609.5);
-  width: calc(var(--nagrade-stage-px) * 120);
+  top: calc(var(--nagrade-stage-px) * 537.88);
+  width: calc(var(--nagrade-stage-px) * 115.65);
   aspect-ratio: 1;
 
   img {
@@ -293,55 +298,41 @@
 }
 
 .nagrade-candle--left {
-  left: calc(var(--nagrade-stage-px) * 539);
+  left: calc(var(--nagrade-stage-px) * 539.12);
+  transform: scaleX(-1);
 }
 
 .nagrade-candle--right {
-  left: calc(var(--nagrade-stage-px) * 773);
+  left: calc(var(--nagrade-stage-px) * 782.69);
 }
 
-.nagrade-candle .nagrade-candle-body,
-.nagrade-candle .nagrade-candle-flame,
-.nagrade-candle--lit .nagrade-candle-off {
+// Plamen: 4 kadra iz animacije sveca (sveca-plamen.png), svaki kadar je cela sirina svece.
+.nagrade-candle-lit {
+  position: absolute;
+  inset: 0;
+  background: url('@/assets/nagrade/sveca-plamen.png') 0 0 / 400% 100% no-repeat;
   visibility: hidden;
 }
 
-.nagrade-candle--lit .nagrade-candle-body,
-.nagrade-candle--lit .nagrade-candle-flame {
-  visibility: visible;
+.nagrade-candle--lit {
+  .nagrade-candle-off {
+    visibility: hidden;
+  }
+
+  .nagrade-candle-lit {
+    visibility: visible;
+    animation: nagrade-candle-flicker 0.6s steps(4, jump-end) infinite;
+  }
 }
 
-.nagrade-candle .nagrade-candle-body {
-  clip-path: inset(56.25% 0 0 0);
-}
-
-// Plamen treperi u pikselskim koracima: ogleda se oko fitilja (kolona 16) i malo izduzi.
-.nagrade-candle .nagrade-candle-flame {
-  clip-path: inset(0 0 43.75% 0);
-  transform-origin: 51.5625% 56.25%;
-}
-
-.nagrade-candle--lit .nagrade-candle-flame {
-  animation: nagrade-candle-flicker 0.8s step-end infinite;
-}
-
-.nagrade-candle--right.nagrade-candle--lit .nagrade-candle-flame {
-  animation-duration: 0.95s;
-  animation-delay: -0.4s;
+.nagrade-candle--right.nagrade-candle--lit .nagrade-candle-lit {
+  animation-duration: 0.72s;
+  animation-delay: -0.3s;
 }
 
 @keyframes nagrade-candle-flicker {
-  0% {
-    transform: none;
-  }
-  25% {
-    transform: scaleX(-1);
-  }
-  50% {
-    transform: scaleY(1.09);
-  }
-  75% {
-    transform: scale(-1, 1.04);
+  to {
+    background-position-x: 133.333%;
   }
 }
 
@@ -370,7 +361,7 @@
 
   .nagrade-stage {
     left: calc(var(--nagrade-px) * -175.1);
-    top: calc(var(--nagrade-px) * -28.6);
+    top: calc(var(--nagrade-px) * 9.8);
   }
 }
 
@@ -439,7 +430,7 @@
   .nagrade-title-drop,
   .nagrade-grave--active .nagrade-grave-light,
   .nagrade-grave--active .nagrade-amount,
-  .nagrade-candle--lit .nagrade-candle-flame {
+  .nagrade-candle--lit .nagrade-candle-lit {
     animation: none;
   }
 }

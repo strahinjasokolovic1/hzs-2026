@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, type CSSProperties, type FocusEvent, type PointerEvent } from 'react';
 import naslovImg from '@/assets/partneri/naslov.png';
 import pokroviteljLabel from '@/assets/partneri/pokrovitelj.svg';
 import pokroviteljLogo from '@/assets/partneri/pokrovitelj-logo.svg';
@@ -6,8 +6,10 @@ import srafImg from '@/assets/partneri/sraf.png';
 import tankImg from '@/assets/partneri/tank.png';
 import tenkPokroviteljImg from '@/assets/partneri/tenk-pokrovitelj.png';
 import './Partneri.scss';
+import PartnerPreview from './PartnerPreview';
 import { PARTNER_CATEGORIES, type Partner } from './partneriData';
 import { useConveyorDrag } from './useConveyorDrag';
+import { usePartnerPreview } from './usePartnerPreview';
 
 // Kapljice ispod slova naslova (u % slike naslova), svaka svojim ritmom.
 const TITLE_DROPS = [
@@ -63,15 +65,55 @@ const BUBBLES = BUBBLE_COLUMNS.map((column) => {
 
 type TankSlot = Partner | null;
 
+const SPONSOR: Partner = { name: 'Nordeus', logo: pokroviteljLogo, url: 'https://nordeus.com' };
+
+type PreviewControls = ReturnType<typeof usePartnerPreview>;
+
+// Dogadjaji za link na tanku: mis otvara/zatvara karticu, a fokus samo sa tastature
+// (fokus posle klika misem ili povratka na tab ne sme da je vrati).
+const previewHandlers = (preview: PreviewControls, partner: Partner, kind: string) => ({
+  onPointerEnter: (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse') preview.open(partner, kind, event.currentTarget);
+  },
+  onPointerLeave: (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse') preview.leave(event.clientY);
+  },
+  onFocus: (event: FocusEvent<HTMLElement>) => {
+    if (event.currentTarget.matches(':focus-visible')) preview.open(partner, kind, event.currentTarget);
+  },
+  onBlur: preview.hide,
+  onClick: preview.hide,
+});
+
+const PreviewCard = ({ preview }: { preview: PreviewControls }) =>
+  preview.preview && (
+    <PartnerPreview
+      preview={preview.preview}
+      onPointerEnter={preview.cancelHide}
+      onPointerLeave={preview.hide}
+      onOpen={preview.hide}
+    />
+  );
+
 const fillLoop = (partners: Partner[]): TankSlot[] => {
   const row: TankSlot[] = partners.length > 0 ? partners : Array(EMPTY_ROW_TANKS).fill(null);
   const repeats = Math.ceil(MIN_TANKS_PER_LOOP / row.length);
   return Array.from({ length: repeats }, () => row).flat();
 };
 
-const Conveyor = ({ partners }: { partners: Partner[] }) => {
+const Conveyor = ({ partners, kind }: { partners: Partner[]; kind: string }) => {
   const loop = fillLoop(partners);
-  const { trackRef, screwsRef, isDragging, handlers } = useConveyorDrag(loop.length * SECONDS_PER_TANK);
+  const preview = usePartnerPreview();
+  const { trackRef, screwsRef, isDragging, handlers } = useConveyorDrag(
+    loop.length * SECONDS_PER_TANK,
+    preview.preview !== null,
+  );
+  const { hide } = preview;
+
+  // Prevlacenje trake zatvara karticu (tank odlazi od nje).
+  useEffect(() => {
+    if (isDragging) hide();
+  }, [isDragging, hide]);
 
   return (
     <div
@@ -95,26 +137,46 @@ const Conveyor = ({ partners }: { partners: Partner[] }) => {
 
       {/* Krug je ponovljen dva puta, pa pomeranje za -50% izgleda beskonacno. */}
       <div className="partneri-conveyor-track" ref={trackRef}>
-        {[...loop, ...loop].map((partner, index) => (
-          <div
-            className="partneri-tank"
-            aria-hidden={index >= loop.length}
-            key={index}
-          >
-            <img className="partneri-tank-img" src={tankImg} alt="" draggable={false} />
-            {partner && (
-              <div className="partneri-tank-logo">
-                <img className="partneri-logo" src={partner.logo} alt={partner.name} draggable={false} />
-              </div>
-            )}
-          </div>
-        ))}
+        {[...loop, ...loop].map((partner, index) => {
+          // Ponovljeni tankovi su samo popuna trake: nisu za citace ekrana ni za Tab.
+          const copy = index >= partners.length;
+          const logo = partner && <img className="partneri-logo" src={partner.logo} alt="" draggable={false} />;
+          return (
+            <div className="partneri-tank" aria-hidden={copy || undefined} key={index}>
+              <img className="partneri-tank-img" src={tankImg} alt="" draggable={false} />
+              {partner?.url ? (
+                <a
+                  className="partneri-tank-logo partneri-tank-logo--link"
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  draggable={false}
+                  tabIndex={copy ? -1 : undefined}
+                  aria-label={`${partner.name} (otvara se u novom tabu)`}
+                  {...previewHandlers(preview, partner, kind)}
+                >
+                  {logo}
+                </a>
+              ) : (
+                partner && (
+                  <div className="partneri-tank-logo" role="img" aria-label={partner.name}>
+                    {logo}
+                  </div>
+                )
+              )}
+            </div>
+          );
+        })}
       </div>
+
+      <PreviewCard preview={preview} />
     </div>
   );
 };
 
 const Partneri = () => {
+  const sponsorPreview = usePartnerPreview();
+
   return (
     <section id="partneri" className="partneri">
       <span className="partneri-title-wrap">
@@ -146,8 +208,19 @@ const Partneri = () => {
           />
           {/* Logo pokrovitelja pluta u tecnosti (iza mehurica). */}
           <span className="partneri-sponsor-logo">
-            <img className="partneri-sponsor-logo-img" src={pokroviteljLogo} alt="Nordeus" draggable={false} />
+            <img className="partneri-sponsor-logo-img" src={pokroviteljLogo} alt="" draggable={false} />
           </span>
+          {/* Ceo tank pokrovitelja vodi na njegov sajt. */}
+          <a
+            className="partneri-sponsor-link"
+            href={SPONSOR.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            draggable={false}
+            aria-label={`${SPONSOR.name} (otvara se u novom tabu)`}
+            {...previewHandlers(sponsorPreview, SPONSOR, 'Pokrovitelj')}
+          />
+          <PreviewCard preview={sponsorPreview} />
           <div className="partneri-bubbles" aria-hidden="true">
             {/* Spoljni sloj skrece mehuric oko loga, unutrasnji ga dize (isto trajanje i kasnjenje). */}
             {BUBBLES.map((bubble, index) => (
@@ -179,7 +252,7 @@ const Partneri = () => {
             alt={category.title}
             draggable={false}
           />
-          <Conveyor partners={category.partners} />
+          <Conveyor partners={category.partners} kind={category.title} />
         </div>
       ))}
     </section>

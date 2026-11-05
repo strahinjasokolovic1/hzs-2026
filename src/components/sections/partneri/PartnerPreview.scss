@@ -1,0 +1,112 @@
+// Kartica je u portalu (izvan .partneri), pa koristi px, a ne --partneri-px.
+// Boje sajta (tamnoljubicasta i zelena), pikselski okvir: odseceni uglovi od senki u 4 pravca.
+.partner-preview {
+  --partner-preview-px: 4px;
+
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 260px;
+  max-width: calc(100vw - 16px);
+  // Ista pikselska sara kao pozadina sajta (index.scss), u velicini kao na desktopu (24 x 48 px).
+  background-color: $color-dark-purple;
+  background-image: url("@/assets/pozadina-sara.png");
+  background-size: 24px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  box-shadow:
+    var(--partner-preview-px) 0 0 $color-dark-green,
+    calc(var(--partner-preview-px) * -1) 0 0 $color-dark-green,
+    0 var(--partner-preview-px) 0 $color-dark-green,
+    0 calc(var(--partner-preview-px) * -1) 0 $color-dark-green;
+  cursor: default;
+}
+
+.partner-preview-logo {
+  display: flex;
+  height: 120px;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  // Logoi su pravljeni za zelenu tecnost tanka.
+  background: $color-dark-green;
+}
+
+.partner-preview-logo-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  // Kartica je pixelated zbog sare; logoi su obicne slike i ostaju glatki.
+  image-rendering: auto;
+}
+
+.partner-preview-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+}
+
+.partner-preview-kind {
+  padding: 2px 8px;
+  background: $color-light-purple;
+  color: $color-white;
+  font-family: $font-accent;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.partner-preview-name {
+  color: $color-white;
+  font-family: $font-accent;
+  font-size: 30px;
+  font-weight: $font-regular;
+  line-height: 1;
+}
+
+// Jedini klikabilan deo kartice.
+.partner-preview-anchor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover .partner-preview-link {
+    text-decoration: underline;
+  }
+
+  &:hover .partner-preview-open {
+    background: $color-light-green;
+  }
+}
+
+.partner-preview-link {
+  max-width: 100%;
+  overflow: hidden;
+  color: $color-light-green;
+  font-family: $font-accent;
+  font-size: 22px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.partner-preview-open {
+  padding: 2px 8px;
+  background: $color-dark-green;
+  color: $color-dark-purple;
+  font-family: $font-accent;
+  font-size: 22px;
+  line-height: 1;
+}

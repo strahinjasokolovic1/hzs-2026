@@ -1,0 +1,4 @@
+# Fajlovi iz Vite builda imaju hes u imenu: svaka izmena = novo ime, pa smeju da se cuvaju zauvek.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

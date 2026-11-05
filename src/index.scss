@@ -36,6 +36,37 @@ html {
 
 html {
   background-color: $color-black;
+  /* Bez plavog pravougaonika koji telefon (Chrome, Safari) iscrta preko dodirnutog linka/dugmeta. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bez plavog okvira browsera posle klika misem ili dodira. Okvir ostaje samo za tastaturu
+   (Tab), u boji sajta umesto plave; sekcije koje imaju svoj :focus-visible ga menjaju. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid $color-green;
+  outline-offset: 2px;
+}
+
+/* Brzi klikovi (strelice, kapsule, tankovi) ne smeju da oznace sliku/tekst plavom selekcijom. */
+a,
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* Tekst koji se namerno oznaci ima boju sajta umesto plave. */
+::selection {
+  background: $color-green;
+  color: $color-dark-purple;
 }
 
 /* Bez "odskakanja" stranice na kraju skrola (touchpad, telefon): inace se ispod footera (ili iznad

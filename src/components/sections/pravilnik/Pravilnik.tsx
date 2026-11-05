@@ -6,6 +6,7 @@ import dusa3Img from '@/assets/pravilnik/dusa-3.png';
 import dugmeImg from '@/assets/pravilnik/dugme-siroko.png';
 import logoGravuraImg from '@/assets/pravilnik/logo-gravura.png';
 import naslovImg from '@/assets/pravilnik/naslov.png';
+import pravilnikPdfUrl from '@/assets/pravilnik/pravilnik.pdf?url';
 import spomenikImg from '@/assets/pravilnik/spomenik.png';
 import './Pravilnik.scss';
 import PravilnikPauk from './PravilnikPauk';
@@ -27,9 +28,11 @@ const TITLE_DROPS = [
 // Na telefonu se vide samo duse 4 i 5.
 const SOULS = [dusa1Img, dusa2Img, dusa2Img, dusa1Img, dusa3Img];
 
-// Ceo pravilnik je PDF u public/; dugme na spomeniku ga otvara u pregledu na sajtu.
+// Ceo pravilnik je PDF u src/assets; dugme na spomeniku ga otvara u pregledu na sajtu.
+// Uvozi se kao asset, pa u imenu fajla dobije hes sadrzaja: novi PDF = nova adresa, i browser
+// nikad ne pomesa delove starog (kesiranog) i novog fajla ("Bad XRef entry" u pdf.js).
 // Bez PDF-a (null) na spomeniku pise "Pravilnik uskoro" (bez linka).
-const PRAVILNIK_PDF_URL: string | null = '/pravilnik.pdf';
+const PRAVILNIK_PDF_URL: string | null = pravilnikPdfUrl;
 
 // Pregled (react-pdf + pdf.js) se ucitava tek kad zatreba, da ne uvecava pocetno ucitavanje sajta.
 // Kad se mis/prst priblizi dugmetu, kod i PDF krenu da se ucitavaju unapred, pa se pregled otvori brze.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { observeVisibility } from '@/utils/observeVisibility';
 
 // Koliko piksela mis/prst mora da se pomeri da bi se racunalo kao prevlacenje.
@@ -16,7 +16,8 @@ interface ConveyorDrag {
 // Srafovi se okrecu kao valjci pod trakom: valjak je sirok koliko i razmak izmedju srafova (susedni
 // se dodiruju), a obod mu ide istom brzinom kao traka (i pri prevlacenju). Da se racuna sa velicinom
 // samog srafa, vrteo bi se ~4x brze nego sto se traka krece. Koraci od 45°, da pikseli ostanu ostri.
-export const useConveyorDrag = (loopSeconds: number) => {
+// Dok je paused (otvorena kartica partnera), traka stoji da kartica ostane uz svoj tank.
+export const useConveyorDrag = (loopSeconds: number, paused = false) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const screwsRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef<number>(0);
@@ -24,6 +25,13 @@ export const useConveyorDrag = (loopSeconds: number) => {
   const travelRef = useRef<number>(0);
   const dragRef = useRef<ConveyorDrag | null>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const pausedRef = useRef<boolean>(paused);
+  // Posle prevlacenja klik koji browser posalje ne sme da otvori link tanka.
+  const suppressClickRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +66,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
     const tick = (now: number) => {
       const track = trackRef.current;
       if (track && isVisible) {
-        if (!reduceMotion && !dragRef.current && loopWidth > 0) {
+        if (!reduceMotion && !dragRef.current && !pausedRef.current && loopWidth > 0) {
           offsetRef.current -= (loopWidth / loopSeconds) * ((now - lastTime) / 1000);
         }
         travelRef.current += offsetRef.current - previousOffset;
@@ -93,6 +101,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
+    suppressClickRef.current = false;
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -107,6 +116,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
     const deltaX = event.clientX - drag.startX;
     if (!drag.moved && Math.abs(deltaX) > DRAG_THRESHOLD) {
       drag.moved = true;
+      suppressClickRef.current = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       setIsDragging(true);
     }
@@ -122,6 +132,13 @@ export const useConveyorDrag = (loopSeconds: number) => {
     setIsDragging(false);
   };
 
+  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    suppressClickRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   return {
     trackRef,
     screwsRef,
@@ -131,6 +148,7 @@ export const useConveyorDrag = (loopSeconds: number) => {
       onPointerMove,
       onPointerUp: onPointerEnd,
       onPointerCancel: onPointerEnd,
+      onClickCapture,
     },
   };
 };

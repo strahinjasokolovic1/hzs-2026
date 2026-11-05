@@ -92,6 +92,17 @@
   animation: partneri-sponsor-float 3.4s steps(8, end) infinite alternate;
 }
 
+.partneri-sponsor-link {
+  // Tecnost tanka (kolone 28-51, redovi 10-46 mreze tanka), zajedno sa logoom koji pluta u njoj.
+  position: absolute;
+  left: calc(var(--partneri-tank-art-px) * 28);
+  top: calc(var(--partneri-tank-art-px) * 10);
+  width: calc(var(--partneri-tank-art-px) * 24);
+  height: calc(var(--partneri-tank-art-px) * 37);
+  z-index: 1;
+  cursor: pointer;
+}
+
 .partneri-sponsor-logo-img {
   display: block;
   width: auto;
@@ -310,6 +321,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.partneri-tank-logo--link {
+  cursor: pointer;
+}
+
+// Fokus sa tastature: pikselski okvir oko tecnosti (bez zaobljenja i prelaza).
+.partneri-tank-logo--link:focus-visible,
+.partneri-sponsor-link:focus-visible {
+  outline: calc(var(--partneri-px) * 3) solid $color-light-purple;
+  outline-offset: 0;
 }
 
 .partneri-logo {

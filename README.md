@@ -42,12 +42,26 @@ npm run check
 ```
 Pokreće lint + typecheck + production build. Mora da prođe pre svakog Pull Request-a.
 
+### Okruženje (`.env.local`)
+
+Forma za prijavu šalje podatke Supabase edge funkciji `hzs-submit-application`. Adresa i javni (publishable) ključ čitaju se iz `.env.local` u korenu projekta (fajl nije u gitu):
+
+```text
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_PUBLISHABLE_KEY=...
+```
+
+Bez ovih vrednosti stranica radi, ali slanje prijave vraća grešku "Prijava trenutno nije poslata". Vite ih ugrađuje u build, pa se `npm run build` mora pokrenuti sa popunjenim `.env.local`.
+
 ## Struktura projekta
 
 Relevantna trenutna struktura:
 
 ```text
 hzs-2026/
+├── .claude/
+│   └── launch.json
+├── .env.local              (lokalno, nije u gitu: Supabase URL i ključ)
 ├── eslint.config.js
 ├── index.html
 ├── package.json
@@ -55,6 +69,17 @@ hzs-2026/
 ├── tsconfig.app.json
 ├── tsconfig.node.json
 ├── vite.config.ts
+├── public/
+│   ├── .htaccess
+│   ├── assets/
+│   │   └── .htaccess
+│   ├── email/
+│   │   └── naslov-hzs-9.png
+│   ├── apple-touch-icon.png
+│   ├── favicon-96x96.png
+│   ├── favicon.ico
+│   ├── favicon.svg
+│   └── spiderman-tema.mp3
 └── src/
     ├── App.scss
     ├── App.tsx
@@ -84,34 +109,55 @@ hzs-2026/
     │   ├── sections/
     │   │   ├── naslovna/
     │   │   │   ├── Naslovna.scss
-    │   │   │   └── Naslovna.tsx
+    │   │   │   ├── Naslovna.tsx
+    │   │   │   └── heroWindows.ts
     │   │   ├── o-takmicenju/
     │   │   │   ├── OTakmicenju.scss
     │   │   │   └── OTakmicenju.tsx
     │   │   ├── nagrade/
     │   │   │   ├── Nagrade.scss
-    │   │   │   └── Nagrade.tsx
+    │   │   │   ├── Nagrade.tsx
+    │   │   │   └── nagradeData.ts
     │   │   ├── agenda/
     │   │   │   ├── Agenda.scss
-    │   │   │   └── Agenda.tsx
+    │   │   │   ├── Agenda.tsx
+    │   │   │   ├── agendaData.ts
+    │   │   │   └── useSoulDrag.ts
     │   │   ├── radionice/
     │   │   │   ├── Radionice.scss
-    │   │   │   └── Radionice.tsx
+    │   │   │   ├── Radionice.tsx
+    │   │   │   └── radioniceData.ts
     │   │   ├── pitanja/
     │   │   │   ├── Pitanja.scss
-    │   │   │   └── Pitanja.tsx
+    │   │   │   ├── Pitanja.tsx
+    │   │   │   ├── PitanjeBoca.scss
+    │   │   │   ├── PitanjeBoca.tsx
+    │   │   │   └── bocaPena.ts
     │   │   ├── tim/
     │   │   │   ├── Tim.scss
-    │   │   │   └── Tim.tsx
+    │   │   │   ├── Tim.tsx
+    │   │   │   └── timData.ts
     │   │   ├── partneri/
     │   │   │   ├── Partneri.scss
-    │   │   │   └── Partneri.tsx
+    │   │   │   ├── Partneri.tsx
+    │   │   │   ├── partneriData.ts
+    │   │   │   ├── PartnerPreview.scss
+    │   │   │   ├── PartnerPreview.tsx
+    │   │   │   ├── useConveyorDrag.ts
+    │   │   │   └── usePartnerPreview.ts
     │   │   ├── pravilnik/
     │   │   │   ├── Pravilnik.scss
-    │   │   │   └── Pravilnik.tsx
+    │   │   │   ├── Pravilnik.tsx
+    │   │   │   ├── PravilnikPauk.tsx
+    │   │   │   ├── PravilnikPdf.scss
+    │   │   │   ├── PravilnikPdf.tsx
+    │   │   │   └── useSoulDrag.ts
     │   │   └── prijava/
     │   │       ├── Prijava.scss
-    │   │       └── Prijava.tsx
+    │   │       ├── Prijava.tsx
+    │   │       ├── flaskBubbles.ts
+    │   │       ├── prijavaData.ts
+    │   │       └── submitApplication.ts
     │   └── shared/
     │       ├── navbar/
     │       │   ├── Navbar.scss
@@ -133,7 +179,8 @@ hzs-2026/
     │   ├── _mediaqueries.scss
     │   └── _variables.scss
     └── utils/
-        └── fixViewportHeight.ts
+        ├── fixViewportHeight.ts
+        └── observeVisibility.ts
 ```
 
 Napomene:
@@ -145,6 +192,9 @@ Napomene:
 - `src/routes/sectionRoutes.ts` sadrži listu ruta i id-jeva sekcija.
 - `src/styles/` sadrži globalne SCSS tokene.
 - `src/utils/fixViewportHeight.ts` popravlja visinu ekrana na browserima koji je pogrešno prijavljuju (vidi [Skaliranje sekcija](#skaliranje-sekcija)).
+- `src/utils/observeVisibility.ts` javlja da li je element na ekranu (IntersectionObserver). Koriste ga animacije u JS-u i `Home.tsx` (vidi [Optimizacija](#optimizacija)).
+- `*Data.ts` fajlovi u folderima sekcija (`agendaData.ts`, `nagradeData.ts`, `partneriData.ts`, `radioniceData.ts`, `timData.ts`, `prijavaData.ts`) sadrže tekstove, datume i podatke, pa se sadržaj menja bez diranja komponente.
+- `heroWindows.ts`, `bocaPena.ts` i `flaskBubbles.ts` su generisani iz originalnih slika (pozicije prozora, pene i mehurića) i ne menjaju se ručno.
 - `src/assets/<sekcija>/` je folder za slike, svg-eve i ostale assete te sekcije. Svaka sekcija ima svoj folder (prazni folderi imaju `.gitkeep`, slobodno ga obriši kad dodaš prvi fajl).
 
 ## Git i GitHub workflow
@@ -400,43 +450,66 @@ git restore --staged --worktree src/pages/test/Test.tsx
 Kratak opis onoga što svaka sekcija treba da radi pored samog izgleda iz Figme. Ako nešto nije jasno, pitaj pre implementacije.
 
 1. **Naslovna (hero)**
-   Iza glavnog naslova stoji glow (sjaj). Glow povremeno, otprilike na svakih **30 sekundi**, kratko trepne **dva puta** (oba treptaja zajedno traju oko **pola sekunde**). Isti dvostruki treptaj se pokreće i kada se pređe mišem preko naslova (hover).
+   Iza glavnog naslova stoji glow (sjaj, `tekst.png`: isti naslov sa belom pozadinom iza slova). Glow povremeno kratko trepne, a klik/tap na naslov ga trepne odmah. Zombi povremeno trepne očima. Prozori na zgradama svetle i gase se svaki svojim ritmom (`heroWindows.ts`). Dugme "Prijava" vodi na prijavu i na hover se samo malo posvetli (bez okvira).
 
 2. **Navbar (header)**
-   Header se ponaša kao na prošlom HZS-u: kada korisnik skroluje **na dole**, header se sakrije, a čim skroluje **na gore**, header se ponovo pojavi.
-   Burger meni je jedina navigacija na **svim** veličinama ekrana (i na desktopu), uvek je vidljiv, a ikonica burgera se **neprestano vrti** (beskonačna animacija rotacije).
+   Burger meni je jedina navigacija na **svim** veličinama ekrana (i na desktopu). Znak radijacije na burgeru se vrti (osnova i znak su zasebne slike). Dok je meni otvoren stranica ispod se ne skroluje, a `Escape` zatvara meni. Dugme "Prijavi se" vodi na `/#/prijava`. Sa donje ivice trake se otkidaju kapljice. Kad je prozor radionice otvoren, burger dugme se sakriva.
 
 3. **O takmičenju**
-   Dizajn još nije završen. Očekuje se jednostavna, uglavnom statična sekcija sa tekstom.
+   Tekst je podeljen na delove, a ključne reči (24 sata, mentori, vredne nagrade, pripremne radionice...) svetle kao neon. Okvir je rastavljen na osnovu, sluz i dva sloja tačkica, pa sluz svetli a tačkice trepere. Kapljice se otkidaju sa naslova i padaju.
 
 4. **Nagrade**
    Klikom na nagradu nad njom se upali svetlo i iznad nje se pojavi iznos (suma) nagrade. Svaka nagrada se aktivira zasebno, a **više nagrada može biti aktivno istovremeno** (klik ne gasi ostale).
-   Animacije za sveće: **TBD**, Ognjen će objasniti.
+   Raspored je rađen po Figma frame-u "Nagrade - Ognjen" (na 1440 px tačno). Slike su u pravoj veličini pikselskog crteža (1 px slike = 1 piksel crteža), browser ih uvećava oštro. Podaci o nagradama su u `nagradeData.ts`.
+   Sveća: plamen se vrti kroz 4 kadra animacije (`sveca-plamen.png`). Kod upaljenog groba svetlo je poravnato na piksel sa grobom, a iznos stoji odmah iznad svetla. Ploče za sjaj (`grobN-ploca.png`) osvetljavaju samo spomenik, ne postolje.
 
 5. **Agenda**
-   Zeleni deo je statičan, bez animacije.
+   Kartice događaja (otvorene prijave, zatvorene prijave, onlajn test, radionice, domaći zadatak, hakaton) povezane su linijama sa strelicama. Datumi su u `agendaData.ts` i tu se menjaju (`start`, `end`, `showStartOnly`). Status kartice (završeno, u toku, sledeće, kasnije) računa se iz današnjeg datuma, a kod "sledeće" piše koliko je dana do početka. Agenda se "iscrta" kad prvi put uđe u ekran, a kroz linije putuje svetli piksel (signal) dok je agenda na ekranu. Duše (zelene mrlje) lebde i mogu da se prevlače mišem/prstom (`useSoulDrag.ts`), a pomeraj se čuva srazmerno širini platna.
 
 6. **Radionice**
-   Svaka radionica je prikazana kao kapsula. Klikom na kapsulu ona "pukne" (otvori se) i prikaže sadržaj radionice.
+   Svaka radionica je prikazana kao kapsula. Klikom na kapsulu ona "pukne" (otvori se) i prikaže sadržaj radionice. Okvir prozora (`prozor-desktop-N.png`, `prozor-mobilni-N.png`) je u boji kapsule: 1 svetlozeleni, 2 ljubičasti, 3 tamnoljubičasti, 4 zeleni.
 
 7. **Pitanja**
-   Pitanja (mehurići/kartice) **stalno lagano lebde i mrdaju se** i mogu da se **prevlače** mišem/prstom (drag). Klikom na pitanje ono "pukne" i prikaže se odgovor.
+   Pitanja su u bočicama na traci koja se kreće (petlja) i može da se **prevlači** mišem/prstom. Mehurići u bočici se dižu, vrenje je rađeno iz originalne slike (`bocaPena.ts`). Klikom na bočicu ona "pukne" i odgovor se ispisuje slovo po slovo (typewriter), a traka dok je bočica otvorena stoji. Klik na otvorenu bočicu ili bilo gde van nje je zatvara; klik posle prevlačenja ne otvara bočicu. Na telefonu se pitanja menjaju strelicama (stara bočica odlazi u smeru strelice, nova dolazi sa druge strane).
 
 8. **Tim (org tim)**
-   Timovi se menjaju klikom na **strelice** (levo/desno). Pri promeni tima tekst može kratko da zatreperi (flicker) kao efekat prelaza.
+   Timovi se menjaju klikom na **strelice** (levo/desno). Slike koordinatora i timova su `.webp` u `src/assets/tim/`, a imena, koordinatori i naslovi su u `timData.ts`. Pri promeni tima tekst zatreperi, a na TV-u i ramu se kratko vidi "sneg". Tim bez slike (`coordinatorPhoto` / `teamPhoto` nisu zadati) prikazuje sneg ("nema signala"), bez placeholdera.
 
 9. **Partneri**
    - Glavni kontejner: logo glavnog partnera **konstantno osciluje** (lagano se njiše).
    - Pokretna traka: ostali partneri su na pokretnoj traci na kojoj se **šrafovi okreću**.
+   - Kartica na prelazak mišem (`PartnerPreview`, `usePartnerPreview.ts`): preko tanka se otvara kartica sa logom, vrstom partnera, imenom, domenom i "Otvori ↗". Dok je kartica otvorena traka stoji, a kartica čeka 2 s ako miš krene ka njoj. Ceo tank je link na sajt partnera (novi tab); posle prevlačenja trake (`useConveyorDrag.ts`) klik ne otvara link. Na telefonu nema kartice, tap otvara sajt; Tab sa tastature takođe otvara karticu. Isto važi i za tank pokrovitelja.
+   - Linkovi su u `partneriData.ts` (polje `url`), za nove partnere obavezno dodati `url`.
 
 10. **Pravilnik**
-    Pravilnik je podeljen na strane koje se menjaju klikom na dugme (sledeća/prethodna). Klikom na pauka pušta se Spider-Man muzika ("Spider-Man and His Amazing Friends"). Audio fajl ide u `src/assets/pravilnik/`.
+    Dugme na spomeniku otvara pregled pravilnika (PDF) u samom sajtu: jedna strana, strelice za strane i preuzimanje (`PravilnikPdf.tsx`, biblioteka `react-pdf`). Pregled se učitava tek kad zatreba (lazy), a kad se miš/prst približi dugmetu, kod i PDF krenu da se učitavaju unapred.
+    PDF je `src/assets/pravilnik/pravilnik.pdf` i uvozi se kao asset (heš u imenu fajla rešava keširanje i grešku "Bad XRef entry"), ne iz `public/`. Novi PDF = samo zameniti fajl. Ako PDF-a nema (`PRAVILNIK_PDF_URL = null` u `Pravilnik.tsx`), na spomeniku piše "Pravilnik uskoro" i pregled se ne pakuje u build.
+    Pauk (`PravilnikPauk.tsx`) se spušta niz nit kad se sekcija vidi i povremeno se zanjiše (klatno). Klik na pauka pušta Spider-Man temu (`public/spiderman-tema.mp3`, drugi klik je zaustavlja). Duše se prevlače kao na agendi (`useSoulDrag.ts`).
 
 11. **Prijava** (Strahinja)
-    Posebna stranica (`/#/prijava`). Pored male maskote zombija tekst se ispisuje slovo po slovo, kao da se kuca (typewriter efekat).
+    Posebna stranica (`/#/prijava`), učitava se lazy. Zombi miruje i povremeno trepne, a pored njega se tekst ispisuje slovo po slovo (typewriter). Polja su epruvete (trgnu se na svaki unos), a duži odgovori su boce sa mehurićima koji vrenju (`flaskBubbles.ts`).
+    Tri tipa prijave (`prijavaData.ts`): **ceo tim** (jedna strana po članu), **fali mi član** (tim od 2 ili 3 člana, pa strana za ulogu koja fali) i **individualna**. Pitanja su po stranicama, na kraju su "kako ste saznali" i prihvatanje pravilnika. Razred se bira iz liste u epruveti. Posle validacije fokus ide na prvo neispravno polje (i na drugoj strani). Tekstovi i opcije su po Excelu "Koncept prijave - HZS 9.0".
+    Slanje (`submitApplication.ts`): POST na `VITE_SUPABASE_URL/functions/v1/hzs-submit-application` sa ključem u `apikey` zaglavlju. Greške servera (`validation_error`, `duplicate_application`, `duplicate_in_application`, `applications_not_open`, `applications_closed`, 429) mapiraju se na polje forme ili poruku ispod dugmeta. Vrednosti uloga i `heard_from` moraju da se poklapaju sa edge funkcijom, a granice dužina (`LIMITS`) sa bazom. Supabase projekat je zajednički sa S2S-om.
+
+12. **Footer**
+    Groblje sa zombi rukom koja izlazi iz zemlje (klik: ruka zgrabi). Adresa (Fakultet organizacionih nauka, Jove Ilića 154) vodi na Google Maps, logo vodi na fonis.rs, a ikonice (Instagram, Facebook, TikTok, LinkedIn) na FONIS profile. Linkovi su u `SOCIALS` u `Footer.tsx` (prazan link = ikonica nije klikabilna).
 
 12. **Footer**
     Skalira se istom formulom kao i sekcije (vidi [Skaliranje sekcija](#skaliranje-sekcija)), tako da na svakom ekranu izgleda kao u Figmi.
+
+## Optimizacija
+
+- **Animacije van ekrana:** `Home.tsx` svakoj sekciji i footeru dodaje atribut `data-offscreen` dok nisu na ekranu, a `index.scss` tada pauzira njihove CSS animacije. Animacije u JS-u (rAF petlje) koriste `observeVisibility` i ne rade dok sekcija nije vidljiva.
+- **Lazy učitavanje:** stranica `Prijava` i pregled pravilnika (`react-pdf` + pdf.js worker) učitavaju se tek kad zatrebaju.
+- **Fontovi:** VT323 i Roboto se služe sa sajta preko `@fontsource` (bez Google Fonts zahteva); srpska slova su u `latin-ext`.
+- **Pikselske slike:** slike se čuvaju u pravoj veličini pikselskog crteža (1 px slike = 1 piksel crteža) i browser ih uvećava oštro (`image-rendering: pixelated`).
+- **Telefon (`index.scss`):** bez plavog "tap highlight" pravougaonika i plavog okvira posle klika mišem (okvir fokusa ostaje samo za tastaturu, zelen), brzi klikovi ne označavaju slike/tekst, označen tekst je zelen, nema "odskakanja" stranice na kraju skrola, a Android WebView (Instagram, Facebook) ne uvećava tekst.
+
+## Deploy
+
+Sajt koristi `HashRouter` (`/#/prijava`...), pa server ne mora da podešava rute. Build (`npm run build`) pravi folder `dist/` čiji ceo sadržaj ide na server, **zajedno sa skrivenim `.htaccess` fajlovima** (`dist/.htaccess` i `dist/assets/.htaccess`; mnogi FTP programi ih ne prikazuju). Keš: fajlovi bez heša u imenu (`index.html`, ikonice, `.png`, `.svg`, `.mp3`) uvek se proveravaju (`no-cache`), a `assets/` se čuva godinu dana jer imena fajlova imaju heš. Izvor ovih fajlova su `public/.htaccess` i `public/assets/.htaccess`.
+
+`public/email/naslov-hzs-9.png` je slika naslova za potvrdni mejl prijave i mora da ostane dostupna na `https://hzs.fonis.rs/email/naslov-hzs-9.png`.
 
 ## Kako izbeći merge konflikte
 

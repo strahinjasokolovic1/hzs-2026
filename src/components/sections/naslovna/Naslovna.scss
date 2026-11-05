@@ -151,9 +151,6 @@
 }
 
 .naslovna__prijava {
-  // Jedan piksel dugmeta (dugme je ~66 piksela siroko).
-  --naslovna-prijava-px: calc(var(--naslovna-design-width) * 3.1 / 1440);
-
   position: absolute;
   left: calc(var(--naslovna-design-width) * 1089 / 1440);
   // Donja ivica dugmeta (443.1 + 103) je u visini donjeg ruba natpisa "9.0" (248 + 1193 / 4 = 546.1).
@@ -175,17 +172,8 @@
   -webkit-user-drag: none;
 }
 
-// Upaljeno dugme: beli obod od jednog piksela i sivi oko njega, kao bela podloga naslova (tekst.png).
-$naslovna-prijava-glow:
-  drop-shadow(var(--naslovna-prijava-px) 0 0 $color-white)
-  drop-shadow(calc(var(--naslovna-prijava-px) * -1) 0 0 $color-white)
-  drop-shadow(0 var(--naslovna-prijava-px) 0 $color-white)
-  drop-shadow(0 calc(var(--naslovna-prijava-px) * -1) 0 $color-white)
-  drop-shadow(var(--naslovna-prijava-px) 0 0 $color-gray)
-  drop-shadow(calc(var(--naslovna-prijava-px) * -1) 0 0 $color-gray)
-  drop-shadow(0 var(--naslovna-prijava-px) 0 $color-gray)
-  drop-shadow(0 calc(var(--naslovna-prijava-px) * -1) 0 $color-gray)
-  brightness(1.12);
+// Upaljeno dugme: samo malo svetlije, bez okvira oko njega.
+$naslovna-prijava-glow: brightness(1.12);
 
 // Dugme samo od sebe ne treperi; upali se tek kad je mis preko njega (samo za mis, kao naslov).
 @media (hover: hover) and (pointer: fine) {
@@ -385,8 +373,6 @@ $naslovna-prijava-glow:
   }
 
   .naslovna__prijava {
-    --naslovna-prijava-px: calc(var(--naslovna-mobile-design-width) * 2.25 / 390);
-
     width: calc(var(--naslovna-mobile-design-width) * 150 / 390);
     margin-top: calc(var(--naslovna-mobile-design-width) * 2 / 390);
   }

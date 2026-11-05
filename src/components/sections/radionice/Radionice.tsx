@@ -17,8 +17,14 @@ import plocica1Img from '@/assets/radionice/plocica-1.png';
 import plocica2Img from '@/assets/radionice/plocica-2.png';
 import plocica3Img from '@/assets/radionice/plocica-3.png';
 import plocica4Img from '@/assets/radionice/plocica-4.png';
-import prozorDesktopImg from '@/assets/radionice/prozor-desktop.png';
-import prozorMobilniImg from '@/assets/radionice/prozor-mobilni.png';
+import prozorDesktop1Img from '@/assets/radionice/prozor-desktop-1.png';
+import prozorDesktop2Img from '@/assets/radionice/prozor-desktop-2.png';
+import prozorDesktop3Img from '@/assets/radionice/prozor-desktop-3.png';
+import prozorDesktop4Img from '@/assets/radionice/prozor-desktop-4.png';
+import prozorMobilni1Img from '@/assets/radionice/prozor-mobilni-1.png';
+import prozorMobilni2Img from '@/assets/radionice/prozor-mobilni-2.png';
+import prozorMobilni3Img from '@/assets/radionice/prozor-mobilni-3.png';
+import prozorMobilni4Img from '@/assets/radionice/prozor-mobilni-4.png';
 import zatvoriImg from '@/assets/radionice/zatvori.png';
 import './Radionice.scss';
 import { WORKSHOPS } from './radioniceData';
@@ -41,6 +47,9 @@ const CAPSULES = [kapsula1Img, kapsula2Img, kapsula3Img, kapsula4Img];
 const CAPSULE_SPECKS = [kapsula1MrljeImg, kapsula2MrljeImg, kapsula3MrljeImg, kapsula4MrljeImg];
 const CRACKED_CAPSULES = [kapsula1NapuklaImg, kapsula2NapuklaImg, kapsula3NapuklaImg, kapsula4NapuklaImg];
 const PLAQUES = [plocica1Img, plocica2Img, plocica3Img, plocica4Img];
+// Okvir prozora je iste boje kao kapsula.
+const FRAMES_DESKTOP = [prozorDesktop1Img, prozorDesktop2Img, prozorDesktop3Img, prozorDesktop4Img];
+const FRAMES_MOBILE = [prozorMobilni1Img, prozorMobilni2Img, prozorMobilni3Img, prozorMobilni4Img];
 
 // Tok klika: kapsula se trese (150 ms), napukne i prsnu kapljice (250 ms), pa se otvori prozor.
 const BREAK_MS = 420;
@@ -270,8 +279,8 @@ const Radionice = () => {
               aria-modal="true"
               aria-labelledby="radionice-modal-title"
             >
-              <img className="radionice-modal-frame radionice-modal-frame--desktop" src={prozorDesktopImg} alt="" draggable={false} />
-              <img className="radionice-modal-frame radionice-modal-frame--mobile" src={prozorMobilniImg} alt="" draggable={false} />
+              <img className="radionice-modal-frame radionice-modal-frame--desktop" src={FRAMES_DESKTOP[activeIndex ?? 0]} alt="" draggable={false} />
+              <img className="radionice-modal-frame radionice-modal-frame--mobile" src={FRAMES_MOBILE[activeIndex ?? 0]} alt="" draggable={false} />
 
               <h3 className="radionice-modal-title" id="radionice-modal-title">
                 {active.title}
