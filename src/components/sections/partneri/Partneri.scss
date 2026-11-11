@@ -303,10 +303,11 @@
   height: calc(var(--partneri-row-px) * 257);
 }
 
-// Zeleni deo tanka (iz slike tanka), logo je centriran u njemu.
+// Zeleni deo tanka (iz slike tanka), logo je centriran u njemu. Spusten je ~4% (7 px) i logo je
+// manji, da ni okrugli logoi ne diraju vrh zelenog ispod sivog poklopca (zelena je od 88 do 205 px).
 .partneri-tank-logo {
   position: absolute;
-  top: calc(var(--partneri-row-px) * 72);
+  top: calc(var(--partneri-row-px) * 79);
   left: calc(var(--partneri-row-px) * (23 + 12));
   width: calc(var(--partneri-row-px) * 229);
   height: calc(var(--partneri-row-px) * 144);
@@ -328,8 +329,8 @@
 
 .partneri-logo {
   display: block;
-  max-width: 90%;
-  max-height: 85%;
+  max-width: 86%;
+  max-height: 81%;
   object-fit: contain;
   image-rendering: auto;
   user-select: none;

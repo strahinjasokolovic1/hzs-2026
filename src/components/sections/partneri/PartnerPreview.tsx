@@ -14,8 +14,13 @@ const CARD_WIDTH = 260;
 const GAP = 14;
 const VIEWPORT_MARGIN = 8;
 
-// Kratak naziv linka za karticu: domen bez www (sam link se ne menja).
-const formatLink = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+// Kratak naziv linka za karticu: domen bez www, a za Instagram profil @nalog (sam link se ne menja).
+const formatLink = (url: string) => {
+  const { hostname, pathname } = new URL(url);
+  const domain = hostname.replace(/^www\./, '');
+  const account = pathname.split('/')[1];
+  return domain === 'instagram.com' && account ? `@${account}` : domain;
+};
 
 // Kartica pri prelasku misem preko tanka. Ide u portal jer traka ima overflow: hidden i odsekla bi
 // je. Klikabilan je samo link u njoj, da slucajan klik po kartici ne otvori stranicu. Za tastaturu

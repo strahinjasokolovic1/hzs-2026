@@ -165,8 +165,14 @@ const Conveyor = ({ partners, kind }: { partners: Partner[]; kind: string }) => 
                   {logo}
                 </a>
               ) : (
+                // Partner bez sajta: ista kartica pri prelasku misem, samo bez linka u njoj.
                 partner && (
-                  <div className="partneri-tank-logo" role="img" aria-label={partner.name}>
+                  <div
+                    className="partneri-tank-logo"
+                    role="img"
+                    aria-label={partner.name}
+                    {...previewHandlers(preview, partner, kind)}
+                  >
                     {logo}
                   </div>
                 )

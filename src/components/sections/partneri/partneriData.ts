@@ -1,8 +1,19 @@
+import avalaZadrugaLogo from '@/assets/partneri/avala-zadruga-logo.png';
+import boardGamePubLogo from '@/assets/partneri/board-game-pub-logo.png';
+import drugaKragujevackaGimnazijaLogo from '@/assets/partneri/druga-kragujevacka-gimnazija-logo.png';
+import etsParacinLogo from '@/assets/partneri/ets-paracin-logo.png';
 import fonLogo from '@/assets/partneri/fon-logo.png';
+import gimnazijaBajinaBastaLogo from '@/assets/partneri/gimnazija-bajina-basta-logo.png';
+import gimnazijaObrenovacLogo from '@/assets/partneri/gimnazija-obrenovac-logo.png';
 import godisnjiLabel from '@/assets/partneri/godisnji.svg';
+import iHateQuizLogo from '@/assets/partneri/i-hate-quiz-logo.png';
 import medijskiLabel from '@/assets/partneri/medijski.svg';
+import pabKvizLogo from '@/assets/partneri/pab-kviz-8x8-logo.png';
+import parlamentDrugeKragujevackeLogo from '@/assets/partneri/parlament-druge-kragujevacke-logo.png';
+import parlamentViGimnazijeLogo from '@/assets/partneri/parlament-vi-gimnazije-logo.png';
 import rapsodyLogo from '@/assets/partneri/rapsody-logo.png';
 import robniLabel from '@/assets/partneri/robni.svg';
+import techXLifestyleLogo from '@/assets/partneri/tech-x-lifestyle-logo.png';
 import wargamingLogo from '@/assets/partneri/wargaming-logo.png';
 
 export interface Partner {
@@ -36,5 +47,32 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
     ],
   },
   { id: 'robni', title: 'Robni', label: robniLabel, partners: [] },
-  { id: 'medijski', title: 'Medijski', label: medijskiLabel, partners: [] },
+  {
+    id: 'medijski',
+    title: 'Medijski',
+    label: medijskiLabel,
+    // Logoi su kropovani tesno oko znaka, sa providnom pozadinom (plavi logoi sa belim slovima
+    // zadrzavaju svoju plavu plocicu/krug).
+    partners: [
+      { name: 'Tech X Lifestyle', logo: techXLifestyleLogo, url: 'https://www.tech-lifestyle.com' },
+      { name: 'Omladinska zadruga Avala', logo: avalaZadrugaLogo, url: 'https://ozavala.co.rs' },
+      { name: 'I Hate Quiz', logo: iHateQuizLogo, url: 'https://www.ihatequiz.com' },
+      { name: 'Board Game Pub', logo: boardGamePubLogo, url: 'https://www.instagram.com/3dboardgamepub/' },
+      { name: 'Pab kviz 8x8', logo: pabKvizLogo, url: 'https://pabkviz8x8.com' },
+      {
+        name: 'Učenički parlament Šeste beogradske gimnazije',
+        logo: parlamentViGimnazijeLogo,
+        url: 'https://www.instagram.com/parlament_seste/',
+      },
+      { name: 'Druga kragujevačka gimnazija', logo: drugaKragujevackaGimnazijaLogo, url: 'https://drugagimnazija.edu.rs' },
+      {
+        name: 'Učenički parlament Druge kragujevačke gimnazije',
+        logo: parlamentDrugeKragujevackeLogo,
+        url: 'https://www.instagram.com/parlamentdkg/',
+      },
+      { name: 'Gimnazija u Obrenovcu', logo: gimnazijaObrenovacLogo, url: 'https://www.gimnazijauobrenovcu.edu.rs' },
+      { name: 'Gimnazija „Josif Pančić” Bajina Bašta', logo: gimnazijaBajinaBastaLogo, url: 'https://gimnazijabb.edu.rs' },
+      { name: 'Ekonomsko-trgovinska škola Paraćin', logo: etsParacinLogo, url: 'https://ekonomskaparacin.edu.rs' },
+    ],
+  },
 ];
