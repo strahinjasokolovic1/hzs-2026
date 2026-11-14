@@ -84,10 +84,9 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
       { name: 'Petlja', logo: petljaLogo, url: 'https://petlja.org' },
       { name: 'Marvo', logo: marvoLogo, url: 'https://marvo-tech.com' },
       { name: 'Privatna gimnazija Tvrđava', logo: tvrdjavaGimnazijaLogo, url: 'https://gimnazijatvrdjava.edu.rs' },
-      // TODO: sajtovi za N2, Tragac i Beo Community (bez linka dok ih ne dobijemo).
-      { name: 'N2', logo: n2Logo },
-      { name: 'Studentsko-omladinska zadruga Tragač', logo: tragacZadrugaLogo },
-      { name: 'Omladinska zadruga Beo Community', logo: beoCommunityLogo },
+      { name: 'N2', logo: n2Logo, url: 'https://n2.rs' },
+      { name: 'Studentsko-omladinska zadruga Tragač', logo: tragacZadrugaLogo, url: 'https://oztragac.com' },
+      { name: 'Omladinska zadruga Beo Community', logo: beoCommunityLogo, url: 'https://beocommunity.rs' },
     ],
   },
 ];
