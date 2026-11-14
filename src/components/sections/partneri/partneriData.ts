@@ -1,4 +1,5 @@
 import avalaZadrugaLogo from '@/assets/partneri/avala-zadruga-logo.png';
+import beoCommunityLogo from '@/assets/partneri/beo-community-logo.png';
 import boardGamePubLogo from '@/assets/partneri/board-game-pub-logo.png';
 import drugaKragujevackaGimnazijaLogo from '@/assets/partneri/druga-kragujevacka-gimnazija-logo.png';
 import etsParacinLogo from '@/assets/partneri/ets-paracin-logo.png';
@@ -7,13 +8,19 @@ import gimnazijaBajinaBastaLogo from '@/assets/partneri/gimnazija-bajina-basta-l
 import gimnazijaObrenovacLogo from '@/assets/partneri/gimnazija-obrenovac-logo.png';
 import godisnjiLabel from '@/assets/partneri/godisnji.svg';
 import iHateQuizLogo from '@/assets/partneri/i-hate-quiz-logo.png';
+import infostudLogo from '@/assets/partneri/infostud-logo.png';
+import marvoLogo from '@/assets/partneri/marvo-logo.png';
 import medijskiLabel from '@/assets/partneri/medijski.svg';
+import n2Logo from '@/assets/partneri/n2-logo.png';
 import pabKvizLogo from '@/assets/partneri/pab-kviz-8x8-logo.png';
 import parlamentDrugeKragujevackeLogo from '@/assets/partneri/parlament-druge-kragujevacke-logo.png';
 import parlamentViGimnazijeLogo from '@/assets/partneri/parlament-vi-gimnazije-logo.png';
+import petljaLogo from '@/assets/partneri/petlja-logo.svg';
 import rapsodyLogo from '@/assets/partneri/rapsody-logo.png';
 import robniLabel from '@/assets/partneri/robni.svg';
 import techXLifestyleLogo from '@/assets/partneri/tech-x-lifestyle-logo.png';
+import tragacZadrugaLogo from '@/assets/partneri/tragac-zadruga-logo.png';
+import tvrdjavaGimnazijaLogo from '@/assets/partneri/tvrdjava-gimnazija-logo.png';
 import wargamingLogo from '@/assets/partneri/wargaming-logo.png';
 
 export interface Partner {
@@ -73,6 +80,14 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
       { name: 'Gimnazija u Obrenovcu', logo: gimnazijaObrenovacLogo, url: 'https://www.gimnazijauobrenovcu.edu.rs' },
       { name: 'Gimnazija „Josif Pančić” Bajina Bašta', logo: gimnazijaBajinaBastaLogo, url: 'https://gimnazijabb.edu.rs' },
       { name: 'Ekonomsko-trgovinska škola Paraćin', logo: etsParacinLogo, url: 'https://ekonomskaparacin.edu.rs' },
+      { name: 'Infostud', logo: infostudLogo, url: 'https://www.infostud.com' },
+      { name: 'Petlja', logo: petljaLogo, url: 'https://petlja.org' },
+      { name: 'Marvo', logo: marvoLogo, url: 'https://marvo-tech.com' },
+      { name: 'Privatna gimnazija Tvrđava', logo: tvrdjavaGimnazijaLogo, url: 'https://gimnazijatvrdjava.edu.rs' },
+      // TODO: sajtovi za N2, Tragac i Beo Community (bez linka dok ih ne dobijemo).
+      { name: 'N2', logo: n2Logo },
+      { name: 'Studentsko-omladinska zadruga Tragač', logo: tragacZadrugaLogo },
+      { name: 'Omladinska zadruga Beo Community', logo: beoCommunityLogo },
     ],
   },
 ];
