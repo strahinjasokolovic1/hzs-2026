@@ -9,6 +9,7 @@ import gimnazijaObrenovacLogo from '@/assets/partneri/gimnazija-obrenovac-logo.p
 import godisnjiLabel from '@/assets/partneri/godisnji.svg';
 import iHateQuizLogo from '@/assets/partneri/i-hate-quiz-logo.png';
 import infostudLogo from '@/assets/partneri/infostud-logo.png';
+import lupaVestiLogo from '@/assets/partneri/lupa-vesti-logo.png';
 import marvoLogo from '@/assets/partneri/marvo-logo.png';
 import medijskiLabel from '@/assets/partneri/medijski.svg';
 import n2Logo from '@/assets/partneri/n2-logo.png';
@@ -87,6 +88,7 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
       { name: 'N2', logo: n2Logo, url: 'https://n2.rs' },
       { name: 'Studentsko-omladinska zadruga Tragač', logo: tragacZadrugaLogo, url: 'https://oztragac.com' },
       { name: 'Omladinska zadruga Beo Community', logo: beoCommunityLogo, url: 'https://beocommunity.rs' },
+      { name: 'Lupa vesti', logo: lupaVestiLogo, url: 'https://www.instagram.com/lupa.vesti_0.0/' },
     ],
   },
 ];

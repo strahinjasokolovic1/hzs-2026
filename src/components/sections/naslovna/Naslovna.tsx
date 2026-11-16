@@ -1,5 +1,4 @@
 import { useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import './Naslovna.scss';
 import { HERO_WINDOWS_DESKTOP, HERO_WINDOWS_TELEFON } from './heroWindows';
 
@@ -55,14 +54,15 @@ const Naslovna = () => {
         </span>
 
         {/* Dugme zatreperi belo zajedno sa naslovom (isti key, pa i na tap naslova krece ispocetka). */}
-        <Link to="/prijava" className="naslovna__prijava">
+        {/* Prijave su zatvorene: dugme ostaje, ali ne vodi nigde. */}
+        <span className="naslovna__prijava" aria-disabled="true">
           <img
             src={dugmeImg}
             alt="Prijava"
             className={`naslovna__prijava-img ${isTitleTapped ? 'naslovna__prijava-img--tap' : ''}`}
             key={titleTaps}
           />
-        </Link>
+        </span>
       </div>
 
       <div className="naslovna__zgrade">

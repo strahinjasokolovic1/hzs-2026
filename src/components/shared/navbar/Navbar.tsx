@@ -125,13 +125,10 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <Link
-            to="/prijava"
-            className="navbar-prijava"
-            onClick={() => setIsMenuOpen(false)}
-          >
+          {/* Prijave su zatvorene: dugme ostaje, ali ne vodi nigde. */}
+          <span className="navbar-prijava" aria-disabled="true">
             <img src={prijavaImg} alt="Prijava" className="navbar-prijava-img" />
-          </Link>
+          </span>
 
           <button
             type="button"
@@ -197,13 +194,9 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <Link
-            to="/prijava"
-            className="navbar-menu-prijava"
-            onClick={() => setIsMenuOpen(false)}
-          >
+          <span className="navbar-menu-prijava" aria-disabled="true">
             <img src={prijavaImg} alt="Prijava" className="navbar-prijava-img" />
-          </Link>
+          </span>
         </div>
       </div>
     </nav>
