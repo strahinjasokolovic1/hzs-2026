@@ -1,0 +1,64 @@
+// Igra preko celog ekrana, bez skrola; platno je centrirano i uvecano bez zamucenja (game.ts).
+html.igrica-otvorena,
+html.igrica-otvorena body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.igrica {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Ista plocica kao pozadina sajta; velicinu podesava game.ts (prati uvecanje platna).
+  background: $color-black url('@/game/assets/pozadina-sara.png') center top / 6px 12px repeat;
+  image-rendering: pixelated;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.igra-platno {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+// Naslov preko platna; ne hvata dodire.
+.igra-naslov {
+  position: fixed;
+  z-index: 2;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+// Zatamnjenje pozadine van platna kad se igra zavrsi (ista boja kao na platnu).
+.igra-zatamnjenje {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 22, 13, 0.65);
+  pointer-events: none;
+}
+
+// Dugme "nazad na sajt": strelica je nacrtana na platnu, dugme je providno preko nje.
+.igra-nazad {
+  position: fixed;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid $color-green;
+    outline-offset: -2px;
+  }
+}

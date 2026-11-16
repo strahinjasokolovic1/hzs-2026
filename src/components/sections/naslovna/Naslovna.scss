@@ -113,8 +113,110 @@
   top: calc(var(--naslovna-design-width) * 309.1 / 1440);
   display: block;
   width: calc(var(--naslovna-design-width) * 136 / 1440);
-  pointer-events: none;
   user-select: none;
+  // Velicina oblacica (u px dizajna) se menja u mobile rasporedu.
+  --naslovna-oblacic-jedinica: calc(var(--naslovna-design-width) / 1440);
+}
+
+// Zombi je dugme (vodi u igricu), bez izgleda dugmeta.
+.naslovna__zombi-dugme {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid $color-green;
+    outline-offset: 2px;
+  }
+}
+
+// Oblacic "Igraj nasu igricu!": pikselasti (crni sa zelenim okvirom), iznad zombija, sa repom ka njemu.
+.naslovna__zombi-oblacic {
+  --u: var(--naslovna-oblacic-jedinica);
+
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + var(--u) * 14);
+  padding: calc(var(--u) * 6) calc(var(--u) * 12) calc(var(--u) * 8);
+  border: calc(var(--u) * 4) solid $color-green;
+  background: $color-black;
+  box-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 $color-dark-purple;
+  color: $color-light-green;
+  font-family: $font-accent;
+  font-size: calc(var(--u) * 30);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(var(--u) * 6));
+  transition:
+    opacity 0.12s steps(2, end),
+    transform 0.12s steps(2, end),
+    visibility 0s linear 0.12s;
+
+  // Rep: zeleni pa crni "stepenasti" trougao ka zombiju.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    border-style: solid;
+    border-color: transparent;
+    transform: translateX(-50%);
+  }
+
+  &::before {
+    border-width: calc(var(--u) * 12) calc(var(--u) * 10) 0;
+    border-top-color: $color-green;
+  }
+
+  &::after {
+    margin-top: calc(var(--u) * -5);
+    border-width: calc(var(--u) * 7) calc(var(--u) * 6) 0;
+    border-top-color: $color-black;
+  }
+
+  &:hover {
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-light-green;
+    outline-offset: 2px;
+  }
+}
+
+// Racunar: oblacic na hover (i fokus tastaturom); telefon: posle tapa (--otvoren).
+@media (hover: hover) {
+  .naslovna__zombi:hover .naslovna__zombi-oblacic {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition:
+      opacity 0.12s steps(2, end),
+      transform 0.12s steps(2, end);
+  }
+}
+
+.naslovna__zombi:focus-within .naslovna__zombi-oblacic,
+.naslovna__zombi--otvoren .naslovna__zombi-oblacic {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.12s steps(2, end),
+    transform 0.12s steps(2, end);
 }
 
 .naslovna__zombi-img {
@@ -307,6 +409,10 @@ $naslovna-prijava-glow: brightness(1.12);
   .naslovna__zombi-sloj {
     animation: none;
   }
+
+  .naslovna__zombi-oblacic {
+    transition: none !important;
+  }
 }
 
 // Uspravan tablet koristi mobile raspored (desktop platno bi bilo nisko, sa praznim nebom iznad).
@@ -368,6 +474,9 @@ $naslovna-prijava-glow: brightness(1.12);
   }
 
   .naslovna__zombi {
+    // na telefonu je oblacic malo sitniji (inace bi bio preko pola ekrana)
+    --naslovna-oblacic-jedinica: calc(var(--naslovna-mobile-design-width) * 0.7 / 390);
+
     width: calc(var(--naslovna-mobile-design-width) * 100 / 390);
     margin-top: calc(var(--naslovna-mobile-design-width) * 45 / 390);
   }

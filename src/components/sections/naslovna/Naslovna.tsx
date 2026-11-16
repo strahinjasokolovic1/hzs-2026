@@ -1,4 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { IGRICA_PATH, loadIgrica } from '@/routes/igrica';
 import './Naslovna.scss';
 import { HERO_WINDOWS_DESKTOP, HERO_WINDOWS_TELEFON } from './heroWindows';
 
@@ -18,6 +20,31 @@ const Naslovna = () => {
   // Broj tapova na naslov: novi key pokrece treptaj ispocetka i kad se tapne vise puta zaredom.
   const [titleTaps, setTitleTaps] = useState<number>(0);
   const [isTitleTapped, setIsTitleTapped] = useState<boolean>(false);
+
+  const navigate = useNavigate();
+  const zombiRef = useRef<HTMLSpanElement>(null);
+  // Oblacic iznad zombija na telefonu (bez hovera) se otvara tapom.
+  const [isBubbleOpen, setIsBubbleOpen] = useState<boolean>(false);
+
+  const handleZombiClick = () => {
+    void loadIgrica();
+    // Misem (racunar) se oblacic vec vidi na hover, pa klik odmah vodi u igricu; isto i drugi tap.
+    if (window.matchMedia('(hover: hover)').matches || isBubbleOpen) {
+      navigate(IGRICA_PATH);
+      return;
+    }
+    setIsBubbleOpen(true);
+  };
+
+  // Tap bilo gde drugde zatvara oblacic.
+  useEffect(() => {
+    if (!isBubbleOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!zombiRef.current?.contains(event.target as Node)) setIsBubbleOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [isBubbleOpen]);
 
   const handleTitleTap = () => {
     setTitleTaps((prev) => prev + 1);
@@ -47,10 +74,32 @@ const Naslovna = () => {
           />
         </h1>
 
-        {/* Zombi miruje; preko njega zombi povremeno trepne (slojevi iz zombi-slojevi.ase). */}
-        <span className="naslovna__zombi" aria-hidden="true">
-          <img src={zombiImg} alt="" className="naslovna__zombi-img" draggable={false} />
-          <img src={zombiOciImg} alt="" className="naslovna__zombi-sloj naslovna__zombi-sloj--oci" draggable={false} />
+        {/* Zombi miruje; preko njega zombi povremeno trepne (slojevi iz zombi-slojevi.ase).
+            Na racunaru hover pokaze oblacic "Igraj nasu igricu!", a klik vodi u igricu;
+            na telefonu prvi tap pokaze oblacic, a tap na oblacic (ili ponovo na zombija) vodi u igricu. */}
+        <span
+          ref={zombiRef}
+          className={`naslovna__zombi ${isBubbleOpen ? 'naslovna__zombi--otvoren' : ''}`}
+          onPointerEnter={loadIgrica}
+        >
+          <Link
+            to={IGRICA_PATH}
+            className="naslovna__zombi-oblacic"
+            id="naslovna-zombi-oblacic"
+            onFocus={loadIgrica}
+          >
+            Igraj našu igricu!
+          </Link>
+          <button
+            type="button"
+            className="naslovna__zombi-dugme"
+            aria-label="Igraj našu igricu"
+            aria-describedby="naslovna-zombi-oblacic"
+            onClick={handleZombiClick}
+          >
+            <img src={zombiImg} alt="" className="naslovna__zombi-img" draggable={false} />
+            <img src={zombiOciImg} alt="" className="naslovna__zombi-sloj naslovna__zombi-sloj--oci" draggable={false} />
+          </button>
         </span>
 
         {/* Dugme zatreperi belo zajedno sa naslovom (isti key, pa i na tap naslova krece ispocetka). */}

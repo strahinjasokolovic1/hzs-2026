@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SECTION_ROUTES } from '@/routes/sectionRoutes';
+import { IGRICA_PATH, loadIgrica } from '@/routes/igrica';
 import './Navbar.scss';
 
 import logoImg from '@/assets/navbar/avion logo 1.png';
@@ -13,9 +14,14 @@ import closeImg from '@/assets/navbar/x burger.png';
 import prijavaImg from '@/assets/naslovna/dugme-hero.png';
 
 // Naslovna je logo, Prijava je dugme; ostale rute su linkovi u meniju.
-const NAV_LINKS = SECTION_ROUTES.filter(
-  ({ path }) => path !== '/' && path !== '/prijava',
-);
+// Na kraju je i igrica (posebna stranica, nije sekcija).
+const NAV_LINKS: ReadonlyArray<{ path: string; sectionId: string; label: string }> = [
+  ...SECTION_ROUTES.filter(({ path }) => path !== '/' && path !== '/prijava'),
+  { path: IGRICA_PATH, sectionId: 'igrica', label: 'Igrica' },
+];
+
+// Kod igrice se preuzme vec kad se mis zadrzi na linku (ili prst dodirne), pa se otvori odmah.
+const prefetchFor = (path: string) => (path === IGRICA_PATH ? loadIgrica : undefined);
 
 // U dizajnu pise "Organizacioni tim", a u SECTION_ROUTES je kraci naziv.
 const LABEL_OVERRIDES: Partial<Record<string, string>> = {
@@ -118,6 +124,8 @@ const Navbar = () => {
                   to={path}
                   className="navbar-link"
                   onClick={() => handleLinkClick(path, sectionId)}
+                  onPointerEnter={prefetchFor(path)}
+                  onFocus={prefetchFor(path)}
                 >
                   {LABEL_OVERRIDES[sectionId] ?? label}
                 </Link>
@@ -187,6 +195,8 @@ const Navbar = () => {
                   to={path}
                   className="navbar-menu-link"
                   onClick={() => handleLinkClick(path, sectionId)}
+                  onPointerEnter={prefetchFor(path)}
+                  onFocus={prefetchFor(path)}
                 >
                   {LABEL_OVERRIDES[sectionId] ?? label}
                 </Link>

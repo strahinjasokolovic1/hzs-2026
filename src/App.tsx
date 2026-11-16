@@ -1,15 +1,28 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/-layout/Layout';
 import Main from '@/pages/main/Main';
 import Test from '@/pages/test/Test';
 import { SECTION_ROUTES } from '@/routes/sectionRoutes';
+import { loadIgrica } from '@/routes/igrica';
 import './App.scss';
+
+// Igrica je poseban deo koda: preuzima se tek kad se otvori /#/igrica.
+const Igrica = lazy(loadIgrica);
 
 const App = () => {
   return (
     <HashRouter>
       <Routes>
         <Route path="/test" element={<Test />} />
+        <Route
+          path="/igrica"
+          element={
+            <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#1C160D' }} />}>
+              <Igrica />
+            </Suspense>
+          }
+        />
         <Route element={<Layout />}>
           {SECTION_ROUTES.filter(({ path }) => path !== '/prijava').map(
             ({ path }) => (
