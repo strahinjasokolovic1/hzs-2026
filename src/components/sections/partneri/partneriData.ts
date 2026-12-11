@@ -61,7 +61,8 @@ import pineconeLogo from '@/assets/partneri/pinecone-logo.png';
 import pirateSweetsLogo from '@/assets/partneri/pirate-sweets-logo.png';
 import pizzaFabrikaLogo from '@/assets/partneri/pizza-fabrika-logo.png';
 import pocoLocoLogo from '@/assets/partneri/poco-loco-logo.png';
-import pookiesLogo from '@/assets/partneri/pookies-logo.png';
+import kolacicSreceLogo from '@/assets/partneri/kolacic-srece-logo.webp';
+import walterLogo from '@/assets/partneri/walter-logo.png';
 import pozoristeTerazijeLogo from '@/assets/partneri/pozoriste-terazije-logo.png';
 import rapsodyLogo from '@/assets/partneri/rapsody-logo.png';
 import robniLabel from '@/assets/partneri/robni.svg';
@@ -131,7 +132,8 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
       { name: 'MetalPix', logo: metalpixLogo },
       { name: 'Jonny Deck Board Game & Cafe', logo: jonnyDeckLogo },
       { name: 'Atelje 212', logo: atelje212Logo },
-      { name: 'Pookies', logo: pookiesLogo },
+      { name: 'Kolačić sreće', logo: kolacicSreceLogo },
+      { name: 'Walter', logo: walterLogo },
       { name: 'Insistem', logo: insistemLogo },
       { name: 'Castellana, škola španskog jezika', logo: castellanaLogo },
       { name: 'Kvizosfera', logo: kvizosferaLogo },
