@@ -62,7 +62,7 @@ import pirateSweetsLogo from '@/assets/partneri/pirate-sweets-logo.png';
 import pizzaFabrikaLogo from '@/assets/partneri/pizza-fabrika-logo.png';
 import pocoLocoLogo from '@/assets/partneri/poco-loco-logo.png';
 import kolacicSreceLogo from '@/assets/partneri/kolacic-srece-logo.webp';
-import walterLogo from '@/assets/partneri/walter-logo.png';
+import walterLogo from '@/assets/partneri/walter-logo.webp';
 import pozoristeTerazijeLogo from '@/assets/partneri/pozoriste-terazije-logo.png';
 import rapsodyLogo from '@/assets/partneri/rapsody-logo.png';
 import robniLabel from '@/assets/partneri/robni.svg';
