@@ -51,6 +51,11 @@ import kruzicCekiranImg from '@/assets/prijava/kruzic-cekiran.png';
 // ovde je dodat izgled iz Figme. Greske su vezane za putanje polja iz odgovora
 // servera, npr. "members.2.email".
 
+// Prijave su zatvorene 15.11.: dugme Prijava i dalje vodi ovde, ali umesto izbora tipa prijave
+// stoji poruka (server ionako odbija nove).
+// Za ponovno otvaranje: false.
+const APPLICATIONS_CLOSED = true;
+
 type Page = 'choose' | 'members' | 'team' | 'individual' | 'done';
 type Errors = Record<string, string>;
 
@@ -1225,7 +1230,20 @@ const Prijava = () => {
           </h1>
         )}
 
-        {page === 'choose' && (
+        {page === 'choose' && APPLICATIONS_CLOSED && (
+          <div className="prijava-closed prijava-enter" role="status">
+            <h2 className="prijava-done-title">Zatvorene su prijave</h2>
+            <div className="prijava-note">
+              <Zombie className="prijava-zombie" />
+              <p className="prijava-note-text">Hvala vam na prijavama!</p>
+            </div>
+            <a className="prijava-button" href="#/">
+              Nazad na početnu
+            </a>
+          </div>
+        )}
+
+        {page === 'choose' && !APPLICATIONS_CLOSED && (
           <div className="prijava-choose prijava-enter">
             <h2 className="prijava-sr-only">Izaberi tip prijave</h2>
             <div className="prijava-type-buttons">

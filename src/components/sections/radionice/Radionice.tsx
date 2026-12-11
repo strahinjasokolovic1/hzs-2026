@@ -12,7 +12,6 @@ import kapsula4Img from '@/assets/radionice/kapsula-4-osnova.png';
 import kapsula4MrljeImg from '@/assets/radionice/kapsula-4-mrlje.png';
 import kapsula4NapuklaImg from '@/assets/radionice/kapsula-4-napukla.png';
 import naslovImg from '@/assets/radionice/naslov.png';
-import predavacNepoznatImg from '@/assets/radionice/predavac-nepoznat.png';
 import plocica1Img from '@/assets/radionice/plocica-1.png';
 import plocica2Img from '@/assets/radionice/plocica-2.png';
 import plocica3Img from '@/assets/radionice/plocica-3.png';
@@ -286,9 +285,13 @@ const Radionice = () => {
                 {active.title}
               </h3>
               <span className="radionice-modal-photo">
-                <img src={predavacNepoznatImg} alt="Predavač još nije objavljen" draggable={false} />
+                <img src={active.photo} alt={active.lecturer} draggable={false} />
               </span>
-              <p className="radionice-modal-description">Uskoro</p>
+              <p className="radionice-modal-lecturer">
+                <span>{active.lecturer}</span>
+                <span>Predavač</span>
+              </p>
+              <p className="radionice-modal-description">{active.description}</p>
 
               <button type="button" className="radionice-modal-close" ref={closeRef} onClick={closeWorkshop} aria-label="Zatvori">
                 <img src={zatvoriImg} alt="" draggable={false} />

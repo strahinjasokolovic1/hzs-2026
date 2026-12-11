@@ -460,6 +460,7 @@
 
   .radionice-modal-title,
   .radionice-modal-photo,
+  .radionice-modal-lecturer,
   .radionice-modal-description,
   .radionice-modal-close {
     animation: radionice-modal-hide 0.1s steps(2, end) forwards;
@@ -499,6 +500,10 @@
 
 .radionice-modal-photo {
   animation: radionice-modal-flicker 0.28s steps(1, end) 0.4s backwards;
+}
+
+.radionice-modal-lecturer {
+  animation: radionice-modal-type 0.28s steps(8, end) 0.48s backwards;
 }
 
 .radionice-modal-description {
@@ -580,7 +585,7 @@
 .radionice-modal-title {
   position: absolute;
   left: calc(var(--radionice-modal-px) * 546);
-  top: calc(var(--radionice-modal-px) * 69);
+  top: calc(var(--radionice-modal-px) * 84);
   margin: 0;
   font-family: $font-accent;
   font-weight: $font-regular;
@@ -608,28 +613,40 @@
   }
 }
 
-// Silueta "nepoznat predavac" je pixel art (320 x 320), pa se uvecava bez zamucivanja.
-.radionice-modal-photo img {
-  image-rendering: pixelated;
-}
-
-// Veliko "Uskoro" umesto opisa radionice.
-.radionice-modal-description {
-  text-transform: uppercase;
-  color: $color-white;
+// Vizitkarta: slika levo, desno od nje naziv radionice pa ime predavaca, ispod "Predavac".
+// Pocinju na 546 (kao naslov u Figmi), desno od pukotine u okviru (406-522).
+.radionice-modal-lecturer {
   position: absolute;
-  left: calc(var(--radionice-modal-px) * 168);
-  top: calc(var(--radionice-modal-px) * 283);
-  width: calc(var(--radionice-modal-px) * 945);
-  height: calc(var(--radionice-modal-px) * 400);
+  left: calc(var(--radionice-modal-px) * 546);
+  top: calc(var(--radionice-modal-px) * 148);
+  width: calc(var(--radionice-modal-px) * 490);
   margin: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--radionice-modal-px) * 8);
   font-family: $font-accent;
-  font-size: calc(var(--radionice-modal-px) * 160);
+  font-size: calc(var(--radionice-modal-px) * 40);
   line-height: 1;
-  text-align: center;
+
+  span:last-child {
+    color: $color-light-green;
+    font-size: calc(var(--radionice-modal-px) * 30);
+  }
+}
+
+// Opis odmah ispod slike, poravnat sa njom i obostrano (justify).
+.radionice-modal-description {
+  color: $color-white;
+  position: absolute;
+  left: calc(var(--radionice-modal-px) * 172);
+  top: calc(var(--radionice-modal-px) * 290);
+  width: calc(var(--radionice-modal-px) * 920);
+  margin: 0;
+  font-family: $font-accent;
+  font-size: calc(var(--radionice-modal-px) * 40);
+  line-height: 1.25;
+  text-align: justify;
 }
 
 .radionice-modal-close {
@@ -752,13 +769,26 @@
     height: calc(var(--radionice-modal-px) * 76);
   }
 
+  .radionice-modal-lecturer {
+    left: calc(var(--radionice-modal-px) * 108);
+    top: calc(var(--radionice-modal-px) * 88);
+    width: calc(var(--radionice-modal-px) * 170);
+    gap: calc(var(--radionice-modal-px) * 4);
+    font-size: calc(var(--radionice-modal-px) * 19.5);
+
+    span:last-child {
+      font-size: calc(var(--radionice-modal-px) * 15);
+    }
+  }
+
+  // Okvir ima pukotine na levoj ivici (12-69 x 162-208 i 20-46 x 411-453): opis pocinje
+  // ispod gornje i mora da se zavrsi iznad donje (najduzi opis, Git, staje do ~400).
   .radionice-modal-description {
-    left: calc(var(--radionice-modal-px) * 18);
-    top: calc(var(--radionice-modal-px) * 178);
-    width: calc(var(--radionice-modal-px) * 266);
-    height: calc(var(--radionice-modal-px) * 240);
-    font-size: calc(var(--radionice-modal-px) * 64);
-    line-height: 1;
+    left: calc(var(--radionice-modal-px) * 26);
+    top: calc(var(--radionice-modal-px) * 214);
+    width: calc(var(--radionice-modal-px) * 258);
+    font-size: calc(var(--radionice-modal-px) * 14.5);
+    line-height: 1.2;
   }
 
   .radionice-modal-close {
@@ -793,6 +823,7 @@
   .radionice-modal--closing *,
   .radionice-modal-title,
   .radionice-modal-photo,
+  .radionice-modal-lecturer,
   .radionice-modal-description,
   .radionice-modal-close {
     animation: none;

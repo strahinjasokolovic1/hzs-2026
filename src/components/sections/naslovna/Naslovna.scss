@@ -318,9 +318,8 @@ $naslovna-prijava-glow: brightness(1.12);
   // odsecena odozdo (max-height), pa ono sto visi ispod se ne vidi.
   container-type: inline-size;
   overflow: hidden;
-  // Donja ivica zgrada (talasasta, providna: donjih 140 od 1300 px slike sirine 3600) visi ispod
-  // sekcije, preko globalne pozadine, da se kroz nju ne vidi ljubicasto nebo.
-  bottom: calc(100vw * -140 / 3600);
+  // Slika zgrada se zavrsava ravnim, punim tlom, pa stoji tacno na dnu sekcije.
+  bottom: 0;
 }
 
 // Sloj prozora tacno preko slike zgrada (pocinje od vrha slike, iste sirine).
@@ -338,11 +337,11 @@ $naslovna-prijava-glow: brightness(1.12);
 }
 
 // Slika zgrada se na sirokim ekranima sece odozgo (vidi .naslovna__zgrade-img), pa se i sloj prozora
-// veze za donju ivicu: visina mu je visina cele slike (720 x 260), a visak ide iznad i ostaje odsecen.
+// veze za donju ivicu: visina mu je visina cele slike (720 x 230), a visak ide iznad i ostaje odsecen.
 .naslovna__prozori--desktop {
   top: auto;
   bottom: 0;
-  height: calc(100cqw * 260 / 720);
+  height: calc(100cqw * 230 / 720);
 }
 
 // Ugasen prozor: isecak iz iste slike zgrada, ali sa ugasenim prozorima, malo veci od prozora
@@ -395,7 +394,7 @@ $naslovna-prijava-glow: brightness(1.12);
   height: auto;
   // Dovoljno da se na ekranima do ~16:9 vidi cela slika; sece se na sirim ekranima (Edge/Chrome sa
   // alatnim trakama su vec ~2:1), da zgrade ne pokriju naslov. Sece se ODOZGO (vrhovi krovova), a ne
-  // odozdo: donja talasasta ivica mora da ostane cela, jer ispod nje pocinje "O takmicenju".
+  // odozdo: tlo mora da ostane celo, jer ispod njega pocinje "O takmicenju".
   max-height: calc(var(--naslovna-design-width) * 670 / 1440);
   object-fit: cover;
   object-position: center bottom;

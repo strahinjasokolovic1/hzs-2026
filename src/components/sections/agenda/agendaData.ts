@@ -8,7 +8,7 @@ export interface AgendaEvent {
   showStartOnly?: boolean;
 }
 
-// Zvanicni datumi HZS 2026. Domaci zadatak: privremeno 30.11. - 07.12. (bice promenjeno).
+// Zvanicni datumi HZS 2026. Domaci zadatak: 02.12. - 07.12.
 // Redosled je redosled toka na agendi (strelice idu od prvog ka poslednjem).
 export const AGENDA_EVENTS: AgendaEvent[] = [
   // Prijave su otvorene od 02.11. do zatvaranja (15.11.), pa je kartica "U toku" sve to vreme.
@@ -16,7 +16,7 @@ export const AGENDA_EVENTS: AgendaEvent[] = [
   { id: 'zatvorene-prijave', name: 'Zatvorene prijave', start: '2026-11-15', end: '2026-11-15' },
   { id: 'onlajn-test', name: 'Onlajn test', start: '2026-11-22', end: '2026-11-22' },
   { id: 'radionice', name: 'Radionice', start: '2026-11-28', end: '2026-11-29' },
-  { id: 'domaci-zadatak', name: 'Domaći zadatak', start: '2026-11-30', end: '2026-12-07' },
+  { id: 'domaci-zadatak', name: 'Domaći zadatak', start: '2026-12-02', end: '2026-12-07' },
   { id: 'hakaton', name: 'Hakaton', start: '2026-12-12', end: '2026-12-13' },
 ];
 

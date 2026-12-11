@@ -103,15 +103,14 @@ const Naslovna = () => {
         </span>
 
         {/* Dugme zatreperi belo zajedno sa naslovom (isti key, pa i na tap naslova krece ispocetka). */}
-        {/* Prijave su zatvorene: dugme ostaje, ali ne vodi nigde. */}
-        <span className="naslovna__prijava" aria-disabled="true">
+        <Link to="/prijava" className="naslovna__prijava">
           <img
             src={dugmeImg}
             alt="Prijava"
             className={`naslovna__prijava-img ${isTitleTapped ? 'naslovna__prijava-img--tap' : ''}`}
             key={titleTaps}
           />
-        </span>
+        </Link>
       </div>
 
       <div className="naslovna__zgrade">
