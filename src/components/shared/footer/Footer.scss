@@ -53,7 +53,8 @@
 
 // Ruka zombija: sastavni deo footera, pa se ne odvaja od zemlje. Stoji iza slike groblja, tako da joj
 // providna magla prekriva rukav, a crna zemlja donji deo (ruka izlazi iz zemlje). Klik: kratko se stisne.
-.footer-hand {
+.footer-hand,
+.footer-chest {
   position: absolute;
   left: calc(var(--footer-px) * 1098);
   top: calc(var(--footer-px) * -206);
@@ -93,6 +94,77 @@
   }
   100% {
     transform: none;
+  }
+}
+
+// Kovceg u dlanu: okvir je isti kao ruka (gore), a polozaj je u procentima slike ruke (305 x 462):
+// dno kovcega je na sredini dlana (y ~ 225), natpis ispod njega.
+.footer-chest {
+  z-index: 2;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.footer-chest-link {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46%;
+  transform: translateX(-50%);
+  text-decoration: none;
+  cursor: pointer;
+  animation: footer-chest-pop 0.45s steps(5, end) both;
+  transform-origin: 50% 100%;
+}
+
+.footer-chest-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 calc(var(--footer-px) * 10) rgba($color-green, 0.8));
+  animation: footer-chest-bob 1.2s steps(2, end) 0.45s infinite;
+}
+
+.footer-chest-label {
+  margin-top: calc(var(--footer-px) * 4);
+  font-family: 'VT323', monospace;
+  font-size: calc(var(--footer-px) * 30);
+  line-height: 0.9;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: $color-green;
+  text-shadow:
+    calc(var(--footer-px) * 2) 0 0 $color-black,
+    calc(var(--footer-px) * -2) 0 0 $color-black,
+    0 calc(var(--footer-px) * 2) 0 $color-black,
+    0 calc(var(--footer-px) * -2) 0 $color-black,
+    calc(var(--footer-px) * 2) calc(var(--footer-px) * 3) 0 $color-black;
+}
+
+.footer-chest-link:hover .footer-chest-label,
+.footer-chest-link:focus-visible .footer-chest-label {
+  color: $color-light-green;
+}
+
+@keyframes footer-chest-pop {
+  0% {
+    transform: translateX(-50%) translateY(40%) scale(0);
+  }
+  70% {
+    transform: translateX(-50%) translateY(-8%) scale(1.15);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes footer-chest-bob {
+  50% {
+    transform: translateY(calc(var(--footer-px) * -4));
   }
 }
 
@@ -195,7 +267,8 @@
   }
 
   // Ruka je ~20% manja nego u Figmi (126 x 190), da ne zaklanja dugme; desna ivica je na ivici ekrana.
-  .footer-hand {
+  .footer-hand,
+  .footer-chest {
     left: calc(var(--footer-px) * 290);
     top: calc(var(--footer-px) * -115);
     width: calc(var(--footer-px) * 100);
@@ -205,6 +278,18 @@
   .footer-art--mobile,
   .footer-address--mobile {
     display: block !important;
+  }
+
+  // Ruka je na telefonu mala, pa je kovceg relativno veci, a natpis u dva reda.
+  .footer-chest-link {
+    top: 14%;
+    width: 60%;
+  }
+
+  .footer-chest-label {
+    font-size: calc(var(--footer-px) * 14);
+    white-space: normal;
+    text-align: center;
   }
 
   // Telefon: dva reda u zemlji (od 51 do 170) - logo gore na sredini, ispod adresa levo i mreze
@@ -259,7 +344,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-hand-grab--active {
+  .footer-hand-grab--active,
+  .footer-chest-link,
+  .footer-chest-img {
     animation: none;
   }
 }

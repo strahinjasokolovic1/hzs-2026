@@ -8,6 +8,7 @@ import adresaDesktopImg from '@/assets/footer/adresa-desktop.svg';
 import adresaMobilniImg from '@/assets/footer/adresa-mobilni.svg';
 import fonisLogoImg from '@/assets/footer/fonis-logo.png';
 import rukaImg from '@/assets/footer/ruka.png';
+import kovcegImg from '@/assets/footer/kovceg.png';
 import instagramImg from '@/assets/footer/instagram.svg';
 import facebookImg from '@/assets/footer/facebook.svg';
 import tiktokImg from '@/assets/footer/tiktok.svg';
@@ -16,6 +17,8 @@ import linkedinImg from '@/assets/footer/linkedin.svg';
 const ADDRESS = 'Fakultet organizacionih nauka, Jove Ilića 154, Beograd';
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 const FONIS_URL = 'https://www.fonis.rs';
+// Treasure Hunt je posebna aplikacija, buildovana u public/treasure-hunt (vidi README u hzs-treasure-hunt).
+const TREASURE_HUNT_URL = `${import.meta.env.BASE_URL}treasure-hunt/`;
 
 // Linkovi sa FONIS Facebook stranice. Ako je link prazan, ikonica se prikazuje, ali nije klikabilna.
 const SOCIALS = [
@@ -27,12 +30,17 @@ const SOCIALS = [
 
 const Footer = () => {
   const [grabCount, setGrabCount] = useState<number>(0);
+  // Easter egg: posle prvog klika na ruku u dlanu se pojavi kovceg, a klik na kovceg otvara Treasure Hunt.
+  const [chestShown, setChestShown] = useState(false);
 
   return (
     <footer id="footer" className="footer">
       <div className="footer-canvas">
         {/* Ruka zombija je pre slike groblja: izlazi iz zemlje, a magla i zemlja je prekrivaju. Klik: zgrabi. */}
-        <button type="button" className="footer-hand" onClick={() => setGrabCount((prev) => prev + 1)} aria-label="Ruka zombija">
+        <button type="button" className="footer-hand" onClick={() => {
+            setGrabCount((prev) => prev + 1);
+            setChestShown(true);
+          }} aria-label="Ruka zombija">
           <span className={`footer-hand-grab ${grabCount > 0 ? 'footer-hand-grab--active' : ''}`} key={`grab-${grabCount}`}>
             <img className="footer-hand-img" src={rukaImg} alt="" draggable={false} />
           </span>
@@ -41,6 +49,16 @@ const Footer = () => {
         {/* Groblje (brda, krst, spomenici) i tamna zemlja na kojoj stoje adresa, logo i mreze */}
         <img className="footer-art footer-art--desktop" src={grobljeDesktopImg} alt="" draggable={false} />
         <img className="footer-art footer-art--mobile" src={grobljeMobilniImg} alt="" draggable={false} />
+
+        {/* Kovceg u dlanu (iznad groblja); isti okvir kao ruka, klikabilan je samo kovceg sa natpisom. */}
+        {chestShown && (
+          <div className="footer-chest">
+            <a className="footer-chest-link" href={TREASURE_HUNT_URL} aria-label="Treasure Hunt">
+              <img className="footer-chest-img" src={kovcegImg} alt="" draggable={false} />
+              <span className="footer-chest-label">Treasure Hunt</span>
+            </a>
+          </div>
+        )}
 
         <a className="footer-location" href={MAPS_URL} target="_blank" rel="noreferrer" aria-label={`${ADDRESS} (mapa)`}>
           <img className="footer-location-pin" src={lokacijaImg} alt="" draggable={false} />
